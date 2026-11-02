@@ -1,0 +1,2253 @@
+{
+  "cases": [],
+  "upstream_features": [
+    {
+      "id": "test:tests/commands/test_test.py",
+      "group": "tests",
+      "sources": [
+        "tests/commands/test_test.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_array_xd.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_array_xd.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_audio.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_audio.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_features.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_features.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_image.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_image.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_mesh.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_mesh.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_nifti.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_nifti.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_pdf.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_pdf.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/features/test_video.py",
+      "group": "tests",
+      "sources": [
+        "tests/features/test_video.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/io/test_csv.py",
+      "group": "tests",
+      "sources": [
+        "tests/io/test_csv.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/io/test_json.py",
+      "group": "tests",
+      "sources": [
+        "tests/io/test_json.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/io/test_parquet.py",
+      "group": "tests",
+      "sources": [
+        "tests/io/test_parquet.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/io/test_sql.py",
+      "group": "tests",
+      "sources": [
+        "tests/io/test_sql.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/io/test_text.py",
+      "group": "tests",
+      "sources": [
+        "tests/io/test_text.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_arrow.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_arrow.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_audiofolder.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_audiofolder.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_cache.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_cache.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_conll.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_conll.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_csv.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_csv.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_folder_based_builder.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_folder_based_builder.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_hdf5.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_hdf5.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_iceberg.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_iceberg.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_imagefolder.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_imagefolder.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_json.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_json.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_lance.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_lance.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_meshfolder.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_meshfolder.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_pandas.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_pandas.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_parquet.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_parquet.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_spark.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_spark.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_sql.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_sql.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_text.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_text.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_tsfile.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_tsfile.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_videofolder.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_videofolder.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/packaged_modules/test_webdataset.py",
+      "group": "tests",
+      "sources": [
+        "tests/packaged_modules/test_webdataset.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_arrow_dataset.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_arrow_dataset.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_arrow_reader.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_arrow_reader.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_arrow_writer.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_arrow_writer.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_buckets.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_buckets.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_builder.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_builder.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_data_files.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_data_files.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_dataset_dict.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_dataset_dict.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_dataset_list.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_dataset_list.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_distributed.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_distributed.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_download_manager.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_download_manager.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_exceptions.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_exceptions.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_experimental.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_experimental.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_extract.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_extract.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_file_utils.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_file_utils.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_filelock.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_filelock.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_filesystem.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_filesystem.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_fingerprint.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_fingerprint.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_fingerprint_tokenizer_stability.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_fingerprint_tokenizer_stability.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_formatting.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_formatting.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_hub.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_hub.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_info.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_info.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_info_utils.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_info_utils.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_inspect.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_inspect.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_iterable_dataset.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_iterable_dataset.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_load.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_load.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_metadata_util.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_metadata_util.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_offline_util.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_offline_util.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_parallel.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_parallel.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_patching.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_patching.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_py_utils.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_py_utils.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_search.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_search.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_sharding_utils.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_sharding_utils.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_splits.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_splits.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_streaming_download_manager.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_streaming_download_manager.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_table.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_table.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_tqdm.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_tqdm.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_upstream_hub.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_upstream_hub.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:tests/test_version.py",
+      "group": "tests",
+      "sources": [
+        "tests/test_version.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/audio_dataset.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/audio_dataset.mdx"
+      ],
+      "official_title": "Create an audio dataset",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/audio_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/audio_load.mdx"
+      ],
+      "official_title": "Load audio data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/audio_process.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/audio_process.mdx"
+      ],
+      "official_title": "Process audio data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/cache.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/cache.mdx"
+      ],
+      "official_title": "Cache management",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/depth_estimation.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/depth_estimation.mdx"
+      ],
+      "official_title": "Depth estimation",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/document_dataset.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/document_dataset.mdx"
+      ],
+      "official_title": "Create a document dataset",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/document_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/document_load.mdx"
+      ],
+      "official_title": "Load document data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/faiss_es.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/faiss_es.mdx"
+      ],
+      "official_title": "Search index",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/filesystems.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/filesystems.mdx"
+      ],
+      "official_title": "Cloud storage",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/image_classification.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/image_classification.mdx"
+      ],
+      "official_title": "Image classification",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/image_dataset.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/image_dataset.mdx"
+      ],
+      "official_title": "Create an image dataset",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/image_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/image_load.mdx"
+      ],
+      "official_title": "Load image data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/image_process.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/image_process.mdx"
+      ],
+      "official_title": "Process image data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/loading.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/loading.mdx"
+      ],
+      "official_title": "Load",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/mesh_dataset.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/mesh_dataset.mdx"
+      ],
+      "official_title": "Create a mesh dataset",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/mesh_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/mesh_load.mdx"
+      ],
+      "official_title": "Load mesh data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/nifti_dataset.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/nifti_dataset.mdx"
+      ],
+      "official_title": "Create a medical imaging dataset",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/nlp_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/nlp_load.mdx"
+      ],
+      "official_title": "Load text data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/nlp_process.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/nlp_process.mdx"
+      ],
+      "official_title": "Process text data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/object_detection.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/object_detection.mdx"
+      ],
+      "official_title": "Object detection",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/process.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/process.mdx"
+      ],
+      "official_title": "Process",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/semantic_segmentation.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/semantic_segmentation.mdx"
+      ],
+      "official_title": "Semantic segmentation",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/stream.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/stream.mdx"
+      ],
+      "official_title": "Stream",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/tabular_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/tabular_load.mdx"
+      ],
+      "official_title": "Load tabular data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/tsfile_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/tsfile_load.mdx"
+      ],
+      "official_title": "Load TsFile data",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/use_with_numpy.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/use_with_numpy.mdx"
+      ],
+      "official_title": "Use with NumPy",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/use_with_pandas.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/use_with_pandas.mdx"
+      ],
+      "official_title": "Use with Pandas",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/use_with_polars.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/use_with_polars.mdx"
+      ],
+      "official_title": "Use with Polars",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/use_with_pyarrow.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/use_with_pyarrow.mdx"
+      ],
+      "official_title": "Use with PyArrow",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/use_with_pytorch.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/use_with_pytorch.mdx"
+      ],
+      "official_title": "Use with PyTorch",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/video_dataset.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/video_dataset.mdx"
+      ],
+      "official_title": "Create a video dataset",
+      "entry_kind": "official-guide"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/video_load.mdx",
+      "group": "examples",
+      "sources": [
+        "docs/source/video_load.mdx"
+      ],
+      "official_title": "Load video data",
+      "entry_kind": "official-guide"
+    }
+  ]
+}

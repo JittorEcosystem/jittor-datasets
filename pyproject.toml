@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "jittor-datasets"
+version = "2.0.0.dev1"
+description = "Pinned datasets integration and validation for Jittor"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE.txt"}
+dependencies = ["datasets==5.0.1"]
+[project.optional-dependencies]
+compat = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat"]
+test = ["pytest==7.4.4", "numpy==2.2.6", "PyYAML==6.0.3", "pyarrow==26.0.0", "pandas==3.1.0", "huggingface-hub==0.35.3", "httpx==0.28.1"]
+[tool.setuptools.packages.find]
+include = ["jittor_datasets*"]
+namespaces = false
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools", "."]
+addopts = "-p no:cacheprovider"

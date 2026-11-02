@@ -1,0 +1,19 @@
+{
+  "library": "datasets",
+  "version": "5.0.1",
+  "module": "datasets",
+  "package": "jittor-datasets",
+  "core_version": "2.0.2",
+  "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "default_suite": "offline",
+  "suites": {
+    "offline": [
+      "tests/test_splits.py",
+      "tests/test_formatting.py::ArrowExtractorTest",
+      "tests/test_formatting.py::LazyDictTest"
+    ],
+    "torch-formatting": [
+      "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes"
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+"""Offline contracts for immutable inputs, selection and generated evidence."""
+import copy,hashlib,json,subprocess,sys
+from pathlib import Path
+from types import SimpleNamespace
+import pytest
+import provenance,catalog,validation_report
+from run_upstream_tests import select,real_pass
+from benchmark import positive
+ROOT=Path(__file__).resolve().parents[1]
+
+def test_official_scope_is_complete_and_current():
+    lock=provenance.check_source();scope=catalog.check()
+    assert scope['upstream_features']
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    tasks=validation_report.make_tasks(scope,lock,names)
+    assert tasks[0]['id']=='unit-tests'
+    assert all(row['backends'][device]['status']=='unverified' for row in scope['upstream_features'] for device in catalog.DEVICES)
+
+@pytest.mark.parametrize('mutation',['change','extra','missing','symlink'])
+def test_snapshot_changes_are_rejected(tmp_path,monkeypatch,mutation):
+    root=tmp_path/'upstream/snapshot';root.mkdir(parents=True);p=root/'source.py';p.write_text('original')
+    lock={'version':'1','files':provenance.inventory(root)};(tmp_path/'upstream/lock.json').write_text(json.dumps(lock));(tmp_path/'compatibility.json').write_text(json.dumps({'version':'1'}));monkeypatch.setattr(provenance,'ROOT',tmp_path)
+    if mutation=='change':p.write_text('changed')
+    elif mutation=='extra':(root/'extra').write_text('extra')
+    elif mutation=='missing':p.unlink()
+    else:(root/'link').symlink_to(p)
+    with pytest.raises(ValueError):provenance.check_source()
+
+@pytest.mark.parametrize('mutation',['change','extra','missing'])
+def test_installed_wheel_full_payload_is_bound(tmp_path,monkeypatch,mutation):
+    package=tmp_path/'installed/lib';package.mkdir(parents=True);p=package/'__init__.py';p.write_text('original');(package/'native.so').write_bytes(b'fixed binary')
+    root=tmp_path/'repo';(root/'upstream').mkdir(parents=True)
+    expected={'lib/'+k:v for k,v in provenance.inventory(package).items()}
+    (root/'upstream/wheel.json').write_text(json.dumps({'sha256':'wheel','package_payload':expected}));(root/'compatibility.json').write_text(json.dumps({'library':'lib','module':'lib','version':'1'}));monkeypatch.setattr(provenance,'ROOT',root)
+    monkeypatch.setattr(provenance.importlib.util,'find_spec',lambda _:SimpleNamespace(origin=str(p)));monkeypatch.setattr(provenance.md,'version',lambda _:'1')
+    assert provenance.installed()['wheel_sha256']=='wheel'
+    if mutation=='change':(package/'native.so').write_bytes(b'changed binary')
+    elif mutation=='extra':(package/'extra.py').write_text('extra')
+    else:p.unlink()
+    with pytest.raises(ValueError):provenance.installed()
+
+@pytest.mark.parametrize('mutation',['change','extra','missing'])
+def test_framework_proof_checks_bytes_not_directory_names(tmp_path,monkeypatch,mutation):
+    root=tmp_path/'repo';(root/'upstream').mkdir(parents=True);base=tmp_path/'same-commit-in-name';(base/'jittor').mkdir(parents=True);p=base/'jittor/__init__.py';p.write_text('fixed source')
+    (root/'upstream/framework.json').write_text(json.dumps({'commit':'fixed','package_files':{'jittor/__init__.py':hashlib.sha256(p.read_bytes()).hexdigest()}}));(root/'compatibility.json').write_text(json.dumps({'core_commit':'fixed'}));monkeypatch.setattr(provenance,'ROOT',root)
+    monkeypatch.setattr(provenance.md,'distribution',lambda _:SimpleNamespace(locate_file=lambda _:base))
+    provenance.framework()
+    if mutation=='change':p.write_text('arbitrary source')
+    elif mutation=='extra':(base/'jittor/extra.py').write_text('extra')
+    else:p.unlink()
+    with pytest.raises(ValueError):provenance.framework()
+
+@pytest.mark.parametrize('node',['../tests/test_x.py','/tests/test_x.py','tests/../x.py','tests/unknown.py'])
+def test_official_paths_cannot_escape_or_invent_targets(node):
+    with pytest.raises(ValueError):select([node],{'test_root':'','files':{'tests/test_x.py':'hash'}})
+
+@pytest.mark.parametrize('outcome,xfail',[('skipped',None),('failed',None),('passed','expected')])
+def test_skips_and_xfails_are_not_real_passes(outcome,xfail):
+    assert not real_pass([{'when':'call','outcome':outcome,'wasxfail':xfail}])
+
+def test_new_targets_stay_unverified_and_removals_require_review():
+    scope={'cases':[],'upstream_features':[]};entry={'id':'new','group':'tests','sources':['tests/test_new.py']}
+    fresh=catalog.refresh(scope,[entry]);assert all(c['status']=='unverified' for c in fresh['upstream_features'][0]['backends'].values())
+    with pytest.raises(ValueError):catalog.refresh(fresh,[])
+
+@pytest.mark.parametrize('number',['0','-1'])
+def test_benchmark_requires_actual_work(number):
+    with pytest.raises(Exception):positive(number)
+
+def test_support_and_validation_are_current_and_all_anchors_exist():
+    subprocess.run([sys.executable,str(ROOT/'tools/support_matrix.py')],check=True)
+    scope=catalog.check();lock=provenance.check_source();tasks=validation_report.make_tasks(scope,lock,json.loads((ROOT/'support/tasks.json').read_text()))
+    for suffix in ('','.en'):
+        matrix=(ROOT/'docs'/('support'+suffix+'.md')).read_text();ledger=(ROOT/'docs'/('validation'+suffix+'.md')).read_text()
+        for task in tasks:
+            anchor=validation_report.anchor(task['id'])
+            assert matrix.count('(validation'+suffix+'.md#'+anchor+')')==4
+            assert '<a id="'+anchor+'"></a>' in ledger
+
+def test_inert_package_has_no_patch_registration():
+    import tomllib
+    config=tomllib.loads((ROOT/'pyproject.toml').read_text())
+    assert not config['project'].get('entry-points')
+    assert config['project']['optional-dependencies']['compat']
+
+
+def test_native_reference_rejects_shim_environment(monkeypatch):
+    from _runtime import runtime
+    monkeypatch.setenv('JITTOR_TORCH_SHIM','1')
+    with pytest.raises(ValueError,match='Reference inherits shim'):
+        with runtime('torch'):pass
+
+
+def test_native_reference_rejects_loaded_jittor(monkeypatch):
+    from _runtime import runtime
+    monkeypatch.delenv('JITTOR_TORCH_SHIM',raising=False)
+    monkeypatch.setitem(sys.modules,'torch',SimpleNamespace())
+    monkeypatch.setitem(sys.modules,'jittor',SimpleNamespace())
+    with pytest.raises(ValueError,match='Reference is contaminated'):
+        with runtime('torch'):pass
+
+
+def test_candidate_rejects_native_tensor_owner(monkeypatch):
+    import _runtime
+    monkeypatch.setenv('JITTOR_TORCH_SHIM','0')
+    monkeypatch.setattr(_runtime,'framework',lambda:'fixed-hash')
+    monkeypatch.setitem(sys.modules,'torch',SimpleNamespace(Tensor=type('NativeTensor',(),{})))
+    monkeypatch.setitem(sys.modules,'jittor',SimpleNamespace(Var=type('JittorVar',(),{})))
+    with pytest.raises(ValueError,match='Candidate Tensor is not Jittor'):
+        with _runtime.runtime('jittor'):pass
+
+
+def test_guide_tasks_require_executable_data_examples():
+    assert catalog.executable_guide('```python\nx = Dataset.from_dict({"id": [1]})\n```')
+    assert not catalog.executable_guide('Only prose and a schema table.')
+    tasks={row['sources'][0] for row in catalog.discover(provenance.check_source()) if row['group']=='examples'}
+    assert 'docs/source/process.mdx' in tasks
+    assert 'docs/source/use_with_pytorch.mdx' in tasks
+    for excluded in ('dataset_card','cli','use_with_jax','use_with_tensorflow','use_with_spark'):
+        assert 'docs/source/'+excluded+'.mdx' not in tasks

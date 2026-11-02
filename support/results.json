@@ -1,0 +1,710 @@
+{
+  "host": {
+    "passed": 27,
+    "command": "python tools/run_host_tests.py"
+  },
+  "official_runs": {
+    "official-host-offline": {
+      "kind": "official-tests",
+      "backend": "host",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Host data/tokenizer assertions",
+      "upstream_commit": "921c2a7c0c9494e86fd145e03f68d12fa4ef90a2",
+      "upstream": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "selection": [
+        "tests/test_splits.py",
+        "tests/test_formatting.py::ArrowExtractorTest",
+        "tests/test_formatting.py::LazyDictTest"
+      ],
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "python": "3.11.16",
+      "upstream_after": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "exit_code": 0,
+      "collected": [
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+        "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+        "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+        "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+        "tests/test_splits.py::test_named_split_inequality",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+        "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+        "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+        "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+        "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+        "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+        "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+        "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+        "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_named_split_inequality",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_named_split_inequality",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_named_split_inequality",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+          "when": "call",
+          "outcome": "skipped",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+          "when": "call",
+          "outcome": "skipped",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+          "when": "call",
+          "outcome": "skipped",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        }
+      ],
+      "collection_errors": []
+    },
+    "local-example-native-torch": {
+      "kind": "integration-example",
+      "backend": "torch",
+      "device_acceptance": false,
+      "upstream_commit": "921c2a7c0c9494e86fd145e03f68d12fa4ef90a2",
+      "upstream": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "assertions": {
+        "task": "arrow-formatting",
+        "expected_shape": [
+          2,
+          2
+        ],
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "device": "cpu",
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "python": "3.11.16",
+      "tensor_owner": "native torch",
+      "torch_version": "2.11.0+cpu",
+      "exit_code": 0
+    },
+    "official-native-torch-formatting": {
+      "kind": "official-tests",
+      "backend": "torch",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Selected official assertions with CPU runtime ownership",
+      "upstream_commit": "921c2a7c0c9494e86fd145e03f68d12fa4ef90a2",
+      "upstream": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "selection": [
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes"
+      ],
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "python": "3.11.16",
+      "tensor_owner": "native torch",
+      "torch_version": "2.11.0+cpu",
+      "upstream_after": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "exit_code": 0,
+      "collected": [
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        }
+      ],
+      "collection_errors": []
+    },
+    "local-example-jittor": {
+      "kind": "integration-example",
+      "backend": "jittor",
+      "device_acceptance": false,
+      "upstream_commit": "921c2a7c0c9494e86fd145e03f68d12fa4ef90a2",
+      "upstream": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "assertions": {
+        "task": "arrow-formatting",
+        "expected_shape": [
+          2,
+          2
+        ],
+        "dtype": "torch.int64",
+        "device": "cpu"
+      },
+      "device": "cpu",
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "python": "3.11.16",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "fallback_after": 0,
+      "exit_code": 0
+    },
+    "official-jittor-torch-formatting": {
+      "kind": "official-tests",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Selected official assertions with CPU runtime ownership",
+      "upstream_commit": "921c2a7c0c9494e86fd145e03f68d12fa4ef90a2",
+      "upstream": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "selection": [
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes"
+      ],
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "python": "3.11.16",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "fallback_after": 0,
+      "upstream_after": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "exit_code": 0,
+      "collected": [
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+        "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[None]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        }
+      ],
+      "collection_errors": []
+    }
+  }
+}
