@@ -14,6 +14,8 @@ python tools/run_upstream_tests.py --backend host --suite offline --evidence "$S
 
 Host 数据与 Rust 分词结果按 Host 记录。张量验收需要真实 Jittor Tensor 所有权、固定 core/compat 源码文件、明确设备、零 fallback 和独立原生 PyTorch 对照。
 
+教程任务由 `tools/run_guide_tasks.py` 单独验收：真实 Jittor 运行时在指定设备上创建并求和探测张量，执行期间零 fallback，锁定 upstream、wheel 与 core/compat 身份，证据写入仓外文件。`support_matrix.py` 只为具备对应运行记录、设备验收、场景断言和声明补丁（如适用）的声明生成状态；`blocked` 必须记录具体原因，未执行的配置保持 `unverified`。
+
 ```bash
 # Independent native reference environment:
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
