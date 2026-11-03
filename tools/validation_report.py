@@ -119,9 +119,9 @@ def validation(tasks,results,english,preface=''):
                 c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if task_complete(task['cases']) else 'partial') if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'
                 selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
-                selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
+                selected.update({k:case[k] for k in ('declared_scope','scope_exclusions','models','parameters','oracle','tolerances') if case.get(k)})
                 evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')' if c.get('run_id') else '—'
-                lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
+                lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or '—')+' |')
         lines.append('')
     lines+=['<a id="execution-results"></a>','','## '+('Execution summaries' if english else '执行摘要'),'']
     records=runs(results)

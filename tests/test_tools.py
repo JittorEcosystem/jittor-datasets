@@ -80,7 +80,9 @@ def test_fully_covered_task_renders_verified():
     backends={device:{'status':'not_applicable','scope':'host-side workflow'}
               for device in ('cuda','rocm','ascend')}
     backends['cpu']={'status':'supported','run_id':'run-1'}
-    case={'id':'task','backends':backends}
+    case={'id':'task','backends':backends,
+          'declared_scope':'representative host data workflow',
+          'scope_exclusions':'Hub uploads; other provider backends'}
     tasks=[{'id':'task','title':{'zh':'任务','en':'Task'},'url':None,'cases':[case]}]
     run={'backend':'jittor','device':'cpu','exit_code':0,'outcome':'passed',
          'device_acceptance':True,'upstream_commit':'fixed','upstream':{'version':'1'},
@@ -91,6 +93,7 @@ def test_fully_covered_task_renders_verified():
     ledger=validation_report.validation(tasks,results,True)
     assert matrix.count('[验证](')==1 and '[部分验证](' not in matrix
     assert '| Verified |' in ledger and '| Partially verified |' not in ledger
+    assert 'Hub uploads; other provider backends' in ledger
     assert '[Verified](' in validation_report.support(tasks,results,True)
     case['limitations']='uncovered section'
     matrix=validation_report.support(tasks,results,False)
