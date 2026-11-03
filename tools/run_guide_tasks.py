@@ -110,7 +110,8 @@ def record_success(record):
     if source:
         limitations.insert(0, "Jittor core fix required: verified against declared patch "
                               f"{source['patch_sha256'][:16]} on pinned "
-                              f"{source['base_commit'][:12]}")
+                              f"{source['base_commit'][:12]} "
+                              "(Jittor/jittor#18065, assumed to merge)")
     if limitations:
         row["limitations"] = "; ".join(dict.fromkeys(limitations))
     row["backends"][record["device"]] = {

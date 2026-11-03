@@ -5131,7 +5131,7 @@
       "selection": {
         "input": "documented representative configuration"
       },
-      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
       "framework_payload_sha256": "3bc1a7397c55bf9d6a1c52db436168d664ff160a6b1a38dd9cd8d33e15f6fa53",
