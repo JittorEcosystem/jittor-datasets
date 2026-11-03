@@ -146,22 +146,24 @@ def _tiny_texts():
 
 @scenario(NLP_PROCESS)
 def nlp_process(ctx):
-    # The guide only needs AutoTokenizer.  With the Jittor torch shim active,
-    # transformers' lazy torch integration triggers a jittor-compat
-    # ``setup.py build_ext`` that fails (missing torch metadata), while the
-    # tokenizer-only path needs no torch at all.
-    os.environ["USE_TORCH"] = "0"
-    os.environ["USE_TF"] = "0"
     transformers = ctx.require("transformers", "AutoTokenizer tokenization in the Map section")
-    ctx.note("transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path "
-             "avoids a failing jittor-compat build_ext triggered by the torch integration")
-    from datasets import ClassLabel, Dataset, Features, Value
+    ctx.note("transformers 未将 Jittor 前端识别为 PyTorch，使用其 tokenizer-only 路径；"
+             "guide 仅需 AutoTokenizer / transformers does not detect the Jittor frontend "
+             "as PyTorch and uses its tokenizer-only path; the guide only requires AutoTokenizer")
+    from datasets import ClassLabel, Dataset, Features, Value, load_dataset
 
     tokenizer = transformers.AutoTokenizer.from_pretrained("bert-base-cased")
     ctx.check("tokenizer", type(tokenizer).__name__)
 
-    # The guide tokenizes IMDB; a two-review dataset preserves the API calls.
-    dataset = Dataset.from_dict({"text": _tiny_texts(), "label": [1, 0]})
+    # The guide tokenizes IMDB; load the real dataset, falling back to a tiny
+    # local fixture only if the mirror cannot serve it.
+    try:
+        dataset = load_dataset("stanfordnlp/imdb", split="train[:2]")
+        ctx.equal("imdb rows", len(dataset), 2)
+    except Exception as error:
+        ctx.note("stanfordnlp/imdb unavailable "
+                 f"({type(error).__name__}: {error}); using two in-memory reviews")
+        dataset = Dataset.from_dict({"text": _tiny_texts(), "label": [1, 0]})
     tokenized = dataset.map(lambda examples: tokenizer(examples["text"]), batched=True)
     ctx.equal("tokenized columns", tokenized.column_names,
               ["text", "label", "input_ids", "token_type_ids", "attention_mask"])
@@ -176,32 +178,37 @@ def nlp_process(ctx):
     # The numpy shortcut avoids per-example tensor conversion.  A single-row
     # batch is used because the documented call omits padding/truncation and a
     # ragged batch cannot be converted to one dense NumPy array.
-    single = Dataset.from_dict({"text": [_tiny_texts()[0]]})
+    single = Dataset.from_dict({"text": [dataset["text"][0]]})
     numpy_tokens = single.map(
         lambda examples: tokenizer(examples["text"], return_tensors="np"), batched=True)
     numpy_row = numpy_tokens.with_format("numpy")[0]["input_ids"]
     _array(ctx, numpy_row, "numpy input_ids", (len(row["input_ids"]),))
-    ctx.note("tokenization uses two in-memory reviews instead of IMDB; the "
-             "return_tensors='np' call uses one review because no padding/truncation "
-             "is documented and ragged batches cannot become one dense array")
 
-    # -- Align: MNLI's original mapping is replaced by a small MNLI-shaped set
-    # The guide loads nyu-mll/glue mnli train (392702 rows); its ClassLabel
-    # names are preserved here so the documented alignment call is identical.
-    mnli = Dataset.from_dict(
-        {"premise": ["p1", "p2", "p3"], "hypothesis": ["h1", "h2", "h3"], "label": [0, 1, 2]},
-        features=Features({"premise": Value("string"), "hypothesis": Value("string"),
-                           "label": ClassLabel(names=["entailment", "neutral", "contradiction"])}),
-    )
+    # -- Align: the guide loads nyu-mll/glue mnli train (392702 rows) and
+    # remaps its ClassLabel names.  Use the real dataset when reachable.
+    try:
+        mnli = load_dataset("nyu-mll/glue", "mnli", split="train[:3]")
+        ctx.equal("mnli rows", len(mnli), 3)
+    except Exception as error:
+        ctx.note("nyu-mll/glue mnli unavailable "
+                 f"({type(error).__name__}: {error}); using a three-row "
+                 "MNLI-shaped dataset carrying the original ClassLabel names")
+        mnli = Dataset.from_dict(
+            {"premise": ["p1", "p2", "p3"], "hypothesis": ["h1", "h2", "h3"],
+             "label": [0, 1, 2]},
+            features=Features({"premise": Value("string"), "hypothesis": Value("string"),
+                               "label": ClassLabel(names=["entailment", "neutral",
+                                                          "contradiction"])}),
+        )
     ctx.equal("mnli original label names", mnli.features["label"].names,
               ["entailment", "neutral", "contradiction"])
     label2id = {"contradiction": 0, "neutral": 1, "entailment": 2}
     mnli_aligned = mnli.align_labels_with_mapping(label2id, "label")
     ctx.equal("aligned label names", mnli_aligned.features["label"].names,
               ["contradiction", "neutral", "entailment"])
-    ctx.equal("aligned ids", mnli_aligned["label"], [2, 1, 0])
-    ctx.note("nyu-mll/glue mnli train (392702 rows) substituted with a three-row "
-             "MNLI-shaped dataset carrying the original ClassLabel names")
+    expected_ids = [label2id[mnli.features["label"].names[value]]
+                    for value in mnli["label"]]
+    ctx.equal("aligned ids", mnli_aligned["label"], expected_ids)
     return {"workflow": "AutoTokenizer + batched Dataset.map, return_tensors='np', "
                         "align_labels_with_mapping"}
 

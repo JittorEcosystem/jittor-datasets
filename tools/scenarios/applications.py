@@ -59,12 +59,25 @@ def image_classification(ctx):
         "to image-classification batches",
     )
     import numpy as np
-    from datasets import Dataset, Image
+    from datasets import load_dataset
 
-    paths = [_png(ctx.path("images", f"leaf_{index}.png"), color)
-             for index, color in enumerate(((200, 30, 30), (30, 200, 30), (30, 30, 200)))]
-    dataset = Dataset.from_dict({"image": paths, "labels": [0, 1, 2]}).cast_column(
-        "image", Image())
+    # The guide's own Beans dataset; the local fixture is only a fallback if
+    # the mirror cannot serve it.
+    try:
+        dataset = load_dataset("AI-Lab-Makerere/beans", split="train")
+        ctx.check("beans rows", len(dataset) > 0)
+        source = "AI-Lab-Makerere/beans train"
+    except Exception as error:
+        from datasets import Dataset, Image
+
+        ctx.note("AI-Lab-Makerere/beans unavailable "
+                 f"({type(error).__name__}: {error}); using a local "
+                 "ImageFolder-shaped fixture")
+        paths = [_png(ctx.path("images", f"leaf_{index}.png"), color)
+                 for index, color in enumerate(((200, 30, 30), (30, 200, 30), (30, 30, 200)))]
+        dataset = Dataset.from_dict({"image": paths, "labels": [0, 1, 2]}).cast_column(
+            "image", Image())
+        source = "local fixture"
     transform = albumentations.Compose([
         _crop(albumentations, 256, 256),
         albumentations.HorizontalFlip(p=0.5),
@@ -80,14 +93,13 @@ def image_classification(ctx):
     example = dataset[0]
     ctx.equal("augmented image shape", example["pixel_values"].shape, (256, 256, 3))
     ctx.equal("augmented image dtype", str(example["pixel_values"].dtype), "uint8")
-    ctx.equal("augmented fields", sorted(example),
-              ["image", "labels", "pixel_values"])
+    ctx.check("augmented fields include pixel_values",
+              "pixel_values" in example and "labels" in example, True)
     batch = dataset[:2]
     ctx.equal("augmented batch rows", len(batch["pixel_values"]), 2)
-    ctx.note("the Hub beans dataset is replaced by a local ImageFolder-shaped "
-             "fixture; the guide's set_transform augmentation runs on every batch")
     return {"workflow": "albumentations Compose RandomCrop/HorizontalFlip/"
-                        "RandomBrightnessContrast applied with Dataset.set_transform"}
+                        "RandomBrightnessContrast applied with Dataset.set_transform",
+            "source": source}
 
 
 @scenario(OBJECT_DETECTION)
@@ -149,8 +161,21 @@ def object_detection(ctx):
     batch = dataset[:1]
     ctx.equal("transformed batch rows", len(batch["bbox"]), 1)
     try:
-        from torchvision.ops import box_convert  # noqa: F401
-        from torchvision.utils import draw_bounding_boxes  # noqa: F401
+        import torch
+        from torchvision.ops import box_convert
+        from torchvision.transforms.functional import pil_to_tensor
+        from torchvision.utils import draw_bounding_boxes
+
+        boxes_xyxy = box_convert(torch.tensor(example["objects"]["bbox"]),
+                                 "xywh", "xyxy")
+        ctx.equal("converted first bbox",
+                  [round(float(value), 3) for value in boxes_xyxy.numpy()[0]],
+                  [10.0, 10.0, 60.0, 50.0])
+        drawn = draw_bounding_boxes(
+            pil_to_tensor(example["image"]), boxes_xyxy, colors="red",
+            labels=[str(category) for category in example["objects"]["category"]])
+        ctx.check("bbox visualization shape", tuple(drawn.shape), (3, 240, 320))
+        ctx.check("bbox visualization dtype", "uint8" in str(drawn.dtype), True)
     except Exception as error:
         ctx.note("torchvision bbox visualization not exercised under the Jittor "
                  f"torch shim: {type(error).__name__}: {error}")

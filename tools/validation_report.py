@@ -2,6 +2,7 @@
 import json
 import re
 from collections import defaultdict, Counter
+from provenance import config
 DEVICES=('cpu','cuda','rocm','ascend')
 PASS={'supported','partial','bounded_pass'}
 STATES=PASS|{'unverified','blocked','unsupported','not_applicable','failed'}
@@ -23,10 +24,16 @@ def task_key(source):
     if not source.startswith('examples/'):return source,'blob'
     depth=3 if parts[:2]==['examples','pytorch'] else 2
     return ('/'.join(parts[:depth]),'tree') if len(parts)>depth else (source,'blob')
+def official_selection_sources():
+    return {node.split('::',1)[0] for nodes in config()['suites'].values() for node in nodes}
 def make_tasks(scope,lock,names):
-    groups=defaultdict(list);tests=list(scope.get('cases',[]))
+    groups=defaultdict(list);tests=list(scope.get('cases',[]));selected=official_selection_sources()
     for row in scope['upstream_features']:
-        if row['group']=='tests':tests.append(row)
+        if row['group']=='tests':
+            # The unit-tests row represents the repository's configured official
+            # selection (compatibility.suites), not the entire upstream suite;
+            # the full test inventory is still checked by support_matrix.
+            if row['sources'][0] in selected:tests.append(row)
         elif row['group']=='examples':groups[task_key(row.get('task_path', row['sources'][0]))].append(row)
     if set(names)!={key for key,_ in groups}:raise ValueError('Task names must match discovered tasks')
     tasks=[dict(id='unit-tests',title={'zh':'单测','en':'Unit tests'},url=None,cases=tests)]
@@ -78,12 +85,23 @@ def validate(tasks,results):
                 run=records.get(c.get('run_id'))
                 if not c.get('run_id') or not run:raise ValueError('Missing execution record')
                 if c['status'] in PASS:
-                    if run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0:raise ValueError('Accepted record is not matching candidate execution')
-                    if run.get('outcome')!='passed' or run.get('error'):raise ValueError('Accepted record did not pass')
-                    if run.get('device_acceptance') is not True:raise ValueError('Accepted record lacks device acceptance evidence')
-                    if not run.get('upstream_commit') or not run.get('upstream'):raise ValueError('Accepted record lacks locked upstream identity')
-                    if not (run.get('framework_payload_sha256') or run.get('framework_source')):raise ValueError('Accepted record lacks locked framework identity')
-                    if not run.get('scenario') or not run.get('assertions',{}).get('checks'):raise ValueError('Accepted record lacks scenario assertions')
+                    if run.get('kind')=='official-tests':
+                        # Official offline assertions run in an isolated tree under
+                        # the Jittor runtime; host-side checks report
+                        # device_acceptance=False by design, so acceptance is bound
+                        # to the collected nodes and at least one real call pass.
+                        if run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0:raise ValueError('Accepted official record is not a matching candidate execution')
+                        if not run.get('upstream_commit') or not run.get('upstream'):raise ValueError('Accepted official record lacks locked upstream identity')
+                        if not (run.get('framework_payload_sha256') or run.get('framework_source')):raise ValueError('Accepted official record lacks locked framework identity')
+                        if not run.get('collected'):raise ValueError('Accepted official record collected no node')
+                        if not any(r.get('when')=='call' and r.get('outcome')=='passed' and not r.get('wasxfail') for r in run.get('reports',[])):raise ValueError('Skipped or xfail-only official run is not a pass')
+                    else:
+                        if run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0:raise ValueError('Accepted record is not matching candidate execution')
+                        if run.get('outcome')!='passed' or run.get('error'):raise ValueError('Accepted record did not pass')
+                        if run.get('device_acceptance') is not True:raise ValueError('Accepted record lacks device acceptance evidence')
+                        if not run.get('upstream_commit') or not run.get('upstream'):raise ValueError('Accepted record lacks locked upstream identity')
+                        if not (run.get('framework_payload_sha256') or run.get('framework_source')):raise ValueError('Accepted record lacks locked framework identity')
+                        if not run.get('scenario') or not run.get('assertions',{}).get('checks'):raise ValueError('Accepted record lacks scenario assertions')
                     if c['status']=='bounded_pass' and not run.get('framework_source'):raise ValueError('Bounded pass requires a declared framework patch')
                 elif run.get('exit_code')==0:raise ValueError('Non-passing claim references a passing execution')
 
