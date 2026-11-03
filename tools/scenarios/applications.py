@@ -357,16 +357,67 @@ def faiss_es(ctx):
 
 @scenario(TSFILE_LOAD)
 def tsfile_load(ctx):
-    # datasets 5.0.1 ships the packaged ``tsfile`` builder, but every read path
-    # calls into the optional ``tsfile`` format library.
-    from datasets.packaged_modules import tsfile as tsfile_builder
-
-    ctx.check("packaged builder", tsfile_builder.__name__)
     ctx.require(
         "tsfile",
         "the official tsfile builder reads shards through tsfile.TsFileReader and "
-        "tsfile.constants.TSDataType; the tsfile>=2.3.0 format library is not installed",
+        "tsfile.constants.TSDataType",
     )
+    from datasets import load_dataset
+
+    # The guide's own Hub example: one .tsfile is recognised automatically.
+    dataset = load_dataset("tsfile/lotsa_data")
+    ctx.equal("splits", list(dataset.keys()), ["train"])
+    train = dataset["train"]
+    ctx.equal("features", train.column_names, ["timeseries_id", "time", "value"])
+    ctx.equal("device rows", len(train), 91)
+    row = train[0]
+    ctx.equal("device id", row["timeseries_id"], "Bear_assembly_Angel")
+    ctx.equal("series lengths", [len(row["time"]), len(row["value"])], [8760, 8760])
+    ctx.equal("first timestamps", [str(value) for value in row["time"][:2]],
+              ["2017-01-01 00:00:00", "2017-01-01 01:00:00"])
+    ctx.equal("last timestamp", str(row["time"][-1]), "2017-12-31 23:00:00")
+    ctx.equal("time is ascending", row["time"] == sorted(row["time"]), True)
+
+    # columns restricts FIELD columns; TAG and time are always returned.
+    selected = load_dataset("tsfile/lotsa_data", columns=["value"])
+    ctx.equal("column projection schema", selected["train"].column_names,
+              ["timeseries_id", "time", "value"])
+    ctx.equal("column projection rows", len(selected["train"]), 91)
+    selected_row = selected["train"][0]
+    ctx.equal("column projection series",
+              [len(selected_row["time"]), len(selected_row["value"])], [8760, 8760])
+
+    # Time bounds are inclusive and pushed down; integer epochs are the
+    # documented raw bound form for the default millisecond unit.
+    window = load_dataset("tsfile/lotsa_data", start_time=1483228800000,
+                          end_time=1483246800000)
+    window_row = window["train"][0]
+    ctx.equal("window length", len(window_row["time"]), 6)
+    ctx.equal("window bounds", [str(window_row["time"][0]),
+                                str(window_row["time"][-1])],
+              ["2017-01-01 00:00:00", "2017-01-01 05:00:00"])
+
+    # timestamp_unit/timestamp_tz control the Arrow timestamp type and the
+    # interpretation of the stored integer values.
+    unit = load_dataset("tsfile/lotsa_data", timestamp_unit="us",
+                        timestamp_tz="UTC")
+    unit_row = unit["train"][0]
+    ctx.equal("timestamp feature",
+              str(unit["train"].features["time"]), "List(Value('timestamp[us, tz=UTC]'))")
+    ctx.equal("timestamp tz-aware", unit_row["time"][0].tzinfo is not None, True)
+    ctx.equal("timestamp unit interpretation",
+              int(round(unit_row["time"][0].timestamp() * 1_000_000)),
+              1483228800000)
+
+    ctx.note("the datetime/date/ISO spellings of start_time/end_time raise "
+             "TypeError in the pinned datasets builder (it forwards the value "
+             "to tsfile, which expects an int); the documented integer-epoch "
+             "form is exercised instead")
+    ctx.note("local data_files mapping, table_name selection, multi-file schema "
+             "evolution, on_bad_files and the memory/output batching parameters "
+             "are not exercised")
+    return {"workflow": "load_dataset(tsfile/lotsa_data), columns projection, "
+                        "integer-epoch time pushdown, timestamp_unit/tz"}
 
 
 # -- mesh loading ------------------------------------------------------------

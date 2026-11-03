@@ -75,6 +75,27 @@ def test_not_applicable_device_renders_bilingual_reason():
         broken[0]['cases'][0]['backends']['cuda']={'status':'not_applicable'}
         validation_report.validate(broken,results)
 
+
+def test_fully_covered_task_renders_verified():
+    backends={device:{'status':'not_applicable','scope':'host-side workflow'}
+              for device in ('cuda','rocm','ascend')}
+    backends['cpu']={'status':'supported','run_id':'run-1'}
+    case={'id':'task','backends':backends}
+    tasks=[{'id':'task','title':{'zh':'任务','en':'Task'},'url':None,'cases':[case]}]
+    run={'backend':'jittor','device':'cpu','exit_code':0,'outcome':'passed',
+         'device_acceptance':True,'upstream_commit':'fixed','upstream':{'version':'1'},
+         'framework_payload_sha256':'fixed','scenario':'module.function',
+         'assertions':{'checks':[{'name':'workflow'}]}}
+    results={'official_runs':{'run-1':run}}
+    matrix=validation_report.support(tasks,results,False)
+    ledger=validation_report.validation(tasks,results,True)
+    assert matrix.count('[验证](')==1 and '[部分验证](' not in matrix
+    assert '| Verified |' in ledger and '| Partially verified |' not in ledger
+    assert '[Verified](' in validation_report.support(tasks,results,True)
+    case['limitations']='uncovered section'
+    matrix=validation_report.support(tasks,results,False)
+    assert '[部分验证](' in matrix and '[验证](' not in matrix
+
 @pytest.mark.parametrize('mutation',['change','extra','missing','symlink'])
 def test_snapshot_changes_are_rejected(tmp_path,monkeypatch,mutation):
     root=tmp_path/'upstream/snapshot';root.mkdir(parents=True);p=root/'source.py';p.write_text('original')

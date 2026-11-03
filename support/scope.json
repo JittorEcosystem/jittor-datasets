@@ -1894,8 +1894,13 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Apply transforms section: torchvision 2.11.0 imports through the Jittor torch shim, but Compose(ColorJitter, ToTensor) and set_transform cannot run: TypeError: 'ColorJitter' object is not callable"
+          "status": "bounded_pass",
+          "run_id": "guide-docs-source-image-process-mdx-cpu",
+          "selection": {
+            "workflow": "docs/source/image_process.mdx",
+            "input": "documented representative configuration",
+            "device": "cpu"
+          }
         },
         "cuda": {
           "status": "not_applicable",
@@ -1916,7 +1921,8 @@
         "docs/source/image_process.mdx"
       ],
       "official_title": "Process image data",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "limitations": "Jittor core fix required: verified against declared patch cd14301afa5d7556 on pinned 0a23c2410cf3 (Jittor/jittor#18070, assumed to merge)"
     },
     {
       "backends": {
@@ -2868,8 +2874,13 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "official workflow needs 'tsfile' (the official tsfile builder reads shards through tsfile.TsFileReader and tsfile.constants.TSDataType; the tsfile>=2.3.0 format library is not installed): ModuleNotFoundError: No module named 'tsfile'"
+          "status": "supported",
+          "run_id": "guide-docs-source-tsfile-load-mdx-cpu",
+          "selection": {
+            "workflow": "docs/source/tsfile_load.mdx",
+            "input": "documented representative configuration",
+            "device": "cpu"
+          }
         },
         "cuda": {
           "status": "not_applicable",
@@ -2890,7 +2901,8 @@
         "docs/source/tsfile_load.mdx"
       ],
       "official_title": "Load TsFile data",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "limitations": "the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead; local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised"
     },
     {
       "backends": {
@@ -2928,7 +2940,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "supported",
+          "status": "bounded_pass",
           "run_id": "guide-docs-source-use-with-pandas-mdx-cpu",
           "selection": {
             "workflow": "docs/source/use_with_pandas.mdx",
@@ -2956,12 +2968,12 @@
       ],
       "official_title": "Use with Pandas",
       "entry_kind": "official-guide",
-      "limitations": "IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers)"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
     },
     {
       "backends": {
         "cpu": {
-          "status": "supported",
+          "status": "bounded_pass",
           "run_id": "guide-docs-source-use-with-polars-mdx-cpu",
           "selection": {
             "workflow": "docs/source/use_with_polars.mdx",
@@ -2989,12 +3001,12 @@
       ],
       "official_title": "Use with Polars",
       "entry_kind": "official-guide",
-      "limitations": "IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged"
     },
     {
       "backends": {
         "cpu": {
-          "status": "supported",
+          "status": "bounded_pass",
           "run_id": "guide-docs-source-use-with-pyarrow-mdx-cpu",
           "selection": {
             "workflow": "docs/source/use_with_pyarrow.mdx",
@@ -3022,7 +3034,7 @@
       ],
       "official_title": "Use with PyArrow",
       "entry_kind": "official-guide",
-      "limitations": "IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers)"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
     },
     {
       "backends": {

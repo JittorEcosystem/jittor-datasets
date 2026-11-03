@@ -92,6 +92,7 @@ def verify_patched_framework(manifest_path):
     return {
         "base_commit": manifest["base_commit"],
         "patched_files": patched,
+        "pull_request": manifest.get("pull_request"),
         "patch_sha256": hashlib.sha256(
             json.dumps(patched, sort_keys=True).encode()).hexdigest(),
     }
@@ -108,10 +109,11 @@ def record_success(record):
     source = record.get("framework_source")
     limitations = list(record.get("assertions", {}).get("notes", []))
     if source:
+        reference = source.get("pull_request") or "Jittor/jittor#18065"
         limitations.insert(0, "Jittor core fix required: verified against declared patch "
                               f"{source['patch_sha256'][:16]} on pinned "
                               f"{source['base_commit'][:12]} "
-                              "(Jittor/jittor#18065, assumed to merge)")
+                              f"({reference}, assumed to merge)")
     if limitations:
         row["limitations"] = "; ".join(dict.fromkeys(limitations))
     row["backends"][record["device"]] = {
