@@ -42,14 +42,22 @@ def make_tasks(scope,lock,names):
 def runs(results):return results.get('official_runs',results.get('runtime_runs',{}))
 def registered(cases,device):
     return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or case.get('limitations')]
+def task_complete(cases):
+    # A task is fully covered only when no substitution or uncovered section is
+    # recorded and every device is either evidence-backed or genuinely N/A.
+    if any(case.get('limitations') for case in cases):return False
+    return all(({claim(case,device)['status'] for case in cases}<=PASS) or
+               ({claim(case,device)['status'] for case in cases}=={'not_applicable'})
+               for device in DEVICES)
 def status(cases,device):
     states={claim(c,device)['status'] for c in cases}
-    if states&PASS:return 'partial'
+    if states and states=={'not_applicable'}:return 'not_applicable'
+    if states&PASS:return 'verified' if states<=PASS and task_complete(cases) else 'partial'
     # A failure or incompatibility in one selected configuration is not a task-wide conclusion.
     if states and len(states)==1 and next(iter(states)) in {'not_applicable','blocked'}:return next(iter(states))
     return 'unverified'
 def label(state,english):
-    labels={'partial':('部分验证','Partially verified'),'unverified':('未验证','Unverified'),'blocked':('阻塞','Blocked'),'unsupported':('未支持','Unsupported'),'not_applicable':('不适用','Not applicable'),'failed':('失败','Failed')}
+    labels={'verified':('验证','Verified'),'partial':('部分验证','Partially verified'),'unverified':('未验证','Unverified'),'blocked':('阻塞','Blocked'),'unsupported':('未支持','Unsupported'),'not_applicable':('不适用','Not applicable'),'failed':('失败','Failed')}
     return labels[state][int(english)]
 def validate(tasks,results):
     records=runs(results)
@@ -108,7 +116,7 @@ def validation(tasks,results,english,preface=''):
             if not cases:
                 lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('Unverified' if english else '未验证')+' |');continue
             for case in cases:
-                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state='partial' if c['status'] in PASS else c['status']
+                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if task_complete(task['cases']) else 'partial') if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'
                 selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})

@@ -14,7 +14,7 @@ Official tests execute from an external temporary tree with original conftest, p
 
 Data and Rust tokenization assertions are recorded as Host results. Tensor acceptance requires Jittor Tensor ownership, fixed core/compat source files, explicit device placement, zero fallback and an independent native PyTorch reference.
 
-Guide tasks are accepted by `tools/run_guide_tasks.py`: the real Jittor runtime creates and sums a probe tensor on the requested device, requires zero fallback during execution, locks upstream, wheel and core/compat identity, and writes evidence outside the checkout. `support_matrix.py` emits a non-default status only when the claim has a matching execution record, device acceptance, scenario assertions and a declared patch when applicable; `blocked` claims must carry a reason and unexecuted configurations stay `unverified`.
+Guide tasks are accepted by `tools/run_guide_tasks.py`: the real Jittor runtime creates and sums a probe tensor on the requested device, requires zero fallback during execution, locks upstream, wheel and core/compat identity, and writes evidence outside the checkout. A declared patch manifest may carry a `pull_request` field, which bounded-pass limitation text cites. `support_matrix.py` emits a non-default status only when the claim has a matching execution record, device acceptance, scenario assertions and a declared patch when applicable; `blocked` claims must carry a reason and unexecuted configurations stay `unverified`. The pages render Verified only when a task has no uncovered-scope note and every applicable device passes; any unrun device keeps it Partially verified.
 
 ```bash
 # Independent native reference environment:

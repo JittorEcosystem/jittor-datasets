@@ -25,7 +25,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/loading.mdx#hugging-face-hub; selection: workflow: docs/source/loading.mdx#hugging-face-hub; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-hugging-face-hub-cpu) | 其他配置 |
+| CPU | task:docs/source/loading.mdx#hugging-face-hub; selection: workflow: docs/source/loading.mdx#hugging-face-hub; input: documented representative configuration; device: cpu | 验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-hugging-face-hub-cpu) | 其他配置 |
 | NVIDIA / CUDA | task:docs/source/loading.mdx#hugging-face-hub; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | AMD / ROCm | task:docs/source/loading.mdx#hugging-face-hub; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | Ascend | task:docs/source/loading.mdx#hugging-face-hub; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
@@ -38,7 +38,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/loading.mdx#local-and-remote-files; selection: workflow: docs/source/loading.mdx#local-and-remote-files; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-local-and-remote-files-cpu) | 其他配置 |
+| CPU | task:docs/source/loading.mdx#local-and-remote-files; selection: workflow: docs/source/loading.mdx#local-and-remote-files; input: documented representative configuration; device: cpu | 验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-local-and-remote-files-cpu) | 其他配置 |
 | NVIDIA / CUDA | task:docs/source/loading.mdx#local-and-remote-files; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | AMD / ROCm | task:docs/source/loading.mdx#local-and-remote-files; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | Ascend | task:docs/source/loading.mdx#local-and-remote-files; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
@@ -103,7 +103,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/process.mdx#concatenate; selection: workflow: docs/source/process.mdx#concatenate; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-process-mdx-concatenate-cpu) | 其他配置 |
+| CPU | task:docs/source/process.mdx#concatenate; selection: workflow: docs/source/process.mdx#concatenate; input: documented representative configuration; device: cpu | 验证 | [执行摘要](#execution-guide-docs-source-process-mdx-concatenate-cpu) | 其他配置 |
 | NVIDIA / CUDA | task:docs/source/process.mdx#concatenate; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | AMD / ROCm | task:docs/source/process.mdx#concatenate; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | Ascend | task:docs/source/process.mdx#concatenate; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
@@ -207,7 +207,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/loading.mdx#offline; selection: workflow: docs/source/loading.mdx#offline; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-offline-cpu) | 其他配置 |
+| CPU | task:docs/source/loading.mdx#offline; selection: workflow: docs/source/loading.mdx#offline; input: documented representative configuration; device: cpu | 验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-offline-cpu) | 其他配置 |
 | NVIDIA / CUDA | task:docs/source/loading.mdx#offline; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | AMD / ROCm | task:docs/source/loading.mdx#offline; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | Ascend | task:docs/source/loading.mdx#offline; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
@@ -220,7 +220,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/loading.mdx#slice-splits; selection: workflow: docs/source/loading.mdx#slice-splits; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-slice-splits-cpu) | 其他配置 |
+| CPU | task:docs/source/loading.mdx#slice-splits; selection: workflow: docs/source/loading.mdx#slice-splits; input: documented representative configuration; device: cpu | 验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-slice-splits-cpu) | 其他配置 |
 | NVIDIA / CUDA | task:docs/source/loading.mdx#slice-splits; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | AMD / ROCm | task:docs/source/loading.mdx#slice-splits; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | Ascend | task:docs/source/loading.mdx#slice-splits; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
@@ -233,7 +233,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/loading.mdx#multiprocessing; selection: workflow: docs/source/loading.mdx#multiprocessing; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-multiprocessing-cpu) | 其他配置 |
+| CPU | task:docs/source/loading.mdx#multiprocessing; selection: workflow: docs/source/loading.mdx#multiprocessing; input: documented representative configuration; device: cpu | 验证 | [执行摘要](#execution-guide-docs-source-loading-mdx-multiprocessing-cpu) | 其他配置 |
 | NVIDIA / CUDA | task:docs/source/loading.mdx#multiprocessing; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | AMD / ROCm | task:docs/source/loading.mdx#multiprocessing; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 | Ascend | task:docs/source/loading.mdx#multiprocessing; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
@@ -350,10 +350,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/use_with_pandas.mdx; selection: workflow: docs/source/use_with_pandas.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-pandas-mdx-cpu) | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
-| NVIDIA / CUDA | task:docs/source/use_with_pandas.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
-| AMD / ROCm | task:docs/source/use_with_pandas.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
-| Ascend | task:docs/source/use_with_pandas.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| CPU | task:docs/source/use_with_pandas.mdx; selection: workflow: docs/source/use_with_pandas.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-pandas-mdx-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
+| NVIDIA / CUDA | task:docs/source/use_with_pandas.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
+| AMD / ROCm | task:docs/source/use_with_pandas.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
+| Ascend | task:docs/source/use_with_pandas.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
 
 <a id="docs-source-use-with-pyarrow-mdx"></a>
 
@@ -363,10 +363,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/use_with_pyarrow.mdx; selection: workflow: docs/source/use_with_pyarrow.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-pyarrow-mdx-cpu) | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
-| NVIDIA / CUDA | task:docs/source/use_with_pyarrow.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
-| AMD / ROCm | task:docs/source/use_with_pyarrow.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
-| Ascend | task:docs/source/use_with_pyarrow.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| CPU | task:docs/source/use_with_pyarrow.mdx; selection: workflow: docs/source/use_with_pyarrow.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-pyarrow-mdx-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
+| NVIDIA / CUDA | task:docs/source/use_with_pyarrow.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
+| AMD / ROCm | task:docs/source/use_with_pyarrow.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
+| Ascend | task:docs/source/use_with_pyarrow.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge) |
 
 <a id="docs-source-use-with-polars-mdx"></a>
 
@@ -376,10 +376,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/use_with_polars.mdx; selection: workflow: docs/source/use_with_polars.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-polars-mdx-cpu) | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
-| NVIDIA / CUDA | task:docs/source/use_with_polars.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
-| AMD / ROCm | task:docs/source/use_with_polars.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
-| Ascend | task:docs/source/use_with_polars.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
+| CPU | task:docs/source/use_with_polars.mdx; selection: workflow: docs/source/use_with_polars.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-polars-mdx-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
+| NVIDIA / CUDA | task:docs/source/use_with_polars.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
+| AMD / ROCm | task:docs/source/use_with_polars.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
+| Ascend | task:docs/source/use_with_polars.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
 
 <a id="docs-source-image-load-mdx"></a>
 
@@ -402,10 +402,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/image_process.mdx; scope: Apply transforms section: torchvision 2.11.0 imports through the Jittor torch shim, but Compose(ColorJitter, ToTensor) and set_transform cannot run: TypeError: 'ColorJitter' object is not callable | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
-| AMD / ROCm | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
-| Ascend | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| CPU | task:docs/source/image_process.mdx; selection: workflow: docs/source/image_process.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-image-process-mdx-cpu) | Jittor core fix required: verified against declared patch cd14301afa5d7556 on pinned 0a23c2410cf3 (Jittor/jittor#18070, assumed to merge) |
+| NVIDIA / CUDA | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch cd14301afa5d7556 on pinned 0a23c2410cf3 (Jittor/jittor#18070, assumed to merge) |
+| AMD / ROCm | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch cd14301afa5d7556 on pinned 0a23c2410cf3 (Jittor/jittor#18070, assumed to merge) |
+| Ascend | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | Jittor core fix required: verified against declared patch cd14301afa5d7556 on pinned 0a23c2410cf3 (Jittor/jittor#18070, assumed to merge) |
 
 <a id="docs-source-image-dataset-mdx"></a>
 
@@ -584,10 +584,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/tsfile_load.mdx; scope: official workflow needs 'tsfile' (the official tsfile builder reads shards through tsfile.TsFileReader and tsfile.constants.TSDataType; the tsfile>=2.3.0 format library is not installed): ModuleNotFoundError: No module named 'tsfile' | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | task:docs/source/tsfile_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
-| AMD / ROCm | task:docs/source/tsfile_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
-| Ascend | task:docs/source/tsfile_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| CPU | task:docs/source/tsfile_load.mdx; selection: workflow: docs/source/tsfile_load.mdx; input: documented representative configuration; device: cpu | 部分验证 | [执行摘要](#execution-guide-docs-source-tsfile-load-mdx-cpu) | the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead; local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised |
+| NVIDIA / CUDA | task:docs/source/tsfile_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead; local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised |
+| AMD / ROCm | task:docs/source/tsfile_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead; local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised |
+| Ascend | task:docs/source/tsfile_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement | 不适用 | — | the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead; local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised |
 
 <a id="docs-source-mesh-load-mdx"></a>
 
@@ -1493,10 +1493,10 @@
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: row is DataFrame; observed: True, name: row shape; observed: (1, 2), name: row value; observed: ['a', np.float64(0.0)], name: batch is DataFrame; observed: True, name: batch shape; observed: (2, 2), name: column is Series; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map adds column; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter value; observed: ['b', np.float64(0.0), np.float64(1.0)], name: from_pandas rows; observed: 2, name: to_pandas rows; observed: 2, name: to_pandas values; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}; notes: IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); optional_dependencies: ; reported: workflow: pandas format DataFrame/Series, batched map/filter, IterableDataset, from_pandas/to_pandas |
+| assertions | checks: name: row is DataFrame; observed: True, name: row shape; observed: (1, 2), name: row value; observed: ['a', np.float64(0.0)], name: batch is DataFrame; observed: True, name: batch shape; observed: (2, 2), name: column is Series; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map adds column; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter value; observed: ['b', np.float64(0.0), np.float64(1.0)], name: iterable batch is DataFrame; observed: True, name: iterable batch shape; observed: (2, 2), name: from_pandas rows; observed: 2, name: to_pandas rows; observed: 2, name: to_pandas values; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}; notes: —; optional_dependencies: ; reported: workflow: pandas format DataFrame/Series, batched map/filter, IterableDataset, from_pandas/to_pandas |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pandas.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pandas-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| command | tools/run_guide_tasks.py --task docs/source/use_with_pandas.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pandas-mdx-cpu.json --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
 | error | — |
 
 原始选定节点：
@@ -1522,10 +1522,10 @@
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: row is Table; observed: True, name: row shape; observed: (1, 2), name: row values; observed: ['a'], name: batch is Table; observed: True, name: batch values; observed: ['a', 'b'], name: column is ChunkedArray; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map columns; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter values; observed: ['b'], name: Dataset(table) rows; observed: 4, name: Dataset.data.table is Table; observed: True, name: Dataset.data.table columns; observed: ['col_0', 'col_1'], name: select indices mapping; observed: True, name: exported values; observed: ['b', 'd'], name: export excludes dropped rows; observed: 2; notes: IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); optional_dependencies: ; reported: workflow: arrow format Table/ChunkedArray, Arrow compute map/filter, IterableDataset, Dataset(table), Dataset.data.table, indices mapping |
+| assertions | checks: name: row is Table; observed: True, name: row shape; observed: (1, 2), name: row values; observed: ['a'], name: batch is Table; observed: True, name: batch values; observed: ['a', 'b'], name: column is ChunkedArray; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map columns; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter values; observed: ['b'], name: streamed is Table; observed: True, name: streamed values; observed: ['a', 'b'], name: Dataset(table) rows; observed: 4, name: Dataset.data.table is Table; observed: True, name: Dataset.data.table columns; observed: ['col_0', 'col_1'], name: select indices mapping; observed: True, name: exported values; observed: ['b', 'd'], name: export excludes dropped rows; observed: 2; notes: —; optional_dependencies: ; reported: workflow: arrow format Table/ChunkedArray, Arrow compute map/filter, IterableDataset, Dataset(table), Dataset.data.table, indices mapping |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pyarrow.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pyarrow-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| command | tools/run_guide_tasks.py --task docs/source/use_with_pyarrow.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pyarrow-mdx-cpu.json --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
 | error | — |
 
 原始选定节点：
@@ -1551,10 +1551,10 @@
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: row is DataFrame; observed: True, name: row shape; observed: (1, 2), name: row values; observed: {'col_0': "['a']", 'col_1': '[0.0]'}, name: batch is DataFrame; observed: True, name: batch shape; observed: (2, 2), name: batch values; observed: {'col_0': "['a', 'b']", 'col_1': '[0.0, 0.0]'}, name: column is Series; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map columns; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter values; observed: {'col_0': "['b']", 'col_1': '[0.0]', 'col_2': '[1.0]'}, name: from_polars rows; observed: 2, name: to_polars is DataFrame; observed: True, name: to_polars values; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: extracted solution; observed: ['42', None]; notes: IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers), ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged; optional_dependencies: polars: 2.1.0; reported: workflow: polars format DataFrame/Series, expression map/filter, IterableDataset, from_polars/to_polars, str.extract data extraction |
+| assertions | checks: name: row is DataFrame; observed: True, name: row shape; observed: (1, 2), name: row values; observed: {'col_0': "['a']", 'col_1': '[0.0]'}, name: batch is DataFrame; observed: True, name: batch shape; observed: (2, 2), name: batch values; observed: {'col_0': "['a', 'b']", 'col_1': '[0.0, 0.0]'}, name: column is Series; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map columns; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter values; observed: {'col_0': "['b']", 'col_1': '[0.0]', 'col_2': '[1.0]'}, name: streamed is DataFrame; observed: True, name: streamed values; observed: {'col_0': "['a', 'b']", 'col_1': '[0.0, 0.0]'}, name: from_polars rows; observed: 2, name: to_polars is DataFrame; observed: True, name: to_polars values; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: extracted solution; observed: ['42', None]; notes: ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged; optional_dependencies: polars: 2.1.0; reported: workflow: polars format DataFrame/Series, expression map/filter, IterableDataset, from_polars/to_polars, str.extract data extraction |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_polars.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-polars-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| command | tools/run_guide_tasks.py --task docs/source/use_with_polars.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-polars-mdx-cpu.json --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
 | error | — |
 
 原始选定节点：
@@ -2135,6 +2135,64 @@
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/filesystems.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-filesystems-mdx-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+原始选定节点：
+
+
+<a id="execution-guide-docs-source-image-process-mdx-cpu"></a>
+
+### guide-docs-source-image-process-mdx-cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: mapped schema; observed: ['pixel_values'], name: pixel_values class; observed: 'PIL.PngImagePlugin.PngImageFile', name: pixel_values size; observed: (100, 100), name: pixel_values mode; observed: 'RGB', name: mapped rows; observed: 3, name: cache reload size; observed: (100, 100), name: batch_size/writer_batch_size rows; observed: 3, name: augmented batch size; observed: 1, name: torchvision ToTensor pixel_values; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu; notes: —; optional_dependencies: torchvision: 2.11.0; reported: workflow: Dataset.map(batched, remove_columns, cache, batch_size/writer_batch_size), torchvision ColorJitter + ToTensor with set_transform |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | tools/run_guide_tasks.py --task docs/source/image_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-process-mdx-cpu.json --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/colorjitter.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+原始选定节点：
+
+
+<a id="execution-guide-docs-source-tsfile-load-mdx-cpu"></a>
+
+### guide-docs-source-tsfile-load-mdx-cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: splits; observed: ['train'], name: features; observed: ['timeseries_id', 'time', 'value'], name: device rows; observed: 91, name: device id; observed: 'Bear_assembly_Angel', name: series lengths; observed: [8760, 8760], name: first timestamps; observed: ['2017-01-01 00:00:00', '2017-01-01 01:00:00'], name: last timestamp; observed: '2017-12-31 23:00:00', name: time is ascending; observed: True, name: column projection schema; observed: ['timeseries_id', 'time', 'value'], name: column projection rows; observed: 91, name: column projection series; observed: [8760, 8760], name: window length; observed: 6, name: window bounds; observed: ['2017-01-01 00:00:00', '2017-01-01 05:00:00'], name: timestamp feature; observed: "List(Value('timestamp[us, tz=UTC]'))", name: timestamp tz-aware; observed: True, name: timestamp unit interpretation; observed: 1483228800000; notes: the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead, local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised; optional_dependencies: tsfile: unknown; reported: workflow: load_dataset(tsfile/lotsa_data), columns projection, integer-epoch time pushdown, timestamp_unit/tz |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | tools/run_guide_tasks.py --task docs/source/tsfile_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-tsfile-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
 | error | — |
 
 原始选定节点：

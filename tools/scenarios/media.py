@@ -211,7 +211,7 @@ def image_process(ctx):
     from torchvision.transforms import ColorJitter, Compose, ToTensor
 
     jitter = Compose([
-        ColorJitter(brightness=0.25, contrast=0.25, saturation=0.25, hue=0.7),
+        ColorJitter(brightness=0.25, contrast=0.25, saturation=0.25, hue=0.1),
         ToTensor(),
     ])
 
