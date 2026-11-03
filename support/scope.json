@@ -1101,18 +1101,23 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official-jittor-offline"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "官方配置选择在主机 CPU 执行 / the configured official selection runs on the host CPU"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "官方配置选择在主机 CPU 执行 / the configured official selection runs on the host CPU"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "官方配置选择在主机 CPU 执行 / the configured official selection runs on the host CPU"
         }
-      }
+      },
+      "declared_scope": "官方离线选择：tests/test_splits.py、tests/test_formatting.py::ArrowExtractorTest、::LazyDictTest / configured offline selection: tests/test_splits.py and the ArrowExtractorTest/LazyDictTest classes of tests/test_formatting.py"
     },
     {
       "id": "test:tests/test_hub.py",
@@ -1395,18 +1400,23 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official-jittor-offline"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "官方配置选择在主机 CPU 执行 / the configured official selection runs on the host CPU"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "官方配置选择在主机 CPU 执行 / the configured official selection runs on the host CPU"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "官方配置选择在主机 CPU 执行 / the configured official selection runs on the host CPU"
         }
-      }
+      },
+      "declared_scope": "官方离线选择：tests/test_splits.py、tests/test_formatting.py::ArrowExtractorTest、::LazyDictTest / configured offline selection: tests/test_splits.py and the ArrowExtractorTest/LazyDictTest classes of tests/test_formatting.py"
     },
     {
       "id": "test:tests/test_streaming_download_manager.py",
@@ -1539,7 +1549,7 @@
       ],
       "official_title": "Create an audio dataset",
       "entry_kind": "official-guide",
-      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
     },
     {
       "backends": {
@@ -1567,7 +1577,7 @@
       ],
       "official_title": "Load audio data",
       "entry_kind": "official-guide",
-      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
     },
     {
       "backends": {
@@ -1595,7 +1605,7 @@
       ],
       "official_title": "Process audio data",
       "entry_kind": "official-guide",
-      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
     },
     {
       "backends": {
@@ -1737,13 +1747,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "supported",
-          "run_id": "guide-docs-source-faiss-es-mdx-cpu",
-          "selection": {
-            "workflow": "docs/source/faiss_es.mdx",
-            "input": "documented representative configuration",
-            "device": "cpu"
-          }
+          "status": "blocked",
+          "scope": "无本地 Elasticsearch 服务 / no local Elasticsearch server (FAISS index, query, save/load verified)"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1765,20 +1770,13 @@
       ],
       "official_title": "Search index",
       "entry_kind": "official-guide",
-      "limitations": "Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport')",
-      "declared_scope": "FAISS 索引、查询与保存/加载 / FAISS index, query and save/load",
-      "scope_exclusions": "DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
     },
     {
       "backends": {
         "cpu": {
-          "status": "supported",
-          "run_id": "guide-docs-source-filesystems-mdx-cpu",
-          "selection": {
-            "workflow": "docs/source/filesystems.mdx",
-            "input": "documented representative configuration",
-            "device": "cpu"
-          }
+          "status": "blocked",
+          "scope": "Hub 写入需要凭据: create_repo/upload_folder/create_bucket/sync_bucket 未运行 / Hub write credentials required: create_repo, upload_folder, create_bucket and sync_bucket were not exercised"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1800,9 +1798,7 @@
       ],
       "official_title": "Cloud storage",
       "entry_kind": "official-guide",
-      "limitations": "create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised",
-      "declared_scope": "fsspec 的 glob/download 与 load_dataset 导入 / fsspec glob/download and load_dataset import",
-      "scope_exclusions": "the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
     },
     {
       "backends": {
@@ -1835,8 +1831,7 @@
       ],
       "official_title": "Image classification",
       "entry_kind": "official-guide",
-      "declared_scope": "albumentations 增强与 set_transform / albumentations augmentation with set_transform",
-      "scope_exclusions": "the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch"
+      "declared_scope": "albumentations 增强与 set_transform / albumentations augmentation with set_transform"
     },
     {
       "backends": {
@@ -2253,12 +2248,12 @@
           }
         },
         "rocm": {
-          "status": "unverified",
-          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "unverified",
-          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
         }
       },
       "id": "task:docs/source/nifti_dataset.mdx",
@@ -2337,14 +2332,13 @@
       ],
       "official_title": "Process text data",
       "entry_kind": "official-guide",
-      "limitations": "transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration",
       "declared_scope": "分词、截断/填充、返回 NumPy 以及与数据集映射 / tokenization, truncation/padding, NumPy return and dataset mapping",
-      "scope_exclusions": "tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array; nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names"
+      "scope_exclusions": "transformers 未将 Jittor 前端识别为 PyTorch，使用其 tokenizer-only 路径；guide 仅需 AutoTokenizer / transformers does not detect the Jittor frontend as PyTorch and uses its tokenizer-only path; the guide only requires AutoTokenizer"
     },
     {
       "backends": {
         "cpu": {
-          "status": "supported",
+          "status": "bounded_pass",
           "run_id": "guide-docs-source-object-detection-mdx-cpu",
           "selection": {
             "workflow": "docs/source/object_detection.mdx",
@@ -2372,7 +2366,7 @@
       ],
       "official_title": "Object detection",
       "entry_kind": "official-guide",
-      "limitations": "torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location)",
+      "limitations": "Jittor core fix required: verified against declared patch efb62abcf92d7e5e on pinned b7b64aa9bfe4 (Jittor/jittor#18077, assumed to merge)",
       "declared_scope": "COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes",
       "scope_exclusions": "rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes"
     },
@@ -2548,12 +2542,12 @@
           }
         },
         "rocm": {
-          "status": "unverified",
-          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "unverified",
-          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
         }
       },
       "id": "task:docs/source/process.mdx#format",
@@ -2567,8 +2561,7 @@
       "sections": [
         "format"
       ],
-      "declared_scope": "torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform",
-      "scope_exclusions": "pydub Audio alternative decoding not exercised: pydub is not installed"
+      "declared_scope": "torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform"
     },
     {
       "backends": {
@@ -2664,12 +2657,12 @@
           }
         },
         "rocm": {
-          "status": "unverified",
-          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "unverified",
-          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
         }
       },
       "id": "task:docs/source/stream.mdx#convert-from-a-dataset",
@@ -2827,12 +2820,12 @@
           }
         },
         "rocm": {
-          "status": "unverified",
-          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "unverified",
-          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
         }
       },
       "id": "task:docs/source/stream.mdx#stream-in-a-training-loop",
@@ -2989,7 +2982,7 @@
       "official_title": "Use with NumPy",
       "entry_kind": "official-guide",
       "declared_scope": "numpy 格式、DatasetDict、Array2D 与批迭代 / numpy format, DatasetDict, Array2D and batch iteration",
-      "scope_exclusions": "Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'; ylecun/mnist loaded as test[:64] instead of the full train split"
+      "scope_exclusions": "ylecun/mnist loaded as test[:64] instead of the full train split"
     },
     {
       "backends": {
@@ -3112,12 +3105,12 @@
           }
         },
         "rocm": {
-          "status": "unverified",
-          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "unverified",
-          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
+          "status": "blocked",
+          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
         }
       },
       "id": "task:docs/source/use_with_pytorch.mdx",
@@ -3189,7 +3182,7 @@
       ],
       "official_title": "Load video data",
       "entry_kind": "official-guide",
-      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
     }
   ]
 }

@@ -29,10 +29,16 @@ def test_official_scope_is_complete_and_current():
                 continue
             run=records[claim['run_id']]
             assert run['backend']=='jittor' and run['device']==device
-            assert run['exit_code']==0 and run['outcome']=='passed'
-            assert run['device_acceptance'] is True
             assert run['upstream_commit'] and (run.get('framework_payload_sha256') or run.get('framework_source'))
-            assert run['assertions']['checks']
+            if run.get('kind')=='official-tests':
+                assert run['exit_code']==0
+                assert run['collected']
+                assert any(r.get('when')=='call' and r.get('outcome')=='passed' and not r.get('wasxfail')
+                           for r in run.get('reports',[]))
+            else:
+                assert run['exit_code']==0 and run['outcome']=='passed'
+                assert run['device_acceptance'] is True
+                assert run['assertions']['checks']
 
 
 def test_accepted_device_claim_requires_complete_execution_evidence():

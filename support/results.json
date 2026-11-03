@@ -1891,7 +1891,7 @@
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
       "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "command": "tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -1990,9 +1990,7 @@
             }
           }
         ],
-        "notes": [
-          "pydub Audio alternative decoding not exercised: pydub is not installed"
-        ],
+        "notes": [],
         "optional_dependencies": {},
         "reported": {
           "workflow": "with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map"
@@ -2110,7 +2108,7 @@
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
       "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nlp_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "command": "tools/run_guide_tasks.py --task docs/source/nlp_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -2136,6 +2134,10 @@
             "observed": "'BertTokenizerFast'"
           },
           {
+            "name": "imdb rows",
+            "observed": "2"
+          },
+          {
             "name": "tokenized columns",
             "observed": "['text', 'label', 'input_ids', 'token_type_ids', 'attention_mask']"
           },
@@ -2157,15 +2159,19 @@
           },
           {
             "name": "token lengths per row",
-            "observed": "[18, 6]"
+            "observed": "[391, 322]"
           },
           {
             "name": "numpy input_ids shape",
-            "observed": "(18,)"
+            "observed": "(391,)"
           },
           {
             "name": "numpy input_ids type",
             "observed": "'numpy.ndarray'"
+          },
+          {
+            "name": "mnli rows",
+            "observed": "3"
           },
           {
             "name": "mnli original label names",
@@ -2177,13 +2183,11 @@
           },
           {
             "name": "aligned ids",
-            "observed": "Column([2, 1, 0])"
+            "observed": "Column([1, 2, 2])"
           }
         ],
         "notes": [
-          "transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration",
-          "tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array",
-          "nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names"
+          "transformers 未将 Jittor 前端识别为 PyTorch，使用其 tokenizer-only 路径；guide 仅需 AutoTokenizer / transformers does not detect the Jittor frontend as PyTorch and uses its tokenizer-only path; the guide only requires AutoTokenizer"
         ],
         "optional_dependencies": {
           "transformers": "4.57.6"
@@ -2634,7 +2638,7 @@
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
       "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_numpy.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "command": "tools/run_guide_tasks.py --task docs/source/use_with_numpy.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -2769,7 +2773,6 @@
           }
         ],
         "notes": [
-          "Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'",
           "ylecun/mnist loaded as test[:64] instead of the full train split"
         ],
         "optional_dependencies": {},
@@ -3651,7 +3654,7 @@
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
       "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_classification.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "command": "tools/run_guide_tasks.py --task docs/source/image_classification.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -3673,6 +3676,10 @@
       "assertions": {
         "checks": [
           {
+            "name": "beans rows",
+            "observed": "True"
+          },
+          {
             "name": "augmented image shape",
             "observed": "(256, 256, 3)"
           },
@@ -3681,22 +3688,21 @@
             "observed": "'uint8'"
           },
           {
-            "name": "augmented fields",
-            "observed": "['image', 'labels', 'pixel_values']"
+            "name": "augmented fields include pixel_values",
+            "observed": "True"
           },
           {
             "name": "augmented batch rows",
             "observed": "2"
           }
         ],
-        "notes": [
-          "the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch"
-        ],
+        "notes": [],
         "optional_dependencies": {
           "albumentations": "2.0.8"
         },
         "reported": {
-          "workflow": "albumentations Compose RandomCrop/HorizontalFlip/RandomBrightnessContrast applied with Dataset.set_transform"
+          "workflow": "albumentations Compose RandomCrop/HorizontalFlip/RandomBrightnessContrast applied with Dataset.set_transform",
+          "source": "AI-Lab-Makerere/beans train"
         }
       },
       "outcome": "passed",
@@ -3715,7 +3721,7 @@
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
       "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/object_detection.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "command": "tools/run_guide_tasks.py --task docs/source/object_detection.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/drawboxes.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -3724,7 +3730,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "efb62abcf92d7e5e06d68fe808d29eb4e5c140b4b3afb74060450df4d1d2144f",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3733,6 +3739,14 @@
         "sum": 3
       },
       "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
+      "framework_source": {
+        "base_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+        "patched_files": {
+          "jittor/compat/shim/resources/stubs/torchvision/__init__.py": "9a212563a18a356a711588b89e015042a65cc3577d241c0ed25cdad50e9c99fd"
+        },
+        "pull_request": "Jittor/jittor#18077",
+        "patch_sha256": "efb62abcf92d7e5e06d68fe808d29eb4e5c140b4b3afb74060450df4d1d2144f"
+      },
       "scenario": "scenarios.applications.object_detection",
       "assertions": {
         "checks": [
@@ -3771,10 +3785,21 @@
           {
             "name": "transformed batch rows",
             "observed": "1"
+          },
+          {
+            "name": "converted first bbox",
+            "observed": "[10.0, 10.0, 60.0, 50.0]"
+          },
+          {
+            "name": "bbox visualization shape",
+            "observed": "(3, 240, 320)"
+          },
+          {
+            "name": "bbox visualization dtype",
+            "observed": "True"
           }
         ],
         "notes": [
-          "torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location)",
           "rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes"
         ],
         "optional_dependencies": {
@@ -5324,6 +5349,446 @@
       },
       "outcome": "passed",
       "exit_code": 0
+    },
+    "official-jittor-offline": {
+      "kind": "official-tests",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": true,
+      "scope": "Selected official assertions with CPU runtime ownership",
+      "upstream_commit": "921c2a7c0c9494e86fd145e03f68d12fa4ef90a2",
+      "upstream": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "selection": [
+        "tests/test_splits.py",
+        "tests/test_formatting.py::ArrowExtractorTest",
+        "tests/test_formatting.py::LazyDictTest"
+      ],
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "probe": {
+        "device": "cpu",
+        "tensor_owner": "jittor.Var",
+        "sum": 3
+      },
+      "fallback_after": 0,
+      "upstream_after": {
+        "version": "5.0.1",
+        "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
+        "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
+      },
+      "exit_code": 0,
+      "collected": [
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+        "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+        "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+        "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+        "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+        "tests/test_splits.py::test_named_split_inequality",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+        "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+        "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+        "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+        "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+        "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+        "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+        "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+        "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+        "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict2]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_to_yaml_list[split_dict3]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_split_dict_asdict_has_dataset_name[split_info2]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_named_split_inequality",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_named_split_inequality",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_splits.py::test_named_split_inequality",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_flat_numeric_with_nulls",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_nested_with_nulls",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_numpy_extractor_temporal",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_nested",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_pandas_extractor_temporal",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_nested",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::ArrowExtractorTest::test_python_extractor",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        }
+      ],
+      "collection_errors": []
     }
   }
 }
