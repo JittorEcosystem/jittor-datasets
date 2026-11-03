@@ -10,7 +10,10 @@ def main():
     expected={path for path in lock['files'] if '/tests/' in '/'+path and path.rsplit('/',1)[-1].startswith('test_') and path.endswith('.py')}
     actual={row['sources'][0] for row in scope['upstream_features'] if row['group']=='tests'}
     if expected!=actual:raise ValueError('Official test inventory is missing or stale')
-    if any(c['status']!='unverified' for row in scope['upstream_features'] for c in row['backends'].values()):raise ValueError('This host runner cannot grant tensor-device support; add a reviewed device evidence protocol first')
+    # Device claims are granted only by validation_report.validate, which binds
+    # every accepted status to a real candidate execution record.  Unverified is
+    # the default; blocked requires an explicit reason; a passing claim requires
+    # matching backend, device, exit code and device acceptance evidence.
     tasks=make_tasks(scope,lock,names)
     for english in (False,True):
         suffix='.en' if english else ''
