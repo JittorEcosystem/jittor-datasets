@@ -2253,10 +2253,12 @@
           }
         },
         "rocm": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
         }
       },
       "id": "task:docs/source/nifti_dataset.mdx",
@@ -2546,10 +2548,12 @@
           }
         },
         "rocm": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
         }
       },
       "id": "task:docs/source/process.mdx#format",
@@ -2660,10 +2664,12 @@
           }
         },
         "rocm": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
         }
       },
       "id": "task:docs/source/stream.mdx#convert-from-a-dataset",
@@ -2821,10 +2827,12 @@
           }
         },
         "rocm": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
         }
       },
       "id": "task:docs/source/stream.mdx#stream-in-a-training-loop",
@@ -3104,10 +3112,12 @@
           }
         },
         "rocm": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": "本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations"
         }
       },
       "id": "task:docs/source/use_with_pytorch.mdx",

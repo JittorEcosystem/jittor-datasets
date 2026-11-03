@@ -129,10 +129,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cpu; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform; scope_exclusions: pydub Audio alternative decoding not exercised: pydub is not installed | 部分验证 | [执行摘要](#execution-guide-docs-source-process-mdx-format-cpu) | — |
-| NVIDIA / CUDA | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cuda; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform; scope_exclusions: pydub Audio alternative decoding not exercised: pydub is not installed | 部分验证 | [执行摘要](#execution-guide-docs-source-process-mdx-format-cuda) | — |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| CPU | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cpu; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform; scope_exclusions: pydub Audio alternative decoding not exercised: pydub is not installed | 验证 | [执行摘要](#execution-guide-docs-source-process-mdx-format-cpu) | — |
+| NVIDIA / CUDA | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cuda; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform; scope_exclusions: pydub Audio alternative decoding not exercised: pydub is not installed | 验证 | [执行摘要](#execution-guide-docs-source-process-mdx-format-cuda) | — |
+| AMD / ROCm | task:docs/source/process.mdx#format; scope: 本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform; scope_exclusions: pydub Audio alternative decoding not exercised: pydub is not installed | 未验证 | — | — |
+| Ascend | task:docs/source/process.mdx#format; scope: 本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform; scope_exclusions: pydub Audio alternative decoding not exercised: pydub is not installed | 未验证 | — | — |
 
 <a id="docs-source-use-with-pytorch-mdx"></a>
 
@@ -142,10 +142,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cpu; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-pytorch-mdx-cpu) | — |
-| NVIDIA / CUDA | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cuda; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | 部分验证 | [执行摘要](#execution-guide-docs-source-use-with-pytorch-mdx-cuda) | — |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| CPU | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cpu; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | 验证 | [执行摘要](#execution-guide-docs-source-use-with-pytorch-mdx-cpu) | — |
+| NVIDIA / CUDA | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cuda; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | 验证 | [执行摘要](#execution-guide-docs-source-use-with-pytorch-mdx-cuda) | — |
+| AMD / ROCm | task:docs/source/use_with_pytorch.mdx; scope: 本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | 未验证 | — | — |
+| Ascend | task:docs/source/use_with_pytorch.mdx; scope: 本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | 未验证 | — | — |
 
 <a id="docs-source-nlp-load-mdx"></a>
 
@@ -246,10 +246,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cpu; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | 部分验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cpu) | — |
-| NVIDIA / CUDA | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cuda; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | 部分验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cuda) | — |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| CPU | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cpu; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | 验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cpu) | — |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cuda; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | 验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cuda) | — |
+| AMD / ROCm | task:docs/source/stream.mdx#convert-from-a-dataset; scope: 本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | 未验证 | — | — |
+| Ascend | task:docs/source/stream.mdx#convert-from-a-dataset; scope: 本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | 未验证 | — | — |
 
 <a id="docs-source-stream-mdx-shuffle"></a>
 
@@ -298,10 +298,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cpu; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | 部分验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu) | — |
-| NVIDIA / CUDA | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cuda; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | 部分验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda) | — |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| CPU | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cpu; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | 验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu) | — |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cuda; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | 验证 | [执行摘要](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda) | — |
+| AMD / ROCm | task:docs/source/stream.mdx#stream-in-a-training-loop; scope: 本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | 未验证 | — | — |
+| Ascend | task:docs/source/stream.mdx#stream-in-a-training-loop; scope: 本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | 未验证 | — | — |
 
 <a id="docs-source-stream-mdx-save"></a>
 
@@ -623,10 +623,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cpu; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | 部分验证 | [执行摘要](#execution-guide-docs-source-nifti-dataset-mdx-cpu) | — |
-| NVIDIA / CUDA | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cuda; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | 部分验证 | [执行摘要](#execution-guide-docs-source-nifti-dataset-mdx-cuda) | — |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| CPU | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cpu; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | 验证 | [执行摘要](#execution-guide-docs-source-nifti-dataset-mdx-cpu) | — |
+| NVIDIA / CUDA | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cuda; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | 验证 | [执行摘要](#execution-guide-docs-source-nifti-dataset-mdx-cuda) | — |
+| AMD / ROCm | task:docs/source/nifti_dataset.mdx; scope: 本机无 ROCm 硬件；不阻塞已验证配置 / no ROCm hardware on this host; non-blocking for verified configurations; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | 未验证 | — | — |
+| Ascend | task:docs/source/nifti_dataset.mdx; scope: 本机无 Ascend 硬件；不阻塞已验证配置 / no Ascend hardware on this host; non-blocking for verified configurations; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | 未验证 | — | — |
 
 <a id="execution-results"></a>
 
