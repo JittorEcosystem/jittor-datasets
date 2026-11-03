@@ -25,7 +25,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/loading.mdx#hugging-face-hub; selection: workflow: docs/source/loading.mdx#hugging-face-hub; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-loading-mdx-hugging-face-hub-cpu) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -38,7 +38,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/loading.mdx#local-and-remote-files; selection: workflow: docs/source/loading.mdx#local-and-remote-files; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-loading-mdx-local-and-remote-files-cpu) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -51,10 +51,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/loading.mdx#in-memory-data; selection: workflow: docs/source/loading.mdx#in-memory-data; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-loading-mdx-in-memory-data-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| NVIDIA / CUDA | task:docs/source/loading.mdx#in-memory-data; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| AMD / ROCm | task:docs/source/loading.mdx#in-memory-data; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| Ascend | task:docs/source/loading.mdx#in-memory-data; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
 
 <a id="docs-source-process-mdx-sort-shuffle-select-split-and-shard"></a>
 
@@ -64,10 +64,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/process.mdx#sort-shuffle-select-split-and-shard; selection: workflow: docs/source/process.mdx#sort-shuffle-select-split-and-shard; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-process-mdx-sort-shuffle-select-split-and-shard-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| NVIDIA / CUDA | task:docs/source/process.mdx#sort-shuffle-select-split-and-shard; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| AMD / ROCm | task:docs/source/process.mdx#sort-shuffle-select-split-and-shard; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| Ascend | task:docs/source/process.mdx#sort-shuffle-select-split-and-shard; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
 
 <a id="docs-source-process-mdx-map"></a>
 
@@ -77,10 +77,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/process.mdx#map; selection: workflow: docs/source/process.mdx#map; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-process-mdx-map-cpu) | transformers pipeline augmentation, async API inference, rank/GPU and distributed barriers are not exercised in this fixed CPU environment |
+| NVIDIA / CUDA | task:docs/source/process.mdx#map; Selection not recorded | Unverified | — | transformers pipeline augmentation, async API inference, rank/GPU and distributed barriers are not exercised in this fixed CPU environment |
+| AMD / ROCm | task:docs/source/process.mdx#map; Selection not recorded | Unverified | — | transformers pipeline augmentation, async API inference, rank/GPU and distributed barriers are not exercised in this fixed CPU environment |
+| Ascend | task:docs/source/process.mdx#map; Selection not recorded | Unverified | — | transformers pipeline augmentation, async API inference, rank/GPU and distributed barriers are not exercised in this fixed CPU environment |
 
 <a id="docs-source-process-mdx-rename-remove-cast-and-flatten"></a>
 
@@ -90,10 +90,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/process.mdx#rename-remove-cast-and-flatten; selection: workflow: docs/source/process.mdx#rename-remove-cast-and-flatten; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-process-mdx-rename-remove-cast-and-flatten-cpu) | Audio cast_column not exercised: To support encoding audio data, please install 'torchcodec'. |
+| NVIDIA / CUDA | task:docs/source/process.mdx#rename-remove-cast-and-flatten; Selection not recorded | Unverified | — | Audio cast_column not exercised: To support encoding audio data, please install 'torchcodec'. |
+| AMD / ROCm | task:docs/source/process.mdx#rename-remove-cast-and-flatten; Selection not recorded | Unverified | — | Audio cast_column not exercised: To support encoding audio data, please install 'torchcodec'. |
+| Ascend | task:docs/source/process.mdx#rename-remove-cast-and-flatten; Selection not recorded | Unverified | — | Audio cast_column not exercised: To support encoding audio data, please install 'torchcodec'. |
 
 <a id="docs-source-process-mdx-concatenate"></a>
 
@@ -103,7 +103,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/process.mdx#concatenate; selection: workflow: docs/source/process.mdx#concatenate; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-process-mdx-concatenate-cpu) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -116,10 +116,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/process.mdx#save; selection: workflow: docs/source/process.mdx#save; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-process-mdx-save-cpu) | push_to_hub and hf:// export need write credentials; local Arrow/CSV/JSON/Parquet persistence is verified |
+| NVIDIA / CUDA | task:docs/source/process.mdx#save; Selection not recorded | Unverified | — | push_to_hub and hf:// export need write credentials; local Arrow/CSV/JSON/Parquet persistence is verified |
+| AMD / ROCm | task:docs/source/process.mdx#save; Selection not recorded | Unverified | — | push_to_hub and hf:// export need write credentials; local Arrow/CSV/JSON/Parquet persistence is verified |
+| Ascend | task:docs/source/process.mdx#save; Selection not recorded | Unverified | — | push_to_hub and hf:// export need write credentials; local Arrow/CSV/JSON/Parquet persistence is verified |
 
 <a id="docs-source-process-mdx-format"></a>
 
@@ -129,10 +129,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-process-mdx-format-cpu) | pydub Audio alternative decoding not exercised: pydub is not installed |
+| NVIDIA / CUDA | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cuda | Partially verified | [Execution summary](#execution-guide-docs-source-process-mdx-format-cuda) | pydub Audio alternative decoding not exercised: pydub is not installed |
+| AMD / ROCm | task:docs/source/process.mdx#format; Selection not recorded | Unverified | — | pydub Audio alternative decoding not exercised: pydub is not installed |
+| Ascend | task:docs/source/process.mdx#format; Selection not recorded | Unverified | — | pydub Audio alternative decoding not exercised: pydub is not installed |
 
 <a id="docs-source-use-with-pytorch-mdx"></a>
 
@@ -142,10 +142,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-use-with-pytorch-mdx-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| NVIDIA / CUDA | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cuda | Partially verified | [Execution summary](#execution-guide-docs-source-use-with-pytorch-mdx-cuda) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| AMD / ROCm | task:docs/source/use_with_pytorch.mdx; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
+| Ascend | task:docs/source/use_with_pytorch.mdx; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 |
 
 <a id="docs-source-nlp-load-mdx"></a>
 
@@ -155,10 +155,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/nlp_load.mdx; selection: workflow: docs/source/nlp_load.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-nlp-load-mdx-cpu) | allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com; xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x14d44428a7d0>') |
+| NVIDIA / CUDA | task:docs/source/nlp_load.mdx; Selection not recorded | Unverified | — | allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com; xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x14d44428a7d0>') |
+| AMD / ROCm | task:docs/source/nlp_load.mdx; Selection not recorded | Unverified | — | allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com; xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x14d44428a7d0>') |
+| Ascend | task:docs/source/nlp_load.mdx; Selection not recorded | Unverified | — | allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com; xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x14d44428a7d0>') |
 
 <a id="docs-source-nlp-process-mdx"></a>
 
@@ -168,10 +168,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/nlp_process.mdx; selection: workflow: docs/source/nlp_process.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-nlp-process-mdx-cpu) | transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration; tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array; nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names |
+| NVIDIA / CUDA | task:docs/source/nlp_process.mdx; Selection not recorded | Unverified | — | transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration; tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array; nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names |
+| AMD / ROCm | task:docs/source/nlp_process.mdx; Selection not recorded | Unverified | — | transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration; tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array; nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names |
+| Ascend | task:docs/source/nlp_process.mdx; Selection not recorded | Unverified | — | transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration; tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array; nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names |
 
 <a id="docs-source-tabular-load-mdx"></a>
 
@@ -181,10 +181,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/tabular_load.mdx; selection: workflow: docs/source/tabular_load.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-tabular-load-mdx-cpu) | huggingface.co remote CSV base URL routed through hf-mirror.com; HDF5 file written with h5py from the optional overlay; NYT covid CSV replaced with a three-row in-memory states table; PostgreSQL section is documentation-only and not exercised |
+| NVIDIA / CUDA | task:docs/source/tabular_load.mdx; Selection not recorded | Unverified | — | huggingface.co remote CSV base URL routed through hf-mirror.com; HDF5 file written with h5py from the optional overlay; NYT covid CSV replaced with a three-row in-memory states table; PostgreSQL section is documentation-only and not exercised |
+| AMD / ROCm | task:docs/source/tabular_load.mdx; Selection not recorded | Unverified | — | huggingface.co remote CSV base URL routed through hf-mirror.com; HDF5 file written with h5py from the optional overlay; NYT covid CSV replaced with a three-row in-memory states table; PostgreSQL section is documentation-only and not exercised |
+| Ascend | task:docs/source/tabular_load.mdx; Selection not recorded | Unverified | — | huggingface.co remote CSV base URL routed through hf-mirror.com; HDF5 file written with h5py from the optional overlay; NYT covid CSV replaced with a three-row in-memory states table; PostgreSQL section is documentation-only and not exercised |
 
 <a id="docs-source-cache-mdx"></a>
 
@@ -194,10 +194,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/cache.mdx; selection: workflow: docs/source/cache.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-cache-mdx-cpu) | HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here; HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted |
+| NVIDIA / CUDA | task:docs/source/cache.mdx; Selection not recorded | Unverified | — | HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here; HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted |
+| AMD / ROCm | task:docs/source/cache.mdx; Selection not recorded | Unverified | — | HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here; HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted |
+| Ascend | task:docs/source/cache.mdx; Selection not recorded | Unverified | — | HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here; HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted |
 
 <a id="docs-source-loading-mdx-offline"></a>
 
@@ -207,7 +207,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/loading.mdx#offline; selection: workflow: docs/source/loading.mdx#offline; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-loading-mdx-offline-cpu) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -220,7 +220,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/loading.mdx#slice-splits; selection: workflow: docs/source/loading.mdx#slice-splits; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-loading-mdx-slice-splits-cpu) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -233,7 +233,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/loading.mdx#multiprocessing; selection: workflow: docs/source/loading.mdx#multiprocessing; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-loading-mdx-multiprocessing-cpu) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -246,10 +246,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide streams ethz/food101; a small public Hub repository is used instead |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cuda | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cuda) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide streams ethz/food101; a small public Hub repository is used instead |
+| AMD / ROCm | task:docs/source/stream.mdx#convert-from-a-dataset; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide streams ethz/food101; a small public Hub repository is used instead |
+| Ascend | task:docs/source/stream.mdx#convert-from-a-dataset; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide streams ethz/food101; a small public Hub repository is used instead |
 
 <a id="docs-source-stream-mdx-shuffle"></a>
 
@@ -259,10 +259,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/stream.mdx#shuffle; selection: workflow: docs/source/stream.mdx#shuffle; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-shuffle-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#shuffle; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods |
+| AMD / ROCm | task:docs/source/stream.mdx#shuffle; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods |
+| Ascend | task:docs/source/stream.mdx#shuffle; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods |
 
 <a id="docs-source-stream-mdx-concatenate"></a>
 
@@ -272,10 +272,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/stream.mdx#concatenate; selection: workflow: docs/source/stream.mdx#concatenate; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-concatenate-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide concatenates stories + wikipedia streams; small iterable datasets are used |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#concatenate; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide concatenates stories + wikipedia streams; small iterable datasets are used |
+| AMD / ROCm | task:docs/source/stream.mdx#concatenate; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide concatenates stories + wikipedia streams; small iterable datasets are used |
+| Ascend | task:docs/source/stream.mdx#concatenate; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide concatenates stories + wikipedia streams; small iterable datasets are used |
 
 <a id="docs-source-stream-mdx-map"></a>
 
@@ -285,10 +285,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/stream.mdx#map; selection: workflow: docs/source/stream.mdx#map; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-map-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide maps fineweb/c4 streams; a local iterable dataset is used |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#map; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide maps fineweb/c4 streams; a local iterable dataset is used |
+| AMD / ROCm | task:docs/source/stream.mdx#map; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide maps fineweb/c4 streams; a local iterable dataset is used |
+| Ascend | task:docs/source/stream.mdx#map; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide maps fineweb/c4 streams; a local iterable dataset is used |
 
 <a id="docs-source-stream-mdx-stream-in-a-training-loop"></a>
 
@@ -298,10 +298,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cuda | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture |
+| AMD / ROCm | task:docs/source/stream.mdx#stream-in-a-training-loop; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture |
+| Ascend | task:docs/source/stream.mdx#stream-in-a-training-loop; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture |
 
 <a id="docs-source-stream-mdx-save"></a>
 
@@ -311,10 +311,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/stream.mdx#save; selection: workflow: docs/source/stream.mdx#save; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-stream-mdx-save-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead; push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified |
+| NVIDIA / CUDA | task:docs/source/stream.mdx#save; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead; push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified |
+| AMD / ROCm | task:docs/source/stream.mdx#save; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead; push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified |
+| Ascend | task:docs/source/stream.mdx#save; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead; push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified |
 
 <a id="docs-source-filesystems-mdx"></a>
 
@@ -324,10 +324,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/filesystems.mdx; selection: workflow: docs/source/filesystems.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-filesystems-mdx-cpu) | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling |
+| NVIDIA / CUDA | task:docs/source/filesystems.mdx; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling |
+| AMD / ROCm | task:docs/source/filesystems.mdx; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling |
+| Ascend | task:docs/source/filesystems.mdx; Selection not recorded | Unverified | — | Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling |
 
 <a id="docs-source-use-with-numpy-mdx"></a>
 
@@ -337,10 +337,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/use_with_numpy.mdx; selection: workflow: docs/source/use_with_numpy.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-use-with-numpy-mdx-cpu) | Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'; ylecun/mnist loaded as test[:64] instead of the full train split |
+| NVIDIA / CUDA | task:docs/source/use_with_numpy.mdx; Selection not recorded | Unverified | — | Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'; ylecun/mnist loaded as test[:64] instead of the full train split |
+| AMD / ROCm | task:docs/source/use_with_numpy.mdx; Selection not recorded | Unverified | — | Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'; ylecun/mnist loaded as test[:64] instead of the full train split |
+| Ascend | task:docs/source/use_with_numpy.mdx; Selection not recorded | Unverified | — | Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'; ylecun/mnist loaded as test[:64] instead of the full train split |
 
 <a id="docs-source-use-with-pandas-mdx"></a>
 
@@ -350,10 +350,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/use_with_pandas.mdx; selection: workflow: docs/source/use_with_pandas.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-use-with-pandas-mdx-cpu) | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| NVIDIA / CUDA | task:docs/source/use_with_pandas.mdx; Selection not recorded | Unverified | — | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| AMD / ROCm | task:docs/source/use_with_pandas.mdx; Selection not recorded | Unverified | — | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| Ascend | task:docs/source/use_with_pandas.mdx; Selection not recorded | Unverified | — | IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
 
 <a id="docs-source-use-with-pyarrow-mdx"></a>
 
@@ -363,10 +363,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/use_with_pyarrow.mdx; selection: workflow: docs/source/use_with_pyarrow.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-use-with-pyarrow-mdx-cpu) | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| NVIDIA / CUDA | task:docs/source/use_with_pyarrow.mdx; Selection not recorded | Unverified | — | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| AMD / ROCm | task:docs/source/use_with_pyarrow.mdx; Selection not recorded | Unverified | — | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
+| Ascend | task:docs/source/use_with_pyarrow.mdx; Selection not recorded | Unverified | — | IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers) |
 
 <a id="docs-source-use-with-polars-mdx"></a>
 
@@ -376,10 +376,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/use_with_polars.mdx; selection: workflow: docs/source/use_with_polars.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-use-with-polars-mdx-cpu) | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
+| NVIDIA / CUDA | task:docs/source/use_with_polars.mdx; Selection not recorded | Unverified | — | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
+| AMD / ROCm | task:docs/source/use_with_polars.mdx; Selection not recorded | Unverified | — | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
+| Ascend | task:docs/source/use_with_polars.mdx; Selection not recorded | Unverified | — | IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged |
 
 <a id="docs-source-image-load-mdx"></a>
 
@@ -389,10 +389,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/image_load.mdx; selection: workflow: docs/source/image_load.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-image-load-mdx-cpu) | streaming load/filters hit a Jittor torch-shim gap in IterableDataset.__init__ (torch.Tensor.share_memory_): 'Tensor' object has no attribute 'share_memory_'; the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset; Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified; the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run |
+| NVIDIA / CUDA | task:docs/source/image_load.mdx; Selection not recorded | Unverified | — | streaming load/filters hit a Jittor torch-shim gap in IterableDataset.__init__ (torch.Tensor.share_memory_): 'Tensor' object has no attribute 'share_memory_'; the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset; Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified; the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run |
+| AMD / ROCm | task:docs/source/image_load.mdx; Selection not recorded | Unverified | — | streaming load/filters hit a Jittor torch-shim gap in IterableDataset.__init__ (torch.Tensor.share_memory_): 'Tensor' object has no attribute 'share_memory_'; the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset; Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified; the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run |
+| Ascend | task:docs/source/image_load.mdx; Selection not recorded | Unverified | — | streaming load/filters hit a Jittor torch-shim gap in IterableDataset.__init__ (torch.Tensor.share_memory_): 'Tensor' object has no attribute 'share_memory_'; the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset; Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified; the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run |
 
 <a id="docs-source-image-process-mdx"></a>
 
@@ -402,7 +402,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/image_process.mdx; scope: Apply transforms section: torchvision 2.11.0 imports through the Jittor torch shim, but Compose(ColorJitter, ToTensor) and set_transform cannot run: TypeError: 'ColorJitter' object is not callable | Blocked | — | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -415,10 +415,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/image_dataset.mdx; selection: workflow: docs/source/image_dataset.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-image-dataset-mdx-cpu) | Dataset.push_to_hub and HfApi.upload_folder need Hub credentials; the multi-file (*_file_name/*_file_names) metadata variants, WebDataset and Lance sections were not exercised |
+| NVIDIA / CUDA | task:docs/source/image_dataset.mdx; Selection not recorded | Unverified | — | Dataset.push_to_hub and HfApi.upload_folder need Hub credentials; the multi-file (*_file_name/*_file_names) metadata variants, WebDataset and Lance sections were not exercised |
+| AMD / ROCm | task:docs/source/image_dataset.mdx; Selection not recorded | Unverified | — | Dataset.push_to_hub and HfApi.upload_folder need Hub credentials; the multi-file (*_file_name/*_file_names) metadata variants, WebDataset and Lance sections were not exercised |
+| Ascend | task:docs/source/image_dataset.mdx; Selection not recorded | Unverified | — | Dataset.push_to_hub and HfApi.upload_folder need Hub credentials; the multi-file (*_file_name/*_file_names) metadata variants, WebDataset and Lance sections were not exercised |
 
 <a id="docs-source-audio-load-mdx"></a>
 
@@ -428,7 +428,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/audio_load.mdx; scope: official workflow needs 'torchcodec' (AudioFolder encoding (Audio.encode_example) and Local files/Audio decoding into a torchcodec AudioDecoder): ModuleNotFoundError: No module named 'torchcodec' | Blocked | — | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -441,7 +441,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/audio_process.mdx; scope: official workflow needs 'torchcodec' (Cast section: decoded audio.get_all_samples().data and sample_rate after resampling): ModuleNotFoundError: No module named 'torchcodec' | Blocked | — | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -454,7 +454,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/audio_dataset.mdx; scope: official workflow needs 'torchcodec' (AudioFolder encoding via Audio.encode_example and Local files section: decoded AudioDecoder object from the audio column): ModuleNotFoundError: No module named 'torchcodec' | Blocked | — | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -467,7 +467,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/video_load.mdx; scope: official workflow needs 'torchcodec' (video decoding: Video feature to torchcodec VideoDecoder plus get_frame_at/get_frames_in_range/get_frames_played_in_range): ModuleNotFoundError: No module named 'torchcodec' | Blocked | — | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -480,10 +480,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/video_dataset.mdx; selection: workflow: docs/source/video_dataset.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-video-dataset-mdx-cpu) | HfApi.upload_folder needs Hub credentials; WebDataset and Lance sections need webdataset/lance; the list-valued *_file_names variant was not exercised; .mp4 fixtures are placeholders because no encoder is installed |
+| NVIDIA / CUDA | task:docs/source/video_dataset.mdx; Selection not recorded | Unverified | — | HfApi.upload_folder needs Hub credentials; WebDataset and Lance sections need webdataset/lance; the list-valued *_file_names variant was not exercised; .mp4 fixtures are placeholders because no encoder is installed |
+| AMD / ROCm | task:docs/source/video_dataset.mdx; Selection not recorded | Unverified | — | HfApi.upload_folder needs Hub credentials; WebDataset and Lance sections need webdataset/lance; the list-valued *_file_names variant was not exercised; .mp4 fixtures are placeholders because no encoder is installed |
+| Ascend | task:docs/source/video_dataset.mdx; Selection not recorded | Unverified | — | HfApi.upload_folder needs Hub credentials; WebDataset and Lance sections need webdataset/lance; the list-valued *_file_names variant was not exercised; .mp4 fixtures are placeholders because no encoder is installed |
 
 <a id="docs-source-document-load-mdx"></a>
 
@@ -493,10 +493,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/document_load.mdx; selection: workflow: docs/source/document_load.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-document-load-mdx-cpu) | Dataset.decode(num_threads=...) is not available on this datasets build; streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs |
+| NVIDIA / CUDA | task:docs/source/document_load.mdx; Selection not recorded | Unverified | — | Dataset.decode(num_threads=...) is not available on this datasets build; streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs |
+| AMD / ROCm | task:docs/source/document_load.mdx; Selection not recorded | Unverified | — | Dataset.decode(num_threads=...) is not available on this datasets build; streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs |
+| Ascend | task:docs/source/document_load.mdx; Selection not recorded | Unverified | — | Dataset.decode(num_threads=...) is not available on this datasets build; streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs |
 
 <a id="docs-source-document-dataset-mdx"></a>
 
@@ -506,10 +506,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/document_dataset.mdx; selection: workflow: docs/source/document_dataset.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-document-dataset-mdx-cpu) | HfApi.upload_folder needs Hub credentials; the list-valued *_file_names variant was not exercised; generated PDFs stand in for the guide's resumes/invoices |
+| NVIDIA / CUDA | task:docs/source/document_dataset.mdx; Selection not recorded | Unverified | — | HfApi.upload_folder needs Hub credentials; the list-valued *_file_names variant was not exercised; generated PDFs stand in for the guide's resumes/invoices |
+| AMD / ROCm | task:docs/source/document_dataset.mdx; Selection not recorded | Unverified | — | HfApi.upload_folder needs Hub credentials; the list-valued *_file_names variant was not exercised; generated PDFs stand in for the guide's resumes/invoices |
+| Ascend | task:docs/source/document_dataset.mdx; Selection not recorded | Unverified | — | HfApi.upload_folder needs Hub credentials; the list-valued *_file_names variant was not exercised; generated PDFs stand in for the guide's resumes/invoices |
 
 <a id="docs-source-image-classification-mdx"></a>
 
@@ -519,10 +519,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/image_classification.mdx; selection: workflow: docs/source/image_classification.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-image-classification-mdx-cpu) | the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch |
+| NVIDIA / CUDA | task:docs/source/image_classification.mdx; Selection not recorded | Unverified | — | the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch |
+| AMD / ROCm | task:docs/source/image_classification.mdx; Selection not recorded | Unverified | — | the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch |
+| Ascend | task:docs/source/image_classification.mdx; Selection not recorded | Unverified | — | the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch |
 
 <a id="docs-source-object-detection-mdx"></a>
 
@@ -532,10 +532,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/object_detection.mdx; selection: workflow: docs/source/object_detection.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-object-detection-mdx-cpu) | torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location); rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes |
+| NVIDIA / CUDA | task:docs/source/object_detection.mdx; Selection not recorded | Unverified | — | torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location); rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes |
+| AMD / ROCm | task:docs/source/object_detection.mdx; Selection not recorded | Unverified | — | torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location); rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes |
+| Ascend | task:docs/source/object_detection.mdx; Selection not recorded | Unverified | — | torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location); rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes |
 
 <a id="docs-source-semantic-segmentation-mdx"></a>
 
@@ -545,10 +545,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/semantic_segmentation.mdx; selection: workflow: docs/source/semantic_segmentation.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-semantic-segmentation-mdx-cpu) | scene_parse_150 is replaced by a generated RGB image and label mask with the same image/annotation/scene_category fields; the torchvision alternative is not exercised under the Jittor torch shim |
+| NVIDIA / CUDA | task:docs/source/semantic_segmentation.mdx; Selection not recorded | Unverified | — | scene_parse_150 is replaced by a generated RGB image and label mask with the same image/annotation/scene_category fields; the torchvision alternative is not exercised under the Jittor torch shim |
+| AMD / ROCm | task:docs/source/semantic_segmentation.mdx; Selection not recorded | Unverified | — | scene_parse_150 is replaced by a generated RGB image and label mask with the same image/annotation/scene_category fields; the torchvision alternative is not exercised under the Jittor torch shim |
+| Ascend | task:docs/source/semantic_segmentation.mdx; Selection not recorded | Unverified | — | scene_parse_150 is replaced by a generated RGB image and label mask with the same image/annotation/scene_category fields; the torchvision alternative is not exercised under the Jittor torch shim |
 
 <a id="docs-source-depth-estimation-mdx"></a>
 
@@ -558,10 +558,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/depth_estimation.mdx; selection: workflow: docs/source/depth_estimation.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-depth-estimation-mdx-cpu) | sayakpaul/nyu_depth_v2 is replaced by a generated RGB image and float32 TIFF depth map; additional_targets maps the depth target to mask |
+| NVIDIA / CUDA | task:docs/source/depth_estimation.mdx; Selection not recorded | Unverified | — | sayakpaul/nyu_depth_v2 is replaced by a generated RGB image and float32 TIFF depth map; additional_targets maps the depth target to mask |
+| AMD / ROCm | task:docs/source/depth_estimation.mdx; Selection not recorded | Unverified | — | sayakpaul/nyu_depth_v2 is replaced by a generated RGB image and float32 TIFF depth map; additional_targets maps the depth target to mask |
+| Ascend | task:docs/source/depth_estimation.mdx; Selection not recorded | Unverified | — | sayakpaul/nyu_depth_v2 is replaced by a generated RGB image and float32 TIFF depth map; additional_targets maps the depth target to mask |
 
 <a id="docs-source-faiss-es-mdx"></a>
 
@@ -571,10 +571,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/faiss_es.mdx; selection: workflow: docs/source/faiss_es.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-faiss-es-mdx-cpu) | Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport'); DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows |
+| NVIDIA / CUDA | task:docs/source/faiss_es.mdx; Selection not recorded | Unverified | — | Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport'); DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows |
+| AMD / ROCm | task:docs/source/faiss_es.mdx; Selection not recorded | Unverified | — | Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport'); DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows |
+| Ascend | task:docs/source/faiss_es.mdx; Selection not recorded | Unverified | — | Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport'); DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows |
 
 <a id="docs-source-tsfile-load-mdx"></a>
 
@@ -584,7 +584,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/tsfile_load.mdx; scope: official workflow needs 'tsfile' (the official tsfile builder reads shards through tsfile.TsFileReader and tsfile.constants.TSDataType; the tsfile>=2.3.0 format library is not installed): ModuleNotFoundError: No module named 'tsfile' | Blocked | — | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -597,10 +597,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/mesh_load.mdx; selection: workflow: docs/source/mesh_load.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-mesh-load-mdx-cpu) | streaming IterableDataset.decode(False) is not exercisable under Jittor: datasets constructs IterableDataset with torch.tensor(value).share_memory_() and the shim Tensor has no share_memory_ (AttributeError at datasets/iterable_dataset.py:_maybe_share_with_torch_persistent_workers); the map-style Mesh(decode=False) path above verifies decode-disabled output; the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree |
+| NVIDIA / CUDA | task:docs/source/mesh_load.mdx; Selection not recorded | Unverified | — | streaming IterableDataset.decode(False) is not exercisable under Jittor: datasets constructs IterableDataset with torch.tensor(value).share_memory_() and the shim Tensor has no share_memory_ (AttributeError at datasets/iterable_dataset.py:_maybe_share_with_torch_persistent_workers); the map-style Mesh(decode=False) path above verifies decode-disabled output; the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree |
+| AMD / ROCm | task:docs/source/mesh_load.mdx; Selection not recorded | Unverified | — | streaming IterableDataset.decode(False) is not exercisable under Jittor: datasets constructs IterableDataset with torch.tensor(value).share_memory_() and the shim Tensor has no share_memory_ (AttributeError at datasets/iterable_dataset.py:_maybe_share_with_torch_persistent_workers); the map-style Mesh(decode=False) path above verifies decode-disabled output; the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree |
+| Ascend | task:docs/source/mesh_load.mdx; Selection not recorded | Unverified | — | streaming IterableDataset.decode(False) is not exercisable under Jittor: datasets constructs IterableDataset with torch.tensor(value).share_memory_() and the shim Tensor has no share_memory_ (AttributeError at datasets/iterable_dataset.py:_maybe_share_with_torch_persistent_workers); the map-style Mesh(decode=False) path above verifies decode-disabled output; the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree |
 
 <a id="docs-source-mesh-dataset-mdx"></a>
 
@@ -610,10 +610,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/mesh_dataset.mdx; selection: workflow: docs/source/mesh_dataset.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-mesh-dataset-mdx-cpu) | push_to_hub is not exercised: it needs an authenticated Hub write token; zip archives and Parquet metadata streaming are also left uncovered |
+| NVIDIA / CUDA | task:docs/source/mesh_dataset.mdx; Selection not recorded | Unverified | — | push_to_hub is not exercised: it needs an authenticated Hub write token; zip archives and Parquet metadata streaming are also left uncovered |
+| AMD / ROCm | task:docs/source/mesh_dataset.mdx; Selection not recorded | Unverified | — | push_to_hub is not exercised: it needs an authenticated Hub write token; zip archives and Parquet metadata streaming are also left uncovered |
+| Ascend | task:docs/source/mesh_dataset.mdx; Selection not recorded | Unverified | — | push_to_hub is not exercised: it needs an authenticated Hub write token; zip archives and Parquet metadata streaming are also left uncovered |
 
 <a id="docs-source-nifti-dataset-mdx"></a>
 
@@ -623,10 +623,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cpu | Partially verified | [Execution summary](#execution-guide-docs-source-nifti-dataset-mdx-cpu) | push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token |
+| NVIDIA / CUDA | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cuda | Partially verified | [Execution summary](#execution-guide-docs-source-nifti-dataset-mdx-cuda) | push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token |
+| AMD / ROCm | task:docs/source/nifti_dataset.mdx; Selection not recorded | Unverified | — | push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token |
+| Ascend | task:docs/source/nifti_dataset.mdx; Selection not recorded | Unverified | — | push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token |
 
 <a id="execution-results"></a>
 
@@ -805,5 +805,1339 @@ Original selected nodes:
 - `tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]`
 - `tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]`
 - `tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]`
+
+<a id="execution-guide-docs-source-loading-mdx-in-memory-data-cpu"></a>
+
+### guide-docs-source-loading-mdx-in-memory-data-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: from_dict; observed: Column([1, 2, 3]), name: from_list; observed: Column([1, 2, 3]), name: from_generator; observed: Column([1, 2, 3]), name: from_pandas rows; observed: 3, name: sharded generator rows; observed: 6, name: sharded generator fields; observed: ['line'], name: dataloader batch; observed: {'line': "'line 3-0'"}; notes: —; optional_dependencies: ; reported: workflow: Dataset.from_dict/from_list/from_generator/from_pandas and sharded IterableDataset DataLoader |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#in-memory-data' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-in-memory-data-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-process-mdx-sort-shuffle-select-split-and-shard-cpu"></a>
+
+### guide-docs-source-process-mdx-sort-shuffle-select-split-and-shard-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: mrpc train rows; observed: 3668, name: sorted labels are monotonic; observed: Column([0, 0, 0, 0, 0, ...]), name: sorted first ten; observed: [0, 0, 0, 0, 0, 0, 0, 0, '... (10 items)'], name: sorted last ten; observed: [1, 1, 1, 1, 1, 1, 1, 1, '... (10 items)'], name: shuffle preserves rows; observed: 3668, name: shuffle preserves labels; observed: [0, 0, 0, 0, 0, 0, 0, 0, '... (3668 items)'], name: iterable shuffle rows; observed: 16, name: select rows; observed: 6, name: filter 'Ar' rows; observed: 6, name: filter even rows; observed: 1834, name: split sizes; observed: {'train': '3301', 'test': '367'}, name: shard rows; observed: 6250; notes: —; optional_dependencies: ; reported: workflow: sort, shuffle, select, filter, train_test_split, shard, iterable shuffle |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#sort-shuffle-select-split-and-shard' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-sort-shuffle-select-split-and-shard-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-use-with-pytorch-mdx-cpu"></a>
+
+### guide-docs-source-use-with-pytorch-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: row tensor; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: cpu, name: batch tensor; observed: owner: jittor.Var; shape: 2, 2; dtype: torch.int64; device: cpu, name: fixed nd array; observed: owner: jittor.Var; shape: 2, 2; dtype: torch.int64; device: cpu, name: varying shapes; observed: [(2,), (1,)], name: Array2D batch; observed: owner: jittor.Var; shape: 2, 2, 2; dtype: torch.int64; device: cpu, name: class label tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cpu, name: decoded image tensor; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.uint8; device: cpu, name: decoded image batch; observed: owner: jittor.Var; shape: 2, 3, 12, 16; dtype: torch.uint8; device: cpu, name: dataloader batches; observed: 4, name: dataloader data; observed: owner: jittor.Var; shape: 4; dtype: torch.float32; device: cpu, name: dataloader label; observed: owner: jittor.Var; shape: 4; dtype: torch.int64; device: cpu, name: worker dataloader batch; observed: owner: jittor.Var; shape: 32; dtype: torch.int64; device: cpu, name: streamed dataloader batch; observed: owner: jittor.Var; shape: 32; dtype: torch.int64; device: cpu, name: distributed rank sizes; observed: [5, 5], name: stateful dataloader batch; observed: owner: jittor.Var; shape: 8; dtype: torch.int64; device: cpu; notes: —; optional_dependencies: ; reported: workflow: torch format device placement, nd arrays, feature tensors, DataLoader, workers, streaming, distributed split, checkpoint |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pytorch.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pytorch-mdx-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cpu"></a>
+
+### guide-docs-source-stream-mdx-convert-from-a-dataset-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: converted rows; observed: [0, 1, 2], name: num_shards; observed: 4, name: shuffled take rows; observed: 4, name: shuffled rows are distinct; observed: 4, name: shuffled values stay in range; observed: True, name: dataloader batch; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: cpu, name: streaming hub row fields; observed: ['date', 'id', 'package_name', 'review', 'star', 'version_id']; notes: guide streams ethz/food101; a small public Hub repository is used instead; optional_dependencies: ; reported: workflow: Dataset.to_iterable_dataset, shard+shuffle, DataLoader, load_dataset(streaming=True) |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-convert-from-a-dataset-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-shuffle-cpu"></a>
+
+### guide-docs-source-stream-mdx-shuffle-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: shuffle take rows; observed: 6, name: shuffle keeps values in range; observed: True, name: shuffle has distinct rows; observed: 6, name: set_epoch take rows; observed: 6, name: take rows; observed: 2, name: skip then take rows; observed: 3, name: sharded num_shards; observed: 2; notes: guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods; optional_dependencies: ; reported: workflow: IterableDataset.shuffle/set_epoch/take/skip/shard |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#shuffle' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-shuffle-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu"></a>
+
+### guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: checkpoint prefix; observed: [0, 1, 2], name: resume suffix; observed: [3, 4, 5], name: training batch; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: cpu, name: epoch 0 rows; observed: 3, name: epoch 1 rows; observed: 3, name: stateful dataloader batch; observed: 2; notes: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture; optional_dependencies: ; reported: workflow: IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-concatenate-cpu"></a>
+
+### guide-docs-source-stream-mdx-concatenate-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: concatenate order; observed: [0, 1, 2, 3, 4, 5], name: interleave rows; observed: 4, name: interleave values; observed: True, name: all_exhausted values; observed: [0, 1, 2, 3, 4, 5], name: horizontal shards; observed: 1, name: horizontal fields; observed: ['a', 'ids']; notes: guide concatenates stories + wikipedia streams; small iterable datasets are used; optional_dependencies: ; reported: workflow: concatenate_datasets axis 0/1 and interleave_datasets on IterableDataset |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#concatenate' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-concatenate-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-map-cpu"></a>
+
+### guide-docs-source-stream-mdx-map-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: mapped text; observed: ['My text: a', 'My text: b', 'My text: c'], name: removed fields; observed: ['text'], name: batched chunks; observed: ['a', 'b', 'c'], name: filtered rows; observed: [1, 3], name: batch count; observed: 2, name: batch size; observed: 2, name: drop_last_batch count; observed: 1; notes: guide maps fineweb/c4 streams; a local iterable dataset is used; optional_dependencies: ; reported: workflow: IterableDataset.map/filter/batch with batched and indexing options |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#map' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-map-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-save-cpu"></a>
+
+### guide-docs-source-stream-mdx-save-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: csv round trip; observed: Column([0, 1, 2, 3, 4, ...]), name: json round trip; observed: Column([0, 1, 2, 3, 4, ...]), name: parquet round trip; observed: Column([0, 1, 2, 3, 4, ...]), name: to_dict batched; observed: [[0, 1, 2], [3, 4, 5]], name: to_pandas; observed: [0, 1, 2, 3, 4, 5], name: shard files; observed: 1; notes: to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead, push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified; optional_dependencies: ; reported: workflow: IterableDataset.to_csv/to_json/to_parquet/to_dict/to_pandas and per-shard export |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#save' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-save-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-loading-mdx-hugging-face-hub-cpu"></a>
+
+### guide-docs-source-loading-mdx-hugging-face-hub-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: splits; observed: ['test', 'train'], name: train rows; observed: 5, name: test rows; observed: 5, name: train columns; observed: ['id', 'package_name', 'review', 'date', 'star', 'version_id'], name: revision rows; observed: {'train': '5', 'test': '5'}, name: data_files rows; observed: 2; notes: —; optional_dependencies: ; reported: workflow: load_dataset(repo_id), revision=main, data_files mapping |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#hugging-face-hub' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-hugging-face-hub-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-loading-mdx-local-and-remote-files-cpu"></a>
+
+### guide-docs-source-loading-mdx-local-and-remote-files-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: csv rows; observed: 2, name: csv features; observed: {'a': "Value('int64')", 'b': "Value('float64')", 'c': "Value('large_string')", 'd': "Value('bool')"}, name: json rows; observed: 2, name: nested json rows; observed: 2, name: parquet rows; observed: 3, name: arrow rows; observed: 3, name: from_file rows; observed: 3, name: remote csv rows; observed: 5, name: hf:// csv rows; observed: 5; notes: —; optional_dependencies: ; reported: workflow: load_dataset for csv/json/nested-json/parquet/arrow, remote HTTP and hf:// files |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#local-and-remote-files' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-local-and-remote-files-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-process-mdx-map-cpu"></a>
+
+### guide-docs-source-process-mdx-map-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: add_prefix first; observed: 'My sentence: ', name: remove_columns schema; observed: ['sentence2', 'label', 'idx', 'new_sentence'], name: with_indices prefix; observed: '0: ', name: num_proc map matches; observed: ['0: Referring to him as only " the witness " , Amrozi accused his brother of deliberately distorting his evidence .', "1: Yucaipa bought Dominick 's in 1995 for $ 693 million and sold it to Safeway for $ 1.8 billion in 1998 .", "2: On June, name: chunked rows; observed: 10470, name: chunk width; observed: 50, name: DatasetDict.map splits; observed: ['test', 'train', 'validation'], name: DatasetDict.map rows; observed: 3668; notes: transformers pipeline augmentation, async API inference, rank/GPU and distributed barriers are not exercised in this fixed CPU environment; optional_dependencies: ; reported: workflow: map single/batched/with_indices/remove_columns/num_proc, DatasetDict.map |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#map' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-map-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-process-mdx-concatenate-cpu"></a>
+
+### guide-docs-source-process-mdx-concatenate-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: concatenate rows; observed: 3, name: concatenate order; observed: Column(['a', 'b', 'c']), name: horizontal schema; observed: ['text', 'label', 'ids'], name: interleave probabilities seed 42; observed: Column([10, 11, 20, 12, 0, ...]), name: interleave all_exhausted; observed: Column([0, 10, 20, 1, 11, ...]); notes: —; optional_dependencies: ; reported: workflow: concatenate axis 0/1 and interleave_datasets deterministic strategies |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#concatenate' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-concatenate-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-process-mdx-save-cpu"></a>
+
+### guide-docs-source-process-mdx-save-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: save_to_disk round trip; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: to_csv round trip; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: to_json round trip; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: to_parquet round trip; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: to_dict; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: to_pandas; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: to_polars; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}; notes: push_to_hub and hf:// export need write credentials; local Arrow/CSV/JSON/Parquet persistence is verified; optional_dependencies: ; reported: workflow: save_to_disk/load_from_disk, to_csv/json/parquet, to_dict/to_pandas/to_polars |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#save' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-save-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-process-mdx-format-cpu"></a>
+
+### guide-docs-source-process-mdx-format-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: string stays python; observed: 'foo', name: single torch token tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cpu, name: batched torch token tensor; observed: owner: jittor.Var; shape: 2, 3; dtype: torch.int64; device: cpu, name: format reset; observed: None, name: set_format tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cpu, name: set_format recorded; observed: 'torch', name: numpy batch; observed: {'text': '(2,)', 'tokens': '(2, 3)'}, name: pandas batch rows; observed: 2, name: pandas map upper; observed: ['FOO', 'BAR'], name: arrow batch type; observed: 'Table', name: custom transform text; observed: 'foo', name: custom transform tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cpu; notes: pydub Audio alternative decoding not exercised: pydub is not installed; optional_dependencies: ; reported: workflow: with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-nlp-load-mdx-cpu"></a>
+
+### guide-docs-source-nlp-load-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: splits; observed: ['test', 'train'], name: train lines; observed: Column(['line one', 'line two', 'line three']), name: test lines; observed: Column(['test line']), name: data_dir rows; observed: 3, name: data_dir splits; observed: ['train'], name: paragraph rows; observed: 3, name: paragraph first; observed: 'first paragraph line 1\nfirst paragraph line 2', name: document rows; observed: 1, name: document preserves whole file; observed: 'first paragraph line 1\nfirst paragraph line 2\n\nsecond paragraph\n\n\nthird paragraph\n', name: grep pattern shards; observed: 4, name: remote columns; observed: ['text'], name: remote rows; observed: 10; notes: allenai/c4 shard pattern substituted with two local text shards, huggingface.co remote URL served through hf-mirror.com, xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x14d44428a7d0>'); optional_dependencies: ; reported: workflow: text data_files/data_dir/sample_by paragraph+document, grep pattern, remote HTTP text, xml document loader |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nlp_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-nlp-process-mdx-cpu"></a>
+
+### guide-docs-source-nlp-process-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: tokenizer; observed: 'BertTokenizerFast', name: tokenized columns; observed: ['text', 'label', 'input_ids', 'token_type_ids', 'attention_mask'], name: input_ids cls token; observed: 101, name: input_ids sep token; observed: 102, name: attention mask all ones; observed: {1}, name: token type ids zeros; observed: {0}, name: token lengths per row; observed: [18, 6], name: numpy input_ids shape; observed: (18,), name: numpy input_ids type; observed: 'numpy.ndarray', name: mnli original label names; observed: ['entailment', 'neutral', 'contradiction'], name: aligned label names; observed: ['contradiction', 'neutral', 'entailment'], name: aligned ids; observed: Column([2, 1, 0]); notes: transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration, tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array, nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names; optional_dependencies: transformers: 4.57.6; reported: workflow: AutoTokenizer + batched Dataset.map, return_tensors='np', align_labels_with_mapping |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nlp_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-tabular-load-mdx-cpu"></a>
+
+### guide-docs-source-tabular-load-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: single csv rows; observed: 2, name: multiple csv rows; observed: 3, name: csv columns; observed: ['id', 'name', 'score'], name: csv split sizes; observed: {'train': '2', 'test': '1'}, name: remote csv sizes; observed: {'train': '5', 'test': '5'}, name: zipped csv rows; observed: 2, name: from_pandas rows; observed: 3, name: from_pandas columns; observed: ['id', 'label'], name: from_pandas split sizes; observed: [2, 1], name: hdf5 rows; observed: 4, name: hdf5 columns; observed: ['col_0', 'col_1'], name: sql states rows; observed: 3, name: sql columns; observed: ['index', 'date', 'state', 'fips', 'cases', 'deaths'], name: sql filter rows; observed: 2, name: sql query rows; observed: 2, name: sql query filter rows; observed: 0; notes: huggingface.co remote CSV base URL routed through hf-mirror.com, HDF5 file written with h5py from the optional overlay, NYT covid CSV replaced with a three-row in-memory states table; PostgreSQL section is documentation-only and not exercised; optional_dependencies: h5py: 3.16.0; sqlalchemy: 2.1.6; reported: workflow: csv single/multiple/splits/remote/zip, from_pandas splits, hdf5 load, sqlite from_sql table+query+filter |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/tabular_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-tabular-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-cache-mdx-cpu"></a>
+
+### guide-docs-source-cache-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: cached rows; observed: 3, name: cache_dir arrow files; observed: ['csv-train.arrow'], name: HF_DATASETS_CACHE env; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-oya5rl8o/cache/from_hf_datasets_cache', name: HF_HOME datasets cache; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-oya5rl8o/cache/hf_home/datasets', name: force_redownload rows; observed: 3, name: download mode builder; observed: 'csv', name: mapped rows; observed: 3, name: cleanup returns int; observed: True, name: removed cache files; observed: 0, name: cached map identical; observed: Column([2, 3, 4]), name: load_from_cache_file=False rows; observed: Column([2, 3, 4]), name: map invocations; observed: 9, name: caching enabled initially; observed: True, name: disable_caching; observed: False, name: uncached map rows; observed: Column([2, 4, 6]), name: enable_caching; observed: True, name: in-memory threshold; observed: 104857600, name: in-memory rows; observed: 3; notes: HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here, HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted; optional_dependencies: ; reported: workflow: cache_dir, HF_DATASETS_CACHE/HF_HOME, force_redownload, cleanup_cache_files, load_from_cache_file=False, disable_caching, IN_MEMORY_MAX_SIZE |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/cache.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-cache-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-loading-mdx-offline-cpu"></a>
+
+### guide-docs-source-loading-mdx-offline-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: warm cache rows; observed: 5, name: offline reload; observed: 'offline rows 5'; notes: —; optional_dependencies: ; reported: workflow: load from cache with HF_HUB_OFFLINE=1 |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#offline' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-offline-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-loading-mdx-slice-splits-cpu"></a>
+
+### guide-docs-source-loading-mdx-slice-splits-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: train rows; observed: 3668, name: train+validation rows; observed: 4076, name: train[10:20] rows; observed: 10, name: ReadInstruction rows; observed: 10, name: train[:10%] rows; observed: 367, name: ReadInstruction percent rows; observed: 367, name: train[:10%]+train[-80%] rows; observed: 3301, name: pct1_dropremainder rows; observed: 72, name: cross-validation folds; observed: 2, name: fold sizes; observed: [367, 367]; notes: —; optional_dependencies: ; reported: workflow: string and ReadInstruction slices, percentages, pct1_dropremainder, cross-validation |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#slice-splits' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-slice-splits-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-loading-mdx-multiprocessing-cpu"></a>
+
+### guide-docs-source-loading-mdx-multiprocessing-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: num_proc rows; observed: 20, name: num_proc values; observed: [0, 1, 2, 3, 4, 10, 11, 12, '... (20 items)'], name: hub num_proc splits; observed: {'train': '3668', 'validation': '408', 'test': '1725'}; notes: —; optional_dependencies: ; reported: workflow: load_dataset(num_proc=2) for local shards and a Hub dataset |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#multiprocessing' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-multiprocessing-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-use-with-numpy-mdx-cpu"></a>
+
+### guide-docs-source-use-with-numpy-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: numpy row shape; observed: (2,), name: numpy row type; observed: 'numpy.ndarray', name: numpy batch shape; observed: (2, 2), name: numpy batch type; observed: 'numpy.ndarray', name: DatasetDict splits; observed: ['test', 'train'], name: DatasetDict numpy batch shape; observed: (2, 2), name: DatasetDict numpy batch type; observed: 'numpy.ndarray', name: fixed nd row shape; observed: (2, 2), name: fixed nd row type; observed: 'numpy.ndarray', name: varying dtype; observed: 'object', name: varying items; observed: [[1, 2], [3]], name: Array2D row shape; observed: (2, 2), name: Array2D row type; observed: 'numpy.ndarray', name: Array2D batch shape; observed: (2, 2, 2), name: Array2D batch type; observed: 'numpy.ndarray', name: ClassLabel values; observed: [0, 0, 1], name: string stays python; observed: np.str_('a'), name: decoded image shape; observed: (12, 16, 3), name: decoded image type; observed: 'numpy.ndarray', name: image dtype; observed: 'uint8', name: decoded image batch shape; observed: (2, 12, 16, 3), name: decoded image batch type; observed: 'numpy.ndarray', name: mnist rows; observed: 64, name: mnist image batch shape; observed: (32, 28, 28), name: mnist image batch type; observed: 'numpy.ndarray', name: mnist image dtype; observed: 'uint8', name: mnist label batch shape; observed: (32,), name: mnist label batch type; observed: 'numpy.ndarray'; notes: Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile', ylecun/mnist loaded as test[:64] instead of the full train split; optional_dependencies: ; reported: workflow: numpy format rows/batches, DatasetDict, n-d arrays, Array2D, ClassLabel, string passthrough, Image, iter(batch_size) |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_numpy.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-use-with-pandas-mdx-cpu"></a>
+
+### guide-docs-source-use-with-pandas-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: row is DataFrame; observed: True, name: row shape; observed: (1, 2), name: row value; observed: ['a', np.float64(0.0)], name: batch is DataFrame; observed: True, name: batch shape; observed: (2, 2), name: column is Series; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map adds column; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter value; observed: ['b', np.float64(0.0), np.float64(1.0)], name: from_pandas rows; observed: 2, name: to_pandas rows; observed: 2, name: to_pandas values; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}; notes: IterableDataset pandas format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); optional_dependencies: ; reported: workflow: pandas format DataFrame/Series, batched map/filter, IterableDataset, from_pandas/to_pandas |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pandas.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pandas-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-use-with-pyarrow-mdx-cpu"></a>
+
+### guide-docs-source-use-with-pyarrow-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: row is Table; observed: True, name: row shape; observed: (1, 2), name: row values; observed: ['a'], name: batch is Table; observed: True, name: batch values; observed: ['a', 'b'], name: column is ChunkedArray; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map columns; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter values; observed: ['b'], name: Dataset(table) rows; observed: 4, name: Dataset.data.table is Table; observed: True, name: Dataset.data.table columns; observed: ['col_0', 'col_1'], name: select indices mapping; observed: True, name: exported values; observed: ['b', 'd'], name: export excludes dropped rows; observed: 2; notes: IterableDataset arrow format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers); optional_dependencies: ; reported: workflow: arrow format Table/ChunkedArray, Arrow compute map/filter, IterableDataset, Dataset(table), Dataset.data.table, indices mapping |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pyarrow.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pyarrow-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-use-with-polars-mdx-cpu"></a>
+
+### guide-docs-source-use-with-polars-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: row is DataFrame; observed: True, name: row shape; observed: (1, 2), name: row values; observed: {'col_0': "['a']", 'col_1': '[0.0]'}, name: batch is DataFrame; observed: True, name: batch shape; observed: (2, 2), name: batch values; observed: {'col_0': "['a', 'b']", 'col_1': '[0.0, 0.0]'}, name: column is Series; observed: True, name: column values; observed: ['a', 'b', 'c', 'd'], name: map columns; observed: ['col_0', 'col_1', 'col_2'], name: map col_2; observed: [1.0, 1.0], name: filter rows; observed: 1, name: filter values; observed: {'col_0': "['b']", 'col_1': '[0.0]', 'col_2': '[1.0]'}, name: from_polars rows; observed: 2, name: to_polars is DataFrame; observed: True, name: to_polars values; observed: {'text': "['foo', 'bar']", 'label': '[0, 1]'}, name: extracted solution; observed: ['42', None]; notes: IterableDataset polars format not exercised: jittor-compat torch.Tensor lacks share_memory_ (datasets/iterable_dataset.py:2465 _maybe_share_with_torch_persistent_workers), ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged; optional_dependencies: polars: 2.1.0; reported: workflow: polars format DataFrame/Series, expression map/filter, IterableDataset, from_polars/to_polars, str.extract data extraction |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_polars.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-polars-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-image-load-mdx-cpu"></a>
+
+### guide-docs-source-image-load-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: image feature; observed: 'Image(mode=None, decode=True)', name: decoded image class; observed: 'PIL.PngImagePlugin.PngImageFile', name: decoded image size; observed: (16, 12), name: decoded image mode; observed: 'RGB', name: row-wise decode count; observed: 2, name: undecoded path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-_g19zm90/images/image_1.png', name: undecoded bytes; observed: None, name: imagefolder splits; observed: ['train'], name: imagefolder rows; observed: 6, name: imagefolder label names; observed: ['cat', 'dog'], name: imagefolder first label; observed: 0, name: imagefolder last label; observed: 1, name: imagefolder first image; observed: 'PngImageFile', name: manual builder rows; observed: 6, name: drop_labels schema; observed: ['image'], name: filtered rows; observed: 3, name: filtered label names; observed: ['cat', 'dog']; notes: streaming load/filters hit a Jittor torch-shim gap in IterableDataset.__init__ (torch.Tensor.share_memory_): 'Tensor' object has no attribute 'share_memory_', the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset, Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified, the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run; optional_dependencies: ; reported: workflow: cast_column Image/decode=False, ImageFolder labels/splits/drop_labels/streaming filters, Image decoding toggles |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-image-dataset-mdx-cpu"></a>
+
+### guide-docs-source-image-dataset-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: imagefolder splits; observed: ['test', 'train'], name: train label names; observed: ['cat', 'dog'], name: split rows; observed: {'train': '6', 'test': '2'}, name: explicit builder splits; observed: ['test', 'train'], name: drop_labels schema; observed: ['image'], name: caption rows; observed: 3, name: caption text; observed: 'a golden retriever playing with a ball', name: caption schema; observed: ['image', 'text'], name: drop_metadata schema; observed: ['image'], name: detection rows; observed: 2, name: detection objects; observed: {'bbox': '[[302.0, 109.0, 73.0, 52.0]]', 'categories': '[0]'}; notes: Dataset.push_to_hub and HfApi.upload_folder need Hub credentials; the multi-file (*_file_name/*_file_names) metadata variants, WebDataset and Lance sections were not exercised; optional_dependencies: ; reported: workflow: ImageFolder class labels/multi-split/metadata.csv captioning/metadata.jsonl objects/drop_labels/drop_metadata |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-video-dataset-mdx-cpu"></a>
+
+### guide-docs-source-video-dataset-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: local video feature; observed: "Video(decode=True, stream_index=None, dimension_order='NCHW', num_ffmpeg_threads=1, device='cpu', seek_mode='exact')", name: videofolder splits; observed: ['test', 'train'], name: videofolder label names; observed: ['cat', 'dog'], name: split rows; observed: {'train': '2', 'test': '2'}, name: explicit builder splits; observed: ['test', 'train'], name: drop_labels schema; observed: ['video'], name: caption rows; observed: 3, name: caption text; observed: 'This is a golden retriever playing with a ball', name: caption schema; observed: ['video', 'text'], name: multiple-file rows; observed: 2, name: multiple-file schema; observed: ['left', 'right']; notes: HfApi.upload_folder needs Hub credentials; WebDataset and Lance sections need webdataset/lance; the list-valued *_file_names variant was not exercised; .mp4 fixtures are placeholders because no encoder is installed; optional_dependencies: ; reported: workflow: VideoFolder multi-split labels/metadata.csv captions/metadata.jsonl multiple files/drop_labels |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/video_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-video-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-document-load-mdx-cpu"></a>
+
+### guide-docs-source-document-load-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: pdf feature; observed: 'Pdf(decode=True)', name: undecoded pdf path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-o2oizlft/pdfs/pdf_1.pdf', name: undecoded pdf bytes; observed: None, name: pdffolder splits; observed: ['train'], name: pdffolder rows; observed: 4, name: pdffolder label names; observed: ['invoice', 'resume'], name: pdffolder feature; observed: 'Pdf(decode=True)', name: drop_labels schema; observed: ['pdf'], name: pdfplumber version; observed: '0.11.10', name: decoded pdf class; observed: 'pdfplumber.pdf.PDF', name: decoded page count; observed: 1, name: first page repr; observed: '&lt;Page:1>', name: extracted text; observed: 'Hello document one', name: extract_tables; observed: [], name: rendered page image; observed: {'size': '(200, 200)', 'mode': "'P'"}, name: pdffolder decoded class; observed: 'PDF'; notes: Dataset.decode(num_threads=...) is not available on this datasets build, streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs; optional_dependencies: pdfplumber: 0.11.10; reported: workflow: Pdf cast_column/decode=False, PdfFolder labels/drop_labels, pdfplumber page text/tables/to_image, decode toggles |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/document_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-document-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-document-dataset-mdx-cpu"></a>
+
+### guide-docs-source-document-dataset-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: local pdf feature; observed: 'Pdf(decode=True)', name: pdffolder splits; observed: ['test', 'train'], name: pdffolder label names; observed: ['invoice', 'resume'], name: split rows; observed: {'train': '4', 'test': '1'}, name: explicit builder splits; observed: ['test', 'train'], name: drop_labels schema; observed: ['pdf'], name: ocr rows; observed: 3, name: ocr text; observed: 'Invoice 1234 from 01/01/1970', name: ocr schema; observed: ['pdf', 'text'], name: multiple-document rows; observed: 2, name: multiple-document schema; observed: ['input', 'output'], name: pdffolder decoded class; observed: 'pdfplumber.pdf.PDF', name: pdffolder page text; observed: 'invoice document 1'; notes: HfApi.upload_folder needs Hub credentials; the list-valued *_file_names variant was not exercised; generated PDFs stand in for the guide's resumes/invoices; optional_dependencies: pdfplumber: 0.11.10; reported: workflow: PdfFolder multi-split labels/metadata.csv OCR text/metadata.jsonl multiple documents/drop_labels/decode |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/document_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-document-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-image-classification-mdx-cpu"></a>
+
+### guide-docs-source-image-classification-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: augmented image shape; observed: (256, 256, 3), name: augmented image dtype; observed: 'uint8', name: augmented fields; observed: ['image', 'labels', 'pixel_values'], name: augmented batch rows; observed: 2; notes: the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch; optional_dependencies: albumentations: 2.0.8; reported: workflow: albumentations Compose RandomCrop/HorizontalFlip/RandomBrightnessContrast applied with Dataset.set_transform |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_classification.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-object-detection-mdx-cpu"></a>
+
+### guide-docs-source-object-detection-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: detection image shape; observed: (480, 480, 3), name: detection bbox count; observed: 2, name: detection categories; observed: [4.0, 0.0], name: bbox width scale; observed: True, name: bbox height scale; observed: True, name: bbox width scale; observed: True, name: bbox height scale; observed: True, name: horizontal flip mirrors bbox centers; observed: True, name: transformed batch rows; observed: 1; notes: torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location), rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes; optional_dependencies: albumentations: 2.0.8; reported: workflow: albumentations BboxParams COCO Resize/HorizontalFlip/RandomBrightnessContrast and Dataset.set_transform batching |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/object_detection.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-semantic-segmentation-mdx-cpu"></a>
+
+### guide-docs-source-semantic-segmentation-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: segmentation image shape; observed: (256, 256, 3), name: segmentation mask shape; observed: (256, 256), name: segmentation mask dtype; observed: 'uint8', name: segmentation mask classes; observed: [0, 1, 2]; notes: scene_parse_150 is replaced by a generated RGB image and label mask with the same image/annotation/scene_category fields; the torchvision alternative is not exercised under the Jittor torch shim; optional_dependencies: albumentations: 2.0.8; reported: workflow: albumentations Resize/RandomBrightnessContrast applied to image and mask through Dataset.set_transform |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/semantic_segmentation.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-semantic-segmentation-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-depth-estimation-mdx-cpu"></a>
+
+### guide-docs-source-depth-estimation-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: depth image shape; observed: (448, 576, 3), name: depth map shape; observed: (448, 576), name: depth map dtype; observed: 'float32', name: depth map stays positive; observed: True; notes: sayakpaul/nyu_depth_v2 is replaced by a generated RGB image and float32 TIFF depth map; additional_targets maps the depth target to mask; optional_dependencies: albumentations: 2.0.8; reported: workflow: albumentations additional_targets depth pipeline with HorizontalFlip/RandomCrop/brightness/gamma/HSV |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/depth_estimation.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-depth-estimation-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-faiss-es-mdx-cpu"></a>
+
+### guide-docs-source-faiss-es-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: faiss version; observed: '1.15.1', name: search corpus rows; observed: 8, name: index wrapper; observed: 'FaissIndex', name: faiss index type; observed: 'IndexFlat', name: faiss dimension; observed: 16, name: nearest line; observed: 'document 3 about topic 3', name: nearest score; observed: 0.0, name: nearest count; observed: 3, name: k larger than corpus; observed: 8, name: k larger first line; observed: 'document 3 about topic 3', name: range_search limits; observed: [0, 1], name: range_search indices; observed: [3], name: range_search distance; observed: 0.0, name: faiss index written; observed: True, name: reloaded nearest line; observed: 'document 3 about topic 3', name: reloaded nearest score; observed: 0.0; notes: Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport'), DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows; optional_dependencies: faiss: 1.15.1; reported: workflow: Dataset.add_faiss_index, get_nearest_examples, range_search, save_faiss_index/load_faiss_index with local embeddings |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/faiss_es.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-faiss-es-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-mesh-load-mdx-cpu"></a>
+
+### guide-docs-source-mesh-load-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: mesh file kinds; observed: ['Scene', 'Trimesh', 'Trimesh'], name: glb scene geometries; observed: 1, name: glb scene extents; observed: [1.0, 2.0, 3.0], name: stl vertices; observed: 8, name: ply faces; observed: 12, name: decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-8cr9hkcv/local/model.stl', name: decode=False bytes; observed: None, name: meshfolder splits; observed: ['train'], name: meshfolder columns; observed: ['mesh', 'label'], name: meshfolder label names; observed: ['diya', 'kalash'], name: meshfolder labels; observed: Column([0, 0, 1, 1]), name: meshfolder decoded; observed: True, name: auto-detected folder columns; observed: ['mesh', 'label'], name: auto-detected folder rows; observed: 4, name: drop_labels columns; observed: ['mesh']; notes: streaming IterableDataset.decode(False) is not exercisable under Jittor: datasets constructs IterableDataset with torch.tensor(value).share_memory_() and the shim Tensor has no share_memory_ (AttributeError at datasets/iterable_dataset.py:_maybe_share_with_torch_persistent_workers); the map-style Mesh(decode=False) path above verifies decode-disabled output, the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree; optional_dependencies: trimesh: 5.2.0; reported: workflow: Mesh cast_column decode/decode=False, MeshFolder labels and auto-detection, drop_labels; streaming decode blocked by shim Tensor.share_memory_ |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/mesh_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-mesh-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-mesh-dataset-mdx-cpu"></a>
+
+### guide-docs-source-mesh-dataset-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: local mesh kinds; observed: ['Scene', 'Trimesh', 'Trimesh'], name: label splits; observed: ['test', 'train'], name: inferred label names; observed: ['diya', 'kalash'], name: inferred train labels; observed: Column([0, 1]), name: inferred test labels; observed: Column([0, 1]), name: labeled mesh decoded; observed: True, name: caption columns; observed: ['mesh', 'text'], name: caption value; observed: 'A brass diya with a small bowl and raised wick holder', name: caption mesh decoded; observed: True, name: multi mesh columns; observed: ['input', 'output'], name: multi mesh decoded; observed: {'input': 'True', 'output': 'True'}, name: list mesh columns; observed: ['parts', 'label'], name: list mesh count; observed: 2, name: list mesh decoded; observed: True, name: metadata filter rows; observed: 1, name: metadata filter value; observed: 'first', name: drop_metadata columns; observed: ['mesh']; notes: push_to_hub is not exercised: it needs an authenticated Hub write token; zip archives and Parquet metadata streaming are also left uncovered; optional_dependencies: trimesh: 5.2.0; reported: workflow: cast_column(Mesh), MeshFolder label inference across splits, caption metadata, multiple mesh fields, mesh lists, filters, drop_metadata |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/mesh_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-mesh-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-nifti-dataset-mdx-cpu"></a>
+
+### guide-docs-source-nifti-dataset-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: nifti image owner; observed: True, name: nifti image shape; observed: (32, 32, 32), name: nifti first voxel; observed: 1.0, name: nifti second voxel; observed: 2.0, name: nifti decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-vf38_tv2/local/scan_001.nii.gz', name: nifti decode=False bytes; observed: None, name: nifti folder splits; observed: ['test', 'train', 'validation'], name: nifti folder rows; observed: {'train': '2', 'validation': '1', 'test': '1'}, name: nifti folder columns; observed: ['nifti', 'patient_id', 'age', 'diagnosis'], name: nifti folder patient; observed: 'P001', name: nifti folder image owner; observed: True, name: nifti folder image shape; observed: (8, 8, 8), name: nifti torch tensor; observed: owner: jittor.Var; shape: 32, 32, 32; dtype: torch.float64; device: cpu, name: nifti slices plotted; observed: 3, name: nifti slice figure written; observed: True; notes: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token; optional_dependencies: nibabel: 5.4.2; reported: workflow: Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-process-mdx-rename-remove-cast-and-flatten-cpu"></a>
+
+### guide-docs-source-process-mdx-rename-remove-cast-and-flatten-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7543 32-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: renamed schema; observed: ['sentenceA', 'sentenceB', 'label', 'idx'], name: removed schema; observed: ['sentenceA', 'sentenceB', 'idx'], name: remove many; observed: ['idx'], name: select_columns; observed: ['sentenceA', 'sentenceB', 'idx'], name: select single; observed: ['idx'], name: named column; observed: ['idx'], name: cast label names; observed: ['negative', 'positive'], name: cast idx type; observed: 'int64', name: flatten schema; observed: ['id', 'answers.text', 'answers.answer_start']; notes: Audio cast_column not exercised: To support encoding audio data, please install 'torchcodec'.; optional_dependencies: ; reported: workflow: rename_column, remove_columns, select_columns, cast, cast_column, flatten |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#rename-remove-cast-and-flatten' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-rename-remove-cast-and-flatten-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-process-mdx-format-cuda"></a>
+
+### guide-docs-source-process-mdx-format-cuda
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: string stays python; observed: 'foo', name: single torch token tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda, name: batched torch token tensor; observed: owner: jittor.Var; shape: 2, 3; dtype: torch.int64; device: cuda, name: format reset; observed: None, name: set_format tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda, name: set_format recorded; observed: 'torch', name: numpy batch; observed: {'text': '(2,)', 'tokens': '(2, 3)'}, name: pandas batch rows; observed: 2, name: pandas map upper; observed: ['FOO', 'BAR'], name: arrow batch type; observed: 'Table', name: custom transform text; observed: 'foo', name: custom transform tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda; notes: pydub Audio alternative decoding not exercised: pydub is not installed; optional_dependencies: ; reported: workflow: with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-nifti-dataset-mdx-cuda"></a>
+
+### guide-docs-source-nifti-dataset-mdx-cuda
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: nifti image owner; observed: True, name: nifti image shape; observed: (32, 32, 32), name: nifti first voxel; observed: 1.0, name: nifti second voxel; observed: 2.0, name: nifti decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-5m1621gl/local/scan_001.nii.gz', name: nifti decode=False bytes; observed: None, name: nifti folder splits; observed: ['test', 'train', 'validation'], name: nifti folder rows; observed: {'train': '2', 'validation': '1', 'test': '1'}, name: nifti folder columns; observed: ['nifti', 'patient_id', 'age', 'diagnosis'], name: nifti folder patient; observed: 'P001', name: nifti folder image owner; observed: True, name: nifti folder image shape; observed: (8, 8, 8), name: nifti torch tensor; observed: owner: jittor.Var; shape: 32, 32, 32; dtype: torch.float64; device: cuda, name: nifti slices plotted; observed: 3, name: nifti slice figure written; observed: True; notes: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token; optional_dependencies: nibabel: 5.4.2; reported: workflow: Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-use-with-pytorch-mdx-cuda"></a>
+
+### guide-docs-source-use-with-pytorch-mdx-cuda
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: row tensor; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: cuda, name: batch tensor; observed: owner: jittor.Var; shape: 2, 2; dtype: torch.int64; device: cuda, name: fixed nd array; observed: owner: jittor.Var; shape: 2, 2; dtype: torch.int64; device: cuda, name: varying shapes; observed: [(2,), (1,)], name: Array2D batch; observed: owner: jittor.Var; shape: 2, 2, 2; dtype: torch.int64; device: cuda, name: class label tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda, name: decoded image tensor; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.uint8; device: cuda, name: decoded image batch; observed: owner: jittor.Var; shape: 2, 3, 12, 16; dtype: torch.uint8; device: cuda, name: dataloader batches; observed: 4, name: dataloader data; observed: owner: jittor.Var; shape: 4; dtype: torch.float32; device: cuda, name: dataloader label; observed: owner: jittor.Var; shape: 4; dtype: torch.int64; device: cuda, name: worker dataloader batch; observed: owner: jittor.Var; shape: 32; dtype: torch.int64; device: cuda, name: streamed dataloader batch; observed: owner: jittor.Var; shape: 32; dtype: torch.int64; device: cuda, name: distributed rank sizes; observed: [5, 5], name: stateful dataloader batch; observed: owner: jittor.Var; shape: 8; dtype: torch.int64; device: cuda; notes: —; optional_dependencies: ; reported: workflow: torch format device placement, nd arrays, feature tensors, DataLoader, workers, streaming, distributed split, checkpoint |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pytorch.mdx --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pytorch-mdx-cuda.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cuda"></a>
+
+### guide-docs-source-stream-mdx-convert-from-a-dataset-cuda
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: converted rows; observed: [0, 1, 2], name: num_shards; observed: 4, name: shuffled take rows; observed: 4, name: shuffled rows are distinct; observed: 4, name: shuffled values stay in range; observed: True, name: dataloader batch; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: cuda, name: streaming hub row fields; observed: ['date', 'id', 'package_name', 'review', 'star', 'version_id']; notes: guide streams ethz/food101; a small public Hub repository is used instead; optional_dependencies: ; reported: workflow: Dataset.to_iterable_dataset, shard+shuffle, DataLoader, load_dataset(streaming=True) |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-convert-from-a-dataset-cuda.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda"></a>
+
+### guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: checkpoint prefix; observed: [0, 1, 2], name: resume suffix; observed: [3, 4, 5], name: training batch; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: cuda, name: epoch 0 rows; observed: 3, name: epoch 1 rows; observed: 3, name: stateful dataloader batch; observed: 2; notes: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture; optional_dependencies: ; reported: workflow: IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-filesystems-mdx-cpu"></a>
+
+### guide-docs-source-filesystems-mdx-cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7543 32-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: fsspec glob count; observed: 2, name: fsspec download count; observed: 2, name: loaded rows; observed: [0, 1, 2, 10, 11, 12], name: hf filesystem entries; observed: True, name: parsed shard count; observed: 2, name: parsed names; observed: False; notes: create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised, the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling; optional_dependencies: ; reported: workflow: fsspec filesystem glob/download, HfFileSystem read, IterableDataset batch parse |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/filesystems.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-filesystems-mdx-cpu.json --record --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/share-memory.json --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| error | — |
+
+Original selected nodes:
+
 
 Host tooling checks: 28 passed.
