@@ -1763,7 +1763,7 @@
       ],
       "official_title": "Cloud storage",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling"
     },
     {
       "backends": {
@@ -1979,7 +1979,7 @@
       "sections": [
         "in-memory-data"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
     },
     {
       "backends": {
@@ -2298,7 +2298,7 @@
       "sections": [
         "sort-shuffle-select-split-and-shard"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
     },
     {
       "backends": {
@@ -2546,7 +2546,7 @@
         "convert-from-a-dataset",
         "column-indexing"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide streams ethz/food101; a small public Hub repository is used instead"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide streams ethz/food101; a small public Hub repository is used instead"
     },
     {
       "backends": {
@@ -2582,7 +2582,7 @@
         "reshuffle",
         "split-dataset"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods"
     },
     {
       "backends": {
@@ -2617,7 +2617,7 @@
         "concatenate",
         "interleave"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide concatenates stories + wikipedia streams; small iterable datasets are used"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide concatenates stories + wikipedia streams; small iterable datasets are used"
     },
     {
       "backends": {
@@ -2653,7 +2653,7 @@
         "rename-remove-and-cast",
         "batch"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; guide maps fineweb/c4 streams; a local iterable dataset is used"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide maps fineweb/c4 streams; a local iterable dataset is used"
     },
     {
       "backends": {
@@ -2693,7 +2693,7 @@
       "sections": [
         "stream-in-a-training-loop"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture"
     },
     {
       "backends": {
@@ -2728,7 +2728,7 @@
         "save",
         "export"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3; to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead; push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead; push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified"
     },
     {
       "backends": {
@@ -2938,7 +2938,7 @@
       ],
       "official_title": "Use with PyTorch",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3"
+      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
     },
     {
       "backends": {
