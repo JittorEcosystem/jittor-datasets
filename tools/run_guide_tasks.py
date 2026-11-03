@@ -219,6 +219,7 @@ def main():
         _cleanup(work)
     if code == 0:
         record["outcome"] = "passed"
+        record["exit_code"] = 0
     write_evidence(out, record)
     if code != 0:
         print("FAILED: " + record["error"])

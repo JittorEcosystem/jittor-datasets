@@ -45,17 +45,25 @@ def _tensor_placement(path):
     return False
 
 
-def run(task, device, evidence, optional, timeout, record=True):
+def run(task, device, evidence, optional, timeout, record=True, patched=None):
     evidence.parent.mkdir(parents=True, exist_ok=True)
     evidence.unlink(missing_ok=True)
     command = [sys.executable, str(ROOT / "tools/run_guide_tasks.py"),
                "--task", task, "--device", device, "--evidence", str(evidence)]
     if record:
         command.append("--record")
+    if patched:
+        command += ["--patched-framework", str(patched)]
     for path in optional:
         command += ["--optional-path", path]
     environment = dict(os.environ)
     environment["JT_BACKEND"] = "cuda" if device == "cuda" else "cpu"
+    environment["JT_USE_CUDA"] = "1" if device == "cuda" else "0"
+    # A CPU process must not reuse a core that was configured for CUDA (and vice
+    # versa); the wrapper provides one JIT cache per device.
+    home = os.environ.get("JITTOR_HOME_" + device.upper())
+    if home:
+        environment["JITTOR_HOME"] = home
     try:
         completed = subprocess.run(command, cwd=ROOT, env=environment, timeout=timeout)
         return completed.returncode, _outcome(evidence)
@@ -72,8 +80,13 @@ def main():
     parser.add_argument("--optional-path", action="append", default=[])
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--only", action="append", default=[], help="task id to run")
+    parser.add_argument("--exclude", action="append", default=[], help="task id to skip")
+    parser.add_argument("--patched-framework", type=Path,
+                        help="JSON manifest of the declared core patch installed in the venv")
     parser.add_argument("--skip-existing", action="store_true")
     parser.add_argument("--no-cuda", action="store_true")
+    parser.add_argument("--cuda-only", action="store_true",
+                        help="second phase: only rerun tasks whose CPU evidence proves placement")
     parser.add_argument("--no-record", action="store_true",
                         help="probe runs: write evidence without linking support records")
     args = parser.parse_args()
@@ -83,24 +96,29 @@ def main():
     if ROOT == root or ROOT in root.parents:
         raise ValueError("Evidence must be outside the checkout")
     tasks = json.loads((ROOT / "support/tasks.json").read_text())
-    selected = [task for task in tasks if not args.only or task in set(args.only)]
+    selected = [task for task in tasks
+                if (not args.only or task in set(args.only))
+                and task not in set(args.exclude)]
     summary = []
     for index, task in enumerate(selected, 1):
         slug = anchor(task)
         prefix = f"[{index}/{len(selected)}] {task}"
         cpu_path = root / f"guide-{slug}-cpu.json"
-        if args.skip_existing and _outcome(cpu_path) == "passed":
+        if args.cuda_only:
+            cpu_outcome = _outcome(cpu_path) or "missing"
+            print(prefix + f" cpu={cpu_outcome} (recorded)", flush=True)
+        elif args.skip_existing and _outcome(cpu_path) == "passed":
             cpu_rc, cpu_outcome = 0, "passed"
             print(prefix + " cpu=passed (existing)", flush=True)
         else:
             cpu_rc, cpu_outcome = run(task, "cpu", cpu_path, args.optional_path,
-                                      args.timeout, record)
+                                      args.timeout, record, args.patched_framework)
             print(prefix + f" cpu={cpu_outcome} rc={cpu_rc}", flush=True)
         cuda_outcome = "skipped"
         if cpu_outcome == "passed" and not args.no_cuda and _tensor_placement(cpu_path):
             cuda_path = root / f"guide-{slug}-cuda.json"
             cuda_rc, cuda_outcome = run(task, "cuda", cuda_path, args.optional_path,
-                                        args.timeout, record)
+                                        args.timeout, record, args.patched_framework)
             print(prefix + f" cuda={cuda_outcome} rc={cuda_rc}", flush=True)
         summary.append({"task": task, "cpu": cpu_outcome, "cuda": cuda_outcome})
         (root / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

@@ -172,8 +172,8 @@ def semantic_segmentation(ctx):
 
     image_path = _png(ctx.path("images", "scene.png"), (100, 150, 200))
     mask = np.zeros((320, 320), dtype=np.uint8)
-    mask[:160] = 1
-    mask[160:] = 2
+    mask[100:220] = 1
+    mask[220:] = 2
     mask_path = ctx.path("images", "scene_mask.png")
     PILImage.fromarray(mask, mode="L").save(str(mask_path))
     dataset = Dataset.from_dict({
@@ -222,7 +222,7 @@ def depth_estimation(ctx):
     from PIL import Image as PILImage
     from datasets import Dataset, Image
 
-    image_path = _png(ctx.path("images", "depth_rgb.png"), (90, 140, 190), (480, 640))
+    image_path = _png(ctx.path("images", "depth_rgb.png"), (90, 140, 190), (640, 480))
     depth = np.linspace(1.0, 10.0, 480 * 640, dtype=np.float32).reshape(480, 640)
     depth_path = ctx.path("images", "depth_map.tiff")
     PILImage.fromarray(depth, mode="F").save(str(depth_path))
@@ -616,6 +616,8 @@ def nifti_dataset(ctx):
 
     # Converting to PyTorch tensors, exactly as documented.
     import torch
+
+    torch.set_default_device(ctx.device)
 
     def transform_to_pytorch(example):
         example["nifti_torch"] = [torch.tensor(scan.get_fdata())

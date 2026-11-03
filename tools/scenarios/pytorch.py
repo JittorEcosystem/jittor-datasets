@@ -12,6 +12,9 @@ def use_with_pytorch(ctx):
     from datasets import Array2D, ClassLabel, Dataset, Features, Image, load_from_disk
     from torch.utils.data import DataLoader
 
+    # Make every implicitly created tensor follow the runtime device, so the
+    # CUDA evidence is produced by real device placement rather than defaults.
+    torch.set_default_device(ctx.device)
     device = torch.device(ctx.device)
     dataset = Dataset.from_dict({"data": [[1, 2], [3, 4]]}).with_format("torch", device=device)
     ctx.tensor(dataset[0]["data"], "row tensor", shape=(2,))

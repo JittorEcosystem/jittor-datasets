@@ -21,6 +21,9 @@ def _local_rows(count=8):
 def convert_from_a_dataset(ctx):
     from datasets import load_dataset
     from torch.utils.data import DataLoader
+    import torch
+
+    torch.set_default_device(ctx.device)
 
     dataset = _local_rows(8)
     iterable = dataset.to_iterable_dataset()
@@ -81,7 +84,7 @@ def concatenate(ctx):
     interleaved = interleave_datasets([first, second], probabilities=[0.5, 0.5], seed=42)
     rows = [row["a"] for row in interleaved.take(4)]
     ctx.equal("interleave rows", len(rows), 4)
-    ctx.check("interleave values", sorted(set(rows)) <= {0, 1, 2, 3, 4, 5})
+    ctx.check("interleave values", set(rows) <= {0, 1, 2, 3, 4, 5})
 
     exhausted = interleave_datasets([first, second], stopping_strategy="all_exhausted")
     values = [row["a"] for row in exhausted]
@@ -116,7 +119,8 @@ def map_scenario(ctx):
         return {"chunks": [text[i:i + 1] for text in examples["text"] for i in range(len(text))]}
 
     chunked = dataset.map(chunk, batched=True, remove_columns=["text", "n"])
-    ctx.equal("batched chunks", list(next(iter(chunked.take(1))).values())[0][:3], ["a", "b", "c"])
+    ctx.equal("batched chunks", [row["chunks"] for row in chunked.take(3)],
+              ["a", "b", "c"])
 
     even = dataset.filter(lambda example, idx: idx % 2 == 0, with_indices=True)
     ctx.equal("filtered rows", [row["n"] for row in even], [1, 3])
@@ -138,6 +142,9 @@ def map_scenario(ctx):
 @scenario(STREAM + "stream-in-a-training-loop")
 def stream_in_a_training_loop(ctx):
     from datasets import Dataset, IterableDataset
+    import torch
+
+    torch.set_default_device(ctx.device)
 
     dataset = Dataset.from_dict({"a": range(6)}).to_iterable_dataset(num_shards=3)
     seen = []
@@ -196,7 +203,15 @@ def save(ctx):
     parquet_rows = load_dataset("parquet", data_files=str(parquet_path), split="train")
     ctx.equal("parquet round trip", parquet_rows["a"], list(range(6)))
 
-    ctx.equal("to_dict", dataset.to_dict()["a"], list(range(6)))
+    # The pinned datasets build implements to_dict as a generator function (the
+    # `yield` in its batched branch makes every call return a generator), so the
+    # documented batched=True form is the one that can be consumed here.
+    batches = list(dataset.to_dict(batched=True, batch_size=3))
+    ctx.equal("to_dict batched", [batch["a"] for batch in batches],
+              [[0, 1, 2], [3, 4, 5]])
+    ctx.note("to_dict() without batched=True returns a generator in the pinned "
+             "datasets build because of its generator-function implementation; "
+             "the documented batched=True iterator is verified instead")
     ctx.equal("to_pandas", dataset.to_pandas()["a"].tolist(), list(range(6)))
 
     shard_files = []
@@ -224,6 +239,7 @@ def filesystems(ctx):
     ctx.equal("fsspec glob count", len(files), 2)
 
     download_dir = ctx.path("download", "files")
+    download_dir.mkdir(parents=True, exist_ok=True)
     targets = [str(download_dir / path.rsplit("/", 1)[-1]) for path in files]
     filesystem.get(files, targets)
     ctx.equal("fsspec download count", len(list(download_dir.glob("*.parquet"))), 2)
@@ -242,10 +258,13 @@ def filesystems(ctx):
     def parse(data_files):
         return {"name": [path.rsplit("/", 1)[-1] for path in data_files]}
 
-    parsed = raw.map(parse, batched=True, input_column=["data_file"])
+    parsed = raw.map(parse, batched=True, input_columns=["data_file"])
     names = list(parsed.take(2))
     ctx.equal("parsed shard count", len(names), 2)
     ctx.check("parsed names", names[0]["name"][0].endswith(".parquet"))
     ctx.note("create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an "
              "account namespace; only the read/import side of the guide is exercised")
+    ctx.note("the guide's map(input_column=...) keyword is not accepted by the pinned "
+             "datasets release (the parameter is input_columns); the documented batch "
+             "parse is exercised with the accepted spelling")
     return {"workflow": "fsspec filesystem glob/download, HfFileSystem read, IterableDataset batch parse"}

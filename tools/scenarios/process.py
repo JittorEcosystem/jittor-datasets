@@ -101,7 +101,7 @@ def map(ctx):
 
 @scenario(PROCESS + "rename-remove-cast-and-flatten")
 def rename_remove_cast_flatten(ctx):
-    from datasets import Audio, ClassLabel, Dataset, Value
+    from datasets import Audio, ClassLabel, Dataset, Features, Value
 
     dataset = _mrpc()
     renamed = dataset.rename_column("sentence1", "sentenceA").rename_column("sentence2", "sentenceB")
@@ -123,10 +123,16 @@ def rename_remove_cast_flatten(ctx):
     ctx.equal("cast label names", cast.features["label"].names, ["negative", "positive"])
     ctx.equal("cast idx type", cast.features["idx"].dtype, "int64")
 
-    audio = Dataset.from_dict({"audio": ["audio_samples/audio.amr"]},
-                              features={"audio": Audio(sampling_rate=44100)})
-    resampled = audio.cast_column("audio", Audio(sampling_rate=16000))
-    ctx.equal("cast_column sampling rate", resampled.features["audio"].sampling_rate, 16000)
+    # Building an Audio-feature dataset encodes the path through torchcodec;
+    # only the cast itself is asserted when the decoder is available.
+    try:
+        audio = Dataset.from_dict({"audio": ["audio_samples/audio.amr"]},
+                                  features=Features({"audio": Audio(sampling_rate=44100)}))
+    except ImportError as error:
+        ctx.note("Audio cast_column not exercised: " + str(error))
+    else:
+        resampled = audio.cast_column("audio", Audio(sampling_rate=16000))
+        ctx.equal("cast_column sampling rate", resampled.features["audio"].sampling_rate, 16000)
 
     nested = Dataset.from_dict({"id": ["1"], "answers": [{"text": ["a", "b"], "answer_start": [1, 2]}]})
     flat = nested.flatten()
@@ -200,7 +206,10 @@ def save(ctx):
 def format_scenario(ctx):
     import numpy as np
     import pyarrow as pa
+    import torch
     from datasets import Dataset
+
+    torch.set_default_device(ctx.device)
 
     dataset = Dataset.from_dict({"text": ["foo", "bar"], "tokens": [[0, 1, 2], [3, 4, 5]]})
     torch_dataset = dataset.with_format(type="torch")

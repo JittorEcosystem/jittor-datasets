@@ -36,7 +36,9 @@ def test_official_scope_is_complete_and_current():
 
 
 def test_accepted_device_claim_requires_complete_execution_evidence():
-    case={'id':'task','limitations':'local representative input','backends':{'cuda':{'status':'supported','run_id':'run-1'}}}
+    backends={device:{'status':'unverified'} for device in ('cpu','cuda','rocm','ascend')}
+    backends['cuda']={'status':'supported','run_id':'run-1'}
+    case={'id':'task','limitations':'local representative input','backends':backends}
     tasks=[{'id':'task','cases':[case]}]
     run={'backend':'jittor','device':'cuda','exit_code':0,'outcome':'passed',
          'device_acceptance':True,'upstream_commit':'fixed','upstream':{'version':'1'},
