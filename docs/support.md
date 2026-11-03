@@ -2,11 +2,11 @@
 
 [中文](support.md) · [English](support.en.md)
 
-每项任务按代表配置验收。未验证配置待验收；部分验证的配置范围见验证记录。
+点击芯片状态查看已测配置与结果。
 
 [验证记录](validation.md) · [测试与验收规则](testing.md)
 
-| 任务 | CPU | CUDA | ROCm | Ascend |
+| 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
 | [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [创建音频数据集](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_dataset.mdx) | [未验证](validation.md#docs-source-audio-dataset-mdx) | [未验证](validation.md#docs-source-audio-dataset-mdx) | [未验证](validation.md#docs-source-audio-dataset-mdx) | [未验证](validation.md#docs-source-audio-dataset-mdx) |

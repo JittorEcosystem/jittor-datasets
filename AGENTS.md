@@ -7,3 +7,5 @@
 - Host data/tokenization checks do not assign tensor-device support. Candidate assertions require real Jittor identity and explicit placement.
 - Run host checks and source/generated consistency checks. Build and inspect wheel/sdist for packaging changes.
 - Raw logs, environments, caches and benchmark artifacts stay outside the repository. Stage explicit task paths.
+
+- Follow the vLLM reader template: unit tests first, stable per-task validation anchors, and CPU / NVIDIA-CUDA / AMD-ROCm / Ascend labels. Keep the support page concise. Validation starts with task records; host tooling summaries go after execution summaries. Preserve all official nodes, example results and source evidence when changing presentation.

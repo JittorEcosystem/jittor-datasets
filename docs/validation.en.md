@@ -2,11 +2,9 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Generated from the same scope and evidence as the support matrix. Each task has a stable section.
+Representative configurations and results by task and device.
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
-
-Host tooling checks: 27 passed.
 
 <a id="unit-tests"></a>
 
@@ -14,10 +12,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-audio-dataset-mdx"></a>
 
@@ -27,10 +25,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-audio-load-mdx"></a>
 
@@ -40,10 +38,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-audio-process-mdx"></a>
 
@@ -53,10 +51,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-cache-mdx"></a>
 
@@ -66,10 +64,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-depth-estimation-mdx"></a>
 
@@ -79,10 +77,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-document-dataset-mdx"></a>
 
@@ -92,10 +90,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-document-load-mdx"></a>
 
@@ -105,10 +103,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-faiss-es-mdx"></a>
 
@@ -118,10 +116,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-filesystems-mdx"></a>
 
@@ -131,10 +129,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-image-classification-mdx"></a>
 
@@ -144,10 +142,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-image-dataset-mdx"></a>
 
@@ -157,10 +155,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-image-load-mdx"></a>
 
@@ -170,10 +168,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-image-process-mdx"></a>
 
@@ -183,10 +181,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-loading-mdx"></a>
 
@@ -196,10 +194,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-mesh-dataset-mdx"></a>
 
@@ -209,10 +207,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-mesh-load-mdx"></a>
 
@@ -222,10 +220,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-nifti-dataset-mdx"></a>
 
@@ -235,10 +233,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-nlp-load-mdx"></a>
 
@@ -248,10 +246,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-nlp-process-mdx"></a>
 
@@ -261,10 +259,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-object-detection-mdx"></a>
 
@@ -274,10 +272,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-process-mdx"></a>
 
@@ -287,10 +285,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-semantic-segmentation-mdx"></a>
 
@@ -300,10 +298,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-stream-mdx"></a>
 
@@ -313,10 +311,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-tabular-load-mdx"></a>
 
@@ -326,10 +324,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-tsfile-load-mdx"></a>
 
@@ -339,10 +337,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-use-with-numpy-mdx"></a>
 
@@ -352,10 +350,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-use-with-pandas-mdx"></a>
 
@@ -365,10 +363,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-use-with-polars-mdx"></a>
 
@@ -378,10 +376,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-use-with-pyarrow-mdx"></a>
 
@@ -391,10 +389,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-use-with-pytorch-mdx"></a>
 
@@ -404,10 +402,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-video-dataset-mdx"></a>
 
@@ -417,10 +415,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="docs-source-video-load-mdx"></a>
 
@@ -430,10 +428,10 @@ Host tooling checks: 27 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="execution-results"></a>
 
@@ -612,3 +610,5 @@ Original selected nodes:
 - `tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema1]`
 - `tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema2]`
 - `tests/test_formatting.py::test_torch_formatter_sets_default_dtypes[cast_schema3]`
+
+Host tooling checks: 28 passed.

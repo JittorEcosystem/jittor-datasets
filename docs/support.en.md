@@ -2,11 +2,11 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Each task is verified using a representative configuration. Unverified configurations are pending; partial verification covers the configurations listed in the validation record.
+Click a device status for tested configurations and results.
 
 [Validation records](validation.en.md) · [Testing and acceptance rules](testing.en.md)
 
-| Task | CPU | CUDA | ROCm | Ascend |
+| Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
 | [Unit tests](testing.en.md) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
 | [Create an audio dataset](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_dataset.mdx) | [Unverified](validation.en.md#docs-source-audio-dataset-mdx) | [Unverified](validation.en.md#docs-source-audio-dataset-mdx) | [Unverified](validation.en.md#docs-source-audio-dataset-mdx) | [Unverified](validation.en.md#docs-source-audio-dataset-mdx) |

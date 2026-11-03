@@ -118,3 +118,22 @@ def test_guide_tasks_require_executable_data_examples():
     assert 'docs/source/use_with_pytorch.mdx' in tasks
     for excluded in ('dataset_card','cli','use_with_jax','use_with_tensorflow','use_with_spark'):
         assert 'docs/source/'+excluded+'.mdx' not in tasks
+
+
+def test_vllm_template_is_task_first_and_preserves_execution_details():
+    lock=provenance.check_source();scope=catalog.check()
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    tasks=validation_report.make_tasks(scope,lock,names)
+    for english in (False,True):
+        support=validation_report.support(tasks,results,english)
+        ledger=validation_report.validation(tasks,results,english)
+        assert 'NVIDIA / CUDA' in support and 'AMD / ROCm' in support
+        assert '## ' not in support
+        host_label='Host tooling checks:' if english else 'Host 工具检查：'
+        assert ledger.index('<a id="unit-tests">') < ledger.index('<a id="execution-results">') < ledger.index(host_label)
+        for key,run in results['official_runs'].items():
+            assert ledger.index('<a id="execution-'+validation_report.anchor(key)+'">') < ledger.index(host_label)
+            assert all(node in ledger for node in run.get('collected',[]))
+            for field in ('scope','selection','assertions'):
+                if run.get(field):assert validation_report.inline(run[field]) in ledger

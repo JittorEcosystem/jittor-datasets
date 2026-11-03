@@ -14,9 +14,7 @@ def main():
     tasks=make_tasks(scope,lock,names)
     for english in (False,True):
         suffix='.en' if english else ''
-        host=results.get('host',{})
-        intro=('Host tooling checks: ' if english else 'Host 工具检查：')+str(host.get('passed','—'))+(' passed.' if english else ' 项通过。')
-        for name,content in [('support',support(tasks,results,english)),('validation',validation(tasks,results,english,intro))]:
+        for name,content in [('support',support(tasks,results,english)),('validation',validation(tasks,results,english))]:
             path=ROOT/'docs'/(name+suffix+'.md')
             if a.update:path.write_text(content)
             elif not path.exists() or path.read_text()!=content:raise ValueError('Generated page is stale: '+str(path))

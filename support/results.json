@@ -1,6 +1,6 @@
 {
   "host": {
-    "passed": 27,
+    "passed": 28,
     "command": "python tools/run_host_tests.py"
   },
   "official_runs": {
