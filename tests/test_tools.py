@@ -14,7 +14,41 @@ def test_official_scope_is_complete_and_current():
     names=json.loads((ROOT/'support/tasks.json').read_text())
     tasks=validation_report.make_tasks(scope,lock,names)
     assert tasks[0]['id']=='unit-tests'
-    assert all(row['backends'][device]['status']=='unverified' for row in scope['upstream_features'] for device in catalog.DEVICES)
+    records=validation_report.runs(json.loads((ROOT/'support/results.json').read_text()))
+    for row in scope['upstream_features']:
+        for device,claim in row['backends'].items():
+            assert claim['status'] in validation_report.STATES
+            if claim['status']=='unverified':
+                assert not claim.get('run_id')
+                continue
+            if claim['status']=='blocked':
+                assert claim.get('scope')
+                continue
+            if claim['status'] in {'unsupported','not_applicable'}:
+                assert claim.get('scope') or row.get('limitations')
+                continue
+            run=records[claim['run_id']]
+            assert run['backend']=='jittor' and run['device']==device
+            assert run['exit_code']==0 and run['outcome']=='passed'
+            assert run['device_acceptance'] is True
+            assert run['upstream_commit'] and (run.get('framework_payload_sha256') or run.get('framework_source'))
+            assert run['assertions']['checks']
+
+
+def test_accepted_device_claim_requires_complete_execution_evidence():
+    case={'id':'task','limitations':'local representative input','backends':{'cuda':{'status':'supported','run_id':'run-1'}}}
+    tasks=[{'id':'task','cases':[case]}]
+    run={'backend':'jittor','device':'cuda','exit_code':0,'outcome':'passed',
+         'device_acceptance':True,'upstream_commit':'fixed','upstream':{'version':'1'},
+         'framework_payload_sha256':'fixed','scenario':'module.function',
+         'assertions':{'checks':[{'name':'workflow'}]}}
+    validation_report.validate(tasks,{'official_runs':{'run-1':run}})
+    for field in ('device_acceptance','framework_payload_sha256','upstream_commit','scenario'):
+        broken=copy.deepcopy(run);broken.pop(field)
+        with pytest.raises(ValueError):
+            validation_report.validate(tasks,{'official_runs':{'run-1':broken}})
+    with pytest.raises(ValueError):
+        validation_report.validate(tasks,{'official_runs':{}})
 
 @pytest.mark.parametrize('mutation',['change','extra','missing','symlink'])
 def test_snapshot_changes_are_rejected(tmp_path,monkeypatch,mutation):

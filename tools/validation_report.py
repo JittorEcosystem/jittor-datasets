@@ -58,10 +58,27 @@ def validate(tasks,results):
     for task in tasks:
         for device in DEVICES:
             for case in registered(task['cases'],device):
-                c=claim(case,device);run=records.get(c.get('run_id'))
-                if c.get('run_id') and not run:raise ValueError('Missing execution record')
-                if c['status'] in PASS and (not run or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0):raise ValueError('Accepted record is not matching candidate execution')
-                if c['status']=='not_applicable' and not (case.get('limitations') or c.get('scope')):raise ValueError('Not applicable requires a reason')
+                c=claim(case,device)
+                if c['status']=='unverified':
+                    if c.get('run_id'):raise ValueError('Unverified claim references an execution')
+                    continue
+                if c['status']=='blocked':
+                    if not c.get('scope'):raise ValueError('Blocked status requires a reason')
+                    continue
+                if c['status'] in {'unsupported','not_applicable'}:
+                    if not (case.get('limitations') or c.get('scope')):raise ValueError('Non-supporting status requires a reason')
+                    continue
+                run=records.get(c.get('run_id'))
+                if not c.get('run_id') or not run:raise ValueError('Missing execution record')
+                if c['status'] in PASS:
+                    if run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0:raise ValueError('Accepted record is not matching candidate execution')
+                    if run.get('outcome')!='passed' or run.get('error'):raise ValueError('Accepted record did not pass')
+                    if run.get('device_acceptance') is not True:raise ValueError('Accepted record lacks device acceptance evidence')
+                    if not run.get('upstream_commit') or not run.get('upstream'):raise ValueError('Accepted record lacks locked upstream identity')
+                    if not (run.get('framework_payload_sha256') or run.get('framework_source')):raise ValueError('Accepted record lacks locked framework identity')
+                    if not run.get('scenario') or not run.get('assertions',{}).get('checks'):raise ValueError('Accepted record lacks scenario assertions')
+                    if c['status']=='bounded_pass' and not run.get('framework_source'):raise ValueError('Bounded pass requires a declared framework patch')
+                elif run.get('exit_code')==0:raise ValueError('Non-passing claim references a passing execution')
 
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''

@@ -1,0 +1,251 @@
+"""Official "Stream" and "Cloud storage" guide scenarios.
+
+The guides demonstrate streaming with multi-terabyte Hub datasets (fineweb,
+c4). Those calls are replaced with small local iterable datasets that expose
+the same IterableDataset APIs; the load_dataset(streaming=True) path itself is
+still exercised on a small public Hub repository. Substitutions are recorded
+with ``ctx.note``.
+"""
+from . import scenario
+
+STREAM = "docs/source/stream.mdx#"
+
+
+def _local_rows(count=8):
+    from datasets import Dataset
+
+    return Dataset.from_dict({"a": list(range(count)), "text": [f"row {count - i - 1}" for i in range(count)]})
+
+
+@scenario(STREAM + "convert-from-a-dataset")
+def convert_from_a_dataset(ctx):
+    from datasets import load_dataset
+    from torch.utils.data import DataLoader
+
+    dataset = _local_rows(8)
+    iterable = dataset.to_iterable_dataset()
+    ctx.equal("converted rows", [row["a"] for row in iterable.take(3)], [0, 1, 2])
+
+    sharded = dataset.to_iterable_dataset(num_shards=4)
+    ctx.equal("num_shards", sharded.num_shards, 4)
+    shuffled = sharded.shuffle(seed=42, buffer_size=4)
+    values = [row["a"] for row in shuffled.take(4)]
+    ctx.equal("shuffled take rows", len(values), 4)
+    ctx.equal("shuffled rows are distinct", len(set(values)), 4)
+    ctx.check("shuffled values stay in range", set(values) <= set(range(8)))
+
+    loader = DataLoader(shuffled.select_columns(["a"]), batch_size=2, num_workers=2)
+    batch = next(iter(loader))
+    ctx.tensor(batch["a"], "dataloader batch", shape=(2,))
+
+    streamed = load_dataset("lhoestq/demo1", split="train", streaming=True)
+    first = next(iter(streamed))
+    ctx.check("streaming hub row fields", sorted(first.keys()))
+    ctx.note("guide streams ethz/food101; a small public Hub repository is used instead")
+    return {"workflow": "Dataset.to_iterable_dataset, shard+shuffle, DataLoader, load_dataset(streaming=True)"}
+
+
+@scenario(STREAM + "shuffle")
+def shuffle(ctx):
+    from datasets import IterableDataset
+
+    dataset = IterableDataset.from_dict({"a": list(range(12))})
+    shuffled = dataset.shuffle(seed=42, buffer_size=4)
+    first = [row["a"] for row in shuffled.take(6)]
+    ctx.equal("shuffle take rows", len(first), 6)
+    ctx.check("shuffle keeps values in range", set(first) <= set(range(12)))
+    ctx.equal("shuffle has distinct rows", len(set(first)), 6)
+
+    shuffled.set_epoch(1)
+    second = [row["a"] for row in shuffled.take(6)]
+    ctx.equal("set_epoch take rows", len(second), 6)
+
+    ctx.equal("take rows", len(list(shuffled.take(2))), 2)
+    ctx.equal("skip then take rows", len(list(shuffled.skip(4).take(3))), 3)
+
+    sharded = IterableDataset.from_dict({"a": list(range(12))}, num_shards=4).shard(num_shards=2, index=0)
+    ctx.equal("sharded num_shards", sharded.num_shards, 2)
+    ctx.note("guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods")
+    return {"workflow": "IterableDataset.shuffle/set_epoch/take/skip/shard"}
+
+
+@scenario(STREAM + "concatenate")
+def concatenate(ctx):
+    from datasets import IterableDataset, concatenate_datasets, interleave_datasets
+
+    first = IterableDataset.from_dict({"a": [0, 1, 2]})
+    second = IterableDataset.from_dict({"a": [3, 4, 5]})
+    combined = concatenate_datasets([first, second])
+    ctx.equal("concatenate order", [row["a"] for row in combined], [0, 1, 2, 3, 4, 5])
+
+    interleaved = interleave_datasets([first, second], probabilities=[0.5, 0.5], seed=42)
+    rows = [row["a"] for row in interleaved.take(4)]
+    ctx.equal("interleave rows", len(rows), 4)
+    ctx.check("interleave values", sorted(set(rows)) <= {0, 1, 2, 3, 4, 5})
+
+    exhausted = interleave_datasets([first, second], stopping_strategy="all_exhausted")
+    values = [row["a"] for row in exhausted]
+    ctx.equal("all_exhausted values", sorted(values), [0, 1, 2, 3, 4, 5])
+
+    ids = IterableDataset.from_dict({"ids": [0, 1, 2]})
+    horizontal = concatenate_datasets([first, ids], axis=1)
+    ctx.equal("horizontal shards", horizontal.num_shards, 1)
+    ctx.equal("horizontal fields", sorted(next(iter(horizontal)).keys()), ["a", "ids"])
+    ctx.note("guide concatenates stories + wikipedia streams; small iterable datasets are used")
+    return {"workflow": "concatenate_datasets axis 0/1 and interleave_datasets on IterableDataset"}
+
+
+@scenario(STREAM + "map")
+def map_scenario(ctx):
+    from datasets import IterableDataset
+
+    dataset = IterableDataset.from_dict({"text": ["a", "b", "c"], "n": [1, 2, 3]})
+
+    def add_prefix(example):
+        example["text"] = "My text: " + example["text"]
+        return example
+
+    updated = dataset.map(add_prefix)
+    ctx.equal("mapped text", [row["text"] for row in updated.take(3)],
+              ["My text: a", "My text: b", "My text: c"])
+
+    removed = dataset.map(add_prefix, remove_columns=["n"])
+    ctx.equal("removed fields", sorted(next(iter(removed)).keys()), ["text"])
+
+    def chunk(examples):
+        return {"chunks": [text[i:i + 1] for text in examples["text"] for i in range(len(text))]}
+
+    chunked = dataset.map(chunk, batched=True, remove_columns=["text", "n"])
+    ctx.equal("batched chunks", list(next(iter(chunked.take(1))).values())[0][:3], ["a", "b", "c"])
+
+    even = dataset.filter(lambda example, idx: idx % 2 == 0, with_indices=True)
+    ctx.equal("filtered rows", [row["n"] for row in even], [1, 3])
+
+    batched = dataset.batch(batch_size=2)
+    batches = list(batched)
+    ctx.equal("batch count", len(batches), 2)
+    ctx.equal("batch size", len(batches[0]["text"]), 2)
+    dropped = list(dataset.batch(batch_size=2, drop_last_batch=True))
+    ctx.equal("drop_last_batch count", len(dropped), 1)
+    try:
+        import transformers  # noqa: F401
+    except ImportError:
+        ctx.note("tokenization with AutoTokenizer not exercised: transformers is not installed")
+    ctx.note("guide maps fineweb/c4 streams; a local iterable dataset is used")
+    return {"workflow": "IterableDataset.map/filter/batch with batched and indexing options"}
+
+
+@scenario(STREAM + "stream-in-a-training-loop")
+def stream_in_a_training_loop(ctx):
+    from datasets import Dataset, IterableDataset
+
+    dataset = Dataset.from_dict({"a": range(6)}).to_iterable_dataset(num_shards=3)
+    seen = []
+    for index, example in enumerate(dataset):
+        seen.append(example["a"])
+        if index == 2:
+            state = dataset.state_dict()
+            break
+    ctx.equal("checkpoint prefix", seen, [0, 1, 2])
+    dataset.load_state_dict(state)
+    ctx.equal("resume suffix", [example["a"] for example in dataset], [3, 4, 5])
+
+    from torch.utils.data import DataLoader
+
+    tensor_dataset = IterableDataset.from_dict({"x": list(range(8))}).with_format("torch")
+    loader = DataLoader(tensor_dataset, batch_size=2)
+    batch = next(iter(loader))
+    ctx.tensor(batch["x"], "training batch", shape=(2,))
+
+    shuffled = IterableDataset.from_dict({"a": list(range(12))}).shuffle(seed=42, buffer_size=4)
+    for epoch in range(2):
+        shuffled.set_epoch(epoch)
+        ctx.equal(f"epoch {epoch} rows", len(list(shuffled.take(3))), 3)
+
+    try:
+        from torchdata.stateful_dataloader import StatefulDataLoader
+    except Exception as error:
+        ctx.note("StatefulDataLoader checkpoint not exercised: "
+                 f"{type(error).__name__}: {error}")
+    else:
+        loader = StatefulDataLoader(IterableDataset.from_dict({"a": list(range(8))}), batch_size=2)
+        loader.state_dict()
+        ctx.check("stateful dataloader batch", len(next(iter(loader))["a"]), 2)
+    ctx.note("the guide's distilbert masked-LM training step is not exercised: transformers/model "
+             "weights are outside this data-workflow fixture")
+    return {"workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader"}
+
+
+@scenario(STREAM + "save")
+def save(ctx):
+    from datasets import IterableDataset, load_dataset
+
+    dataset = IterableDataset.from_dict({"a": list(range(6)), "text": [f"row {i}" for i in range(6)]})
+    csv_path = ctx.path("export", "stream.csv")
+    dataset.to_csv(str(csv_path))
+    csv_rows = load_dataset("csv", data_files=str(csv_path), split="train")
+    ctx.equal("csv round trip", csv_rows["a"], list(range(6)))
+
+    json_path = ctx.path("export", "stream.json")
+    dataset.to_json(str(json_path))
+    json_rows = load_dataset("json", data_files=str(json_path), split="train")
+    ctx.equal("json round trip", json_rows["a"], list(range(6)))
+
+    parquet_path = ctx.path("export", "stream.parquet")
+    dataset.to_parquet(str(parquet_path))
+    parquet_rows = load_dataset("parquet", data_files=str(parquet_path), split="train")
+    ctx.equal("parquet round trip", parquet_rows["a"], list(range(6)))
+
+    ctx.equal("to_dict", dataset.to_dict()["a"], list(range(6)))
+    ctx.equal("to_pandas", dataset.to_pandas()["a"].tolist(), list(range(6)))
+
+    shard_files = []
+    for index in range(dataset.num_shards):
+        shard = dataset.shard(num_shards=dataset.num_shards, index=index)
+        path = ctx.path("export", f"data-{index:05d}.parquet")
+        shard.to_parquet(str(path))
+        shard_files.append(str(path))
+    ctx.equal("shard files", len(shard_files), dataset.num_shards)
+    ctx.note("push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified")
+    return {"workflow": "IterableDataset.to_csv/to_json/to_parquet/to_dict/to_pandas and per-shard export"}
+
+
+@scenario("docs/source/filesystems.mdx")
+def filesystems(ctx):
+    import fsspec
+    from datasets import Dataset, IterableDataset, load_dataset
+
+    source = ctx.path("bucket", "data")
+    for index in range(2):
+        Dataset.from_dict({"value": [index * 10 + row for row in range(3)]}).to_parquet(
+            str(source / f"{index:04d}.parquet"))
+    filesystem = fsspec.filesystem("file")
+    files = sorted(filesystem.glob(str(source / "*.parquet")))
+    ctx.equal("fsspec glob count", len(files), 2)
+
+    download_dir = ctx.path("download", "files")
+    targets = [str(download_dir / path.rsplit("/", 1)[-1]) for path in files]
+    filesystem.get(files, targets)
+    ctx.equal("fsspec download count", len(list(download_dir.glob("*.parquet"))), 2)
+
+    dataset = load_dataset("parquet", data_files=targets, split="train")
+    ctx.equal("loaded rows", sorted(dataset["value"]), [0, 1, 2, 10, 11, 12])
+
+    from huggingface_hub import HfFileSystem
+
+    remote = HfFileSystem()
+    entries = remote.glob("datasets/lhoestq/demo1/*")
+    ctx.check("hf filesystem entries", any(entry.endswith("README.md") for entry in entries))
+
+    raw = IterableDataset.from_dict({"data_file": targets}, num_shards=2)
+
+    def parse(data_files):
+        return {"name": [path.rsplit("/", 1)[-1] for path in data_files]}
+
+    parsed = raw.map(parse, batched=True, input_column=["data_file"])
+    names = list(parsed.take(2))
+    ctx.equal("parsed shard count", len(names), 2)
+    ctx.check("parsed names", names[0]["name"][0].endswith(".parquet"))
+    ctx.note("create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an "
+             "account namespace; only the read/import side of the guide is exercised")
+    return {"workflow": "fsspec filesystem glob/download, HfFileSystem read, IterableDataset batch parse"}

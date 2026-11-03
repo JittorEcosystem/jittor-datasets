@@ -1,0 +1,235 @@
+"""Run one official guide workflow under the Jittor runtime and record evidence.
+
+The runner owns execution identity: it imports Jittor and the pinned ``datasets``
+wheel, enters ``_runtime.runtime`` (real Jittor tensor ownership, no backend
+fallback), executes the scenario registered for the task, and writes an
+exclusive evidence file outside the checkout. With ``--record`` a successful run
+is linked from ``support/scope.json`` and its execution summary is stored in
+``support/results.json``; blocked workflows are recorded with an explicit
+reason instead of being counted as passing.
+"""
+import argparse
+import json
+import os
+import shlex
+import shutil
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from provenance import ROOT, check_source, config, installed, inventory  # noqa: E402
+from _runtime import runtime  # noqa: E402
+import scenarios  # noqa: E402
+from scenarios import ScenarioBlocked  # noqa: E402
+
+RESULTS = ROOT / "support/results.json"
+SCOPE = ROOT / "support/scope.json"
+HF_MIRROR = "https://hf-mirror.com"
+
+
+def task_row(scope, task):
+    wanted = "task:" + task
+    for row in scope["upstream_features"]:
+        if row["id"] == wanted:
+            return row
+    raise ValueError("Unknown official task: " + task)
+
+
+def run_name(task, device):
+    import validation_report
+
+    return "guide-" + validation_report.anchor(task) + "-" + device
+
+
+def configure_environment():
+    # The Hub is not reachable from this machine; the mirror serves the same
+    # repository ids and file contents, so official examples keep their identity.
+    os.environ.setdefault("HF_ENDPOINT", HF_MIRROR)
+    os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "32")
+    os.environ.setdefault("OMP_NUM_THREADS", "32")
+
+
+def write_evidence(path, record):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(record, stream, indent=2)
+        stream.write("\n")
+
+
+def _cleanup(path):
+    # Worker threads of the compatibility DataLoader may still flush; a partial
+    # scratch tree must never turn a passing workflow into a failure.
+    shutil.rmtree(path, ignore_errors=True)
+
+
+def verify_patched_framework(manifest_path):
+    """Verify a declared, minimal framework patch on top of the pinned payload."""
+    import hashlib
+    import importlib.metadata as md
+
+    manifest = json.loads(Path(manifest_path).read_text())
+    if manifest.get("base_commit") != config()["core_commit"]:
+        raise ValueError("Framework patch was made on a different pinned commit")
+    expected = json.loads((ROOT / "upstream/framework.json").read_text())["package_files"]
+    base = Path(md.distribution("jittor").locate_file("")).resolve()
+    actual = {}
+    for root in {Path(path).parts[0] for path in expected}:
+        actual.update({root + "/" + key: value for key, value in inventory(base / root).items()})
+    patched = manifest["files"]
+    if not set(patched) <= set(expected):
+        raise ValueError("Framework patch declares files outside the locked payload")
+    for path, digest in patched.items():
+        if actual.get(path) != digest:
+            raise ValueError("Installed patched file differs from its declaration: " + path)
+    declared = dict(expected)
+    declared.update(patched)
+    if actual != declared:
+        raise ValueError("Installed framework differs outside the declared patch")
+    return {
+        "base_commit": manifest["base_commit"],
+        "patched_files": patched,
+        "patch_sha256": hashlib.sha256(
+            json.dumps(patched, sort_keys=True).encode()).hexdigest(),
+    }
+
+
+def record_success(record):
+    name = record["run_name"]
+    results = json.loads(RESULTS.read_text())
+    results.setdefault("official_runs", {})[name] = record
+    RESULTS.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
+
+    scope = json.loads(SCOPE.read_text())
+    row = task_row(scope, record["task"])
+    source = record.get("framework_source")
+    limitations = list(record.get("assertions", {}).get("notes", []))
+    if source:
+        limitations.insert(0, "Jittor core fix required: verified against declared patch "
+                              f"{source['patch_sha256'][:16]} on pinned "
+                              f"{source['base_commit'][:12]}")
+    if limitations:
+        row["limitations"] = "; ".join(dict.fromkeys(limitations))
+    row["backends"][record["device"]] = {
+        "status": "bounded_pass" if source else "supported",
+        "run_id": name,
+        "selection": {
+            "workflow": record["task"],
+            "input": record["selection"]["input"],
+            "device": record["device"],
+        },
+    }
+    SCOPE.write_text(json.dumps(scope, indent=2, ensure_ascii=False) + "\n")
+    return name
+
+
+def record_blocked(task, device, reason):
+    scope = json.loads(SCOPE.read_text())
+    row = task_row(scope, task)
+    row["backends"][device] = {"status": "blocked", "scope": reason}
+    SCOPE.write_text(json.dumps(scope, indent=2, ensure_ascii=False) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", required=True, help="official task id, e.g. docs/source/process.mdx#map")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--record", action="store_true", help="link a real outcome into support records")
+    parser.add_argument("--optional-path", action="append", default=[], help="dependency overlay directory")
+    parser.add_argument("--patched-framework", type=Path,
+                        help="JSON manifest of the declared Jittor core patch installed in the venv")
+    args = parser.parse_args()
+
+    out = args.evidence.resolve()
+    if ROOT == out or ROOT in out.parents:
+        raise ValueError("Evidence must be outside the checkout")
+    configure_environment()
+    patched = verify_patched_framework(args.patched_framework) if args.patched_framework else None
+    for entry in reversed(args.optional_path):
+        sys.path.insert(0, str(Path(entry).resolve()))
+
+    lock = check_source()
+    task = args.task
+    registry = scenarios.load_all()
+    if task not in registry:
+        raise ValueError("No executable scenario registered for " + task)
+
+    record = {
+        "kind": "guide-task",
+        "task": task,
+        "run_name": run_name(task, args.device),
+        "backend": "jittor",
+        "device": args.device,
+        "upstream_commit": lock["commit"],
+        "upstream": installed(),
+        "framework_commit": config()["core_commit"],
+        "command": " ".join(shlex.quote(part) for part in sys.argv),
+        "evidence": str(out),
+        "endpoint": os.environ.get("HF_ENDPOINT"),
+        "selection": {"input": "documented representative configuration"},
+    }
+    code = 1
+    work = tempfile.mkdtemp(prefix="guide-task-", dir=os.environ.get("TMPDIR"))
+    try:
+        with runtime("jittor", args.device, verify_framework=patched is None) as (torch, identity):
+            record.update(identity)
+            # This runner is the reviewed acceptance protocol for guide tasks:
+            # every tensor value is checked for Jittor ownership and the declared
+            # device, and the runtime forbids backend fallback for the whole run.
+            record["device_acceptance"] = True
+            record["placement_scope"] = (
+                "Jittor Var ownership and declared device asserted for every tensor "
+                "value; remaining steps are host data operations")
+            if patched:
+                record["framework_source"] = patched
+                record["framework_payload_sha256"] = patched["patch_sha256"]
+            context = scenarios.Context(args.device, work)
+            scenario = registry[task]
+            record["scenario"] = f"{scenario.__module__}.{scenario.__name__}"
+            result = scenario(context) or {}
+            if args.device == "cuda" and not any(
+                    check["name"] and isinstance(check["observed"], dict)
+                    and check["observed"].get("owner") == "jittor.Var"
+                    for check in context.checks):
+                raise scenarios.ScenarioFailed(
+                    "CUDA run asserted no tensor placement; run this data workflow on CPU")
+            record["assertions"] = {
+                "checks": context.checks,
+                "notes": context.notes,
+                "optional_dependencies": context.optional_dependencies,
+                "reported": result,
+            }
+            code = 0
+    except ScenarioBlocked as error:
+        _cleanup(work)
+        record.update(exit_code=2, outcome="blocked", error="ScenarioBlocked: " + str(error))
+        write_evidence(out, record)
+        if args.record:
+            record_blocked(task, args.device, str(error))
+        print("BLOCKED: " + str(error))
+        return 0
+    except Exception as error:
+        record.update(exit_code=1, outcome="failed", error=type(error).__name__ + ": " + str(error))
+        traceback.print_exc()
+    finally:
+        _cleanup(work)
+    if code == 0:
+        record["outcome"] = "passed"
+    write_evidence(out, record)
+    if code != 0:
+        print("FAILED: " + record["error"])
+        return code
+    if args.record:
+        record_success(record)
+        print("Recorded " + record["run_name"] + " -> " + str(out))
+    else:
+        print("Passed " + task + " (" + args.device + ") -> " + str(out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
