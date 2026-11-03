@@ -279,7 +279,7 @@
 
 <a id="docs-source-stream-mdx-map"></a>
 
-## 流式批处理与过滤
+## 流式数据转换与批处理
 
 [官方任务](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#map)
 

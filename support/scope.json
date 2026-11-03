@@ -1834,7 +1834,10 @@
       ],
       "official_title": "Load",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/loading.mdx#hugging-face-hub"
+      "task_path": "docs/source/loading.mdx#hugging-face-hub",
+      "sections": [
+        "hugging-face-hub"
+      ]
     },
     {
       "backends": {
@@ -1858,7 +1861,12 @@
       ],
       "official_title": "Load",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/loading.mdx#local-and-remote-files"
+      "task_path": "docs/source/loading.mdx#local-and-remote-files",
+      "sections": [
+        "local-and-remote-files",
+        "remote-files",
+        "troubleshooting"
+      ]
     },
     {
       "backends": {
@@ -1882,7 +1890,10 @@
       ],
       "official_title": "Load",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/loading.mdx#in-memory-data"
+      "task_path": "docs/source/loading.mdx#in-memory-data",
+      "sections": [
+        "in-memory-data"
+      ]
     },
     {
       "backends": {
@@ -1906,7 +1917,10 @@
       ],
       "official_title": "Load",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/loading.mdx#offline"
+      "task_path": "docs/source/loading.mdx#offline",
+      "sections": [
+        "offline"
+      ]
     },
     {
       "backends": {
@@ -1930,7 +1944,10 @@
       ],
       "official_title": "Load",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/loading.mdx#slice-splits"
+      "task_path": "docs/source/loading.mdx#slice-splits",
+      "sections": [
+        "slice-splits"
+      ]
     },
     {
       "backends": {
@@ -1954,7 +1971,10 @@
       ],
       "official_title": "Load",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/loading.mdx#multiprocessing"
+      "task_path": "docs/source/loading.mdx#multiprocessing",
+      "sections": [
+        "multiprocessing"
+      ]
     },
     {
       "backends": {
@@ -2116,7 +2136,10 @@
       ],
       "official_title": "Process",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/process.mdx#sort-shuffle-select-split-and-shard"
+      "task_path": "docs/source/process.mdx#sort-shuffle-select-split-and-shard",
+      "sections": [
+        "sort-shuffle-select-split-and-shard"
+      ]
     },
     {
       "backends": {
@@ -2140,7 +2163,10 @@
       ],
       "official_title": "Process",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/process.mdx#rename-remove-cast-and-flatten"
+      "task_path": "docs/source/process.mdx#rename-remove-cast-and-flatten",
+      "sections": [
+        "rename-remove-cast-and-flatten"
+      ]
     },
     {
       "backends": {
@@ -2164,7 +2190,11 @@
       ],
       "official_title": "Process",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/process.mdx#map"
+      "task_path": "docs/source/process.mdx#map",
+      "sections": [
+        "map",
+        "batch"
+      ]
     },
     {
       "backends": {
@@ -2188,7 +2218,10 @@
       ],
       "official_title": "Process",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/process.mdx#concatenate"
+      "task_path": "docs/source/process.mdx#concatenate",
+      "sections": [
+        "concatenate"
+      ]
     },
     {
       "backends": {
@@ -2212,7 +2245,10 @@
       ],
       "official_title": "Process",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/process.mdx#format"
+      "task_path": "docs/source/process.mdx#format",
+      "sections": [
+        "format"
+      ]
     },
     {
       "backends": {
@@ -2236,7 +2272,11 @@
       ],
       "official_title": "Process",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/process.mdx#save"
+      "task_path": "docs/source/process.mdx#save",
+      "sections": [
+        "save",
+        "export"
+      ]
     },
     {
       "backends": {
@@ -2283,7 +2323,11 @@
       ],
       "official_title": "Stream",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/stream.mdx#convert-from-a-dataset"
+      "task_path": "docs/source/stream.mdx#convert-from-a-dataset",
+      "sections": [
+        "convert-from-a-dataset",
+        "column-indexing"
+      ]
     },
     {
       "backends": {
@@ -2307,7 +2351,12 @@
       ],
       "official_title": "Stream",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/stream.mdx#shuffle"
+      "task_path": "docs/source/stream.mdx#shuffle",
+      "sections": [
+        "shuffle",
+        "reshuffle",
+        "split-dataset"
+      ]
     },
     {
       "backends": {
@@ -2331,7 +2380,11 @@
       ],
       "official_title": "Stream",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/stream.mdx#concatenate"
+      "task_path": "docs/source/stream.mdx#concatenate",
+      "sections": [
+        "concatenate",
+        "interleave"
+      ]
     },
     {
       "backends": {
@@ -2355,7 +2408,12 @@
       ],
       "official_title": "Stream",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/stream.mdx#map"
+      "task_path": "docs/source/stream.mdx#map",
+      "sections": [
+        "map",
+        "rename-remove-and-cast",
+        "batch"
+      ]
     },
     {
       "backends": {
@@ -2379,7 +2437,10 @@
       ],
       "official_title": "Stream",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/stream.mdx#stream-in-a-training-loop"
+      "task_path": "docs/source/stream.mdx#stream-in-a-training-loop",
+      "sections": [
+        "stream-in-a-training-loop"
+      ]
     },
     {
       "backends": {
@@ -2403,7 +2464,11 @@
       ],
       "official_title": "Stream",
       "entry_kind": "official-guide",
-      "task_path": "docs/source/stream.mdx#save"
+      "task_path": "docs/source/stream.mdx#save",
+      "sections": [
+        "save",
+        "export"
+      ]
     },
     {
       "backends": {

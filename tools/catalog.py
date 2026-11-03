@@ -6,6 +6,27 @@ DEVICES=('cpu','cuda','rocm','ascend')
 # Navigation, publication, and other-framework integrations are tutorial links.
 GUIDE_NAVIGATION={'how_to','troubleshoot','repository_structure','dataset_card','cli','share','use_with_jax','use_with_tensorflow','use_with_spark'}
 GUIDE_SCENARIOS = {'docs/source/loading.mdx': ['hugging-face-hub', 'local-and-remote-files', 'in-memory-data', 'offline', 'slice-splits', 'multiprocessing'], 'docs/source/process.mdx': ['sort-shuffle-select-split-and-shard', 'rename-remove-cast-and-flatten', 'map', 'concatenate', 'format', 'save'], 'docs/source/stream.mdx': ['convert-from-a-dataset', 'shuffle', 'concatenate', 'map', 'stream-in-a-training-loop', 'save']}
+# Additional sections belonging to the same workflow, not separate API tasks.
+SCENARIO_SECTIONS = {
+    'loading.mdx#local-and-remote-files': ['remote-files', 'troubleshooting'],
+    'process.mdx#map': ['batch'],
+    'process.mdx#save': ['export'],
+    'stream.mdx#convert-from-a-dataset': ['column-indexing'],
+    'stream.mdx#shuffle': ['reshuffle', 'split-dataset'],
+    'stream.mdx#concatenate': ['interleave'],
+    'stream.mdx#map': ['rename-remove-and-cast', 'batch'],
+    'stream.mdx#save': ['export'],
+}
+def section_slug(heading):
+    return re.sub(r'[^a-z0-9 -]', '', heading.lower()).replace(' ', '-')
+def scenario_sections(source, text):
+    groups = {fragment: [fragment, *SCENARIO_SECTIONS.get(Path(source).name+'#'+fragment, [])]
+              for fragment in GUIDE_SCENARIOS[source]}
+    sections = [section for owned in groups.values() for section in owned]
+    actual = [section_slug(heading) for heading in re.findall(r'^## (.+)$', text, re.M)]
+    if len(sections) != len(set(sections)) or set(sections) != set(actual):
+        raise ValueError('Tutorial sections require explicit scenario ownership: ' + source)
+    return groups
 def executable_guide(text):
     for block in re.findall(r'```(?:py|python)\s*\n(.*?)```',text,re.S):
         lines=[line[4:] if line.startswith(('>>> ','... ')) else line for line in block.splitlines()]
@@ -36,8 +57,7 @@ def discover(lock):
                 entry = dict(id='task:'+target,group='examples',sources=[source],official_title=item['title'],entry_kind='official-guide')
                 if fragment:
                     text = (ROOT/'upstream/snapshot'/source).read_text()
-                    headings = [re.sub(r'[^a-z0-9 -]', '', heading.lower()).replace(' ', '-') for heading in re.findall(r'^#{2,3} (.+)$', text, re.M)]
-                    if fragment not in headings:raise ValueError('Unknown official tutorial section: '+target)
+                    entry['sections'] = scenario_sections(source, text)[fragment]
                     entry['task_path'] = target
                 entries.append(entry)
     else:

@@ -279,7 +279,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 <a id="docs-source-stream-mdx-map"></a>
 
-## Streaming batches and filtering
+## Streaming transformations and batching
 
 [Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#map)
 

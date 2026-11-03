@@ -80,8 +80,8 @@
     "en": "Combine streaming datasets"
   },
   "docs/source/stream.mdx#map": {
-    "zh": "流式批处理与过滤",
-    "en": "Streaming batches and filtering"
+    "zh": "流式数据转换与批处理",
+    "en": "Streaming transformations and batching"
   },
   "docs/source/stream.mdx#stream-in-a-training-loop": {
     "zh": "训练循环中的流式数据与恢复",

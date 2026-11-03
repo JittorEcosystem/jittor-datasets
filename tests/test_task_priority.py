@@ -46,3 +46,16 @@ def test_independent_guide_scenarios_have_real_heading_links_and_core_priority()
     assert order.index('docs/source/process.mdx#save') < order.index('docs/source/loading.mdx#multiprocessing')
     for row in rows:
         assert row['sources'][0] in lock['files']
+
+
+def test_every_broad_guide_section_has_one_reviewed_workflow():
+    import catalog
+    for source in catalog.GUIDE_SCENARIOS:
+        text = (ROOT / 'upstream/snapshot' / source).read_text()
+        groups = catalog.scenario_sections(source, text)
+        flattened = [section for sections in groups.values() for section in sections]
+        assert len(flattened) == len(set(flattened))
+        with pytest.raises(ValueError, match='scenario ownership'):
+            catalog.scenario_sections(source, text + '\n## New unrelated workflow\n')
+    assert catalog.SCENARIO_SECTIONS['process.mdx#save'] == ['export']
+    assert catalog.SCENARIO_SECTIONS['stream.mdx#concatenate'] == ['interleave']
