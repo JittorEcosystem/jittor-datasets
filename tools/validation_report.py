@@ -41,14 +41,13 @@ def make_tasks(scope,lock,names):
 
 def runs(results):return results.get('official_runs',results.get('runtime_runs',{}))
 def registered(cases,device):
-    return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or case.get('limitations')]
+    return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or claim(case,device).get('scope') or case.get('limitations')]
 def task_complete(cases):
-    # A task is fully covered only when no substitution or uncovered section is
-    # recorded and every device is either evidence-backed or genuinely N/A.
-    if any(case.get('limitations') for case in cases):return False
-    return all(({claim(case,device)['status'] for case in cases}<=PASS) or
-               ({claim(case,device)['status'] for case in cases}=={'not_applicable'})
-               for device in DEVICES)
+    # The declared representative scope is fully covered when no in-scope
+    # limitation is recorded.  Device availability is judged per cell: an
+    # absent accelerator must not block a CPU/CUDA configuration whose own
+    # evidence passes, so other devices are deliberately not consulted here.
+    return not any(case.get('limitations') for case in cases)
 def status(cases,device):
     states={claim(c,device)['status'] for c in cases}
     if states and states=={'not_applicable'}:return 'not_applicable'

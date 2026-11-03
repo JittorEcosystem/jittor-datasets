@@ -14,7 +14,7 @@ python tools/run_upstream_tests.py --backend host --suite offline --evidence "$S
 
 Host 数据与 Rust 分词结果按 Host 记录。张量验收需要真实 Jittor Tensor 所有权、固定 core/compat 源码文件、明确设备、零 fallback 和独立原生 PyTorch 对照。
 
-教程任务由 `tools/run_guide_tasks.py` 单独验收：真实 Jittor 运行时在指定设备上创建并求和探测张量，执行期间零 fallback，锁定 upstream、wheel 与 core/compat 身份，证据写入仓外文件。补丁清单可包含 `pull_request` 字段，bounded_pass 的限制文本会引用该 PR。任务可声明 `declared_scope` 与 `scope_exclusions`；只有声明范围内的 `limitations` 影响验证状态，排除项在验证页中显式列出。`support_matrix.py` 只为具备对应运行记录、设备验收、场景断言和声明补丁（如适用）的声明生成状态；`blocked` 必须记录具体原因，未执行的配置保持 `unverified`。仅当任务没有未覆盖说明且所有适用设备均为通过时页面才显示“验证”，任一设备仍有未运行记录则为“部分验证”。
+教程任务由 `tools/run_guide_tasks.py` 单独验收：真实 Jittor 运行时在指定设备上创建并求和探测张量，执行期间零 fallback，锁定 upstream、wheel 与 core/compat 身份，证据写入仓外文件。补丁清单可包含 `pull_request` 字段，bounded_pass 的限制文本会引用该 PR。任务可声明 `declared_scope` 与 `scope_exclusions`；只有声明范围内的 `limitations` 影响验证状态，排除项在验证页中显式列出。设备单元格按各自证据判定：缺失硬件只会让该芯片保持“未验证”，不会把已验证的 CPU/CUDA 配置降为“部分验证”。`support_matrix.py` 只为具备对应运行记录、设备验收、场景断言和声明补丁（如适用）的声明生成状态；`blocked` 必须记录具体原因，未执行的配置保持 `unverified`。仅当任务没有未覆盖说明且该设备通过时页面才显示“验证”，同一任务的其他设备可以保持“未验证”。
 
 ```bash
 # Independent native reference environment:

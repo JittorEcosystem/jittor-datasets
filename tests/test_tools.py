@@ -99,6 +99,30 @@ def test_fully_covered_task_renders_verified():
     matrix=validation_report.support(tasks,results,False)
     assert '[部分验证](' in matrix and '[验证](' not in matrix
 
+
+def test_verified_is_per_device_when_hardware_is_absent():
+    backends={'cpu':{'status':'supported','run_id':'run-cpu'},
+              'cuda':{'status':'supported','run_id':'run-cuda'},
+              'rocm':{'status':'unverified','scope':'hardware unavailable'},
+              'ascend':{'status':'unverified','scope':'hardware unavailable'}}
+    case={'id':'task','backends':backends,'declared_scope':'representative device workflow'}
+    tasks=[{'id':'task','title':{'zh':'任务','en':'Task'},'url':None,'cases':[case]}]
+    run={'backend':'jittor','device':'cpu','exit_code':0,'outcome':'passed',
+         'device_acceptance':True,'upstream_commit':'fixed','upstream':{'version':'1'},
+         'framework_payload_sha256':'fixed','scenario':'module.function',
+         'assertions':{'checks':[{'name':'workflow'}]}}
+    runs={'run-cpu':run,'run-cuda':dict(run,device='cuda')}
+    results={'official_runs':runs}
+    matrix=validation_report.support(tasks,results,True)
+    ledger=validation_report.validation(tasks,results,True)
+    assert matrix.count('[Verified](')==2
+    assert matrix.count('[Unverified](')==2
+    assert ledger.count('| Verified |')==2 and ledger.count('| Unverified |')==2
+    assert 'hardware unavailable' in ledger
+    case['limitations']='in-scope gap'
+    matrix=validation_report.support(tasks,results,True)
+    assert matrix.count('[Verified](')==0 and matrix.count('[Partially verified](')==2
+
 @pytest.mark.parametrize('mutation',['change','extra','missing','symlink'])
 def test_snapshot_changes_are_rejected(tmp_path,monkeypatch,mutation):
     root=tmp_path/'upstream/snapshot';root.mkdir(parents=True);p=root/'source.py';p.write_text('original')
