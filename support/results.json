@@ -718,7 +718,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#in-memory-data' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-in-memory-data-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-in-memory-data-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -728,7 +728,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -790,7 +790,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#sort-shuffle-select-split-and-shard' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-sort-shuffle-select-split-and-shard-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-sort-shuffle-select-split-and-shard-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -800,7 +800,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -882,7 +882,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pytorch.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pytorch-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pytorch-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -892,7 +892,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1079,7 +1079,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-convert-from-a-dataset-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-convert-from-a-dataset-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1089,7 +1089,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1160,7 +1160,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#shuffle' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-shuffle-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-shuffle-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1170,7 +1170,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1234,7 +1234,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1244,7 +1244,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1311,7 +1311,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#concatenate' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-concatenate-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-concatenate-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1321,7 +1321,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1381,7 +1381,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#map' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-map-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-map-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1391,7 +1391,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1455,7 +1455,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#save' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-save-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-save-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1465,7 +1465,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1526,7 +1526,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#hugging-face-hub' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-hugging-face-hub-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-hugging-face-hub-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1536,7 +1536,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1594,7 +1594,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#local-and-remote-files' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-local-and-remote-files-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-local-and-remote-files-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1604,7 +1604,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1674,7 +1674,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#map' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-map-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-map-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1684,7 +1684,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1752,7 +1752,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#concatenate' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-concatenate-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-concatenate-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1762,7 +1762,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1816,7 +1816,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#save' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-save-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-save-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -1826,7 +1826,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1890,8 +1890,8 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
+      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -1900,7 +1900,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2011,7 +2011,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nlp_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-load-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2021,7 +2021,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2085,7 +2085,7 @@
         "notes": [
           "allenai/c4 shard pattern substituted with two local text shards",
           "huggingface.co remote URL served through hf-mirror.com",
-          "xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>')"
+          "xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>')"
         ],
         "optional_dependencies": {},
         "reported": {
@@ -2107,8 +2107,8 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "tools/run_guide_tasks.py --task docs/source/nlp_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
+      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nlp_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -2117,7 +2117,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2211,7 +2211,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/tabular_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-tabular-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-tabular-load-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2221,7 +2221,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2326,7 +2326,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/cache.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-cache-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-cache-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2336,7 +2336,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2358,11 +2358,11 @@
           },
           {
             "name": "HF_DATASETS_CACHE env",
-            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-1b0r43qx/cache/from_hf_datasets_cache'"
+            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-jid_n2en/cache/from_hf_datasets_cache'"
           },
           {
             "name": "HF_HOME datasets cache",
-            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-1b0r43qx/cache/hf_home/datasets'"
+            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-jid_n2en/cache/hf_home/datasets'"
           },
           {
             "name": "force_redownload rows",
@@ -2445,7 +2445,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#offline' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-offline-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-offline-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2455,7 +2455,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2497,7 +2497,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#slice-splits' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-slice-splits-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-slice-splits-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2507,7 +2507,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2581,7 +2581,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/loading.mdx#multiprocessing' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-multiprocessing-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-loading-mdx-multiprocessing-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2591,7 +2591,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2637,8 +2637,8 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "tools/run_guide_tasks.py --task docs/source/use_with_numpy.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
+      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_numpy.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -2647,7 +2647,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2795,7 +2795,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pandas.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pandas-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pandas-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2805,7 +2805,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2903,7 +2903,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pyarrow.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pyarrow-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pyarrow-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -2913,7 +2913,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3023,7 +3023,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_polars.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-polars-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-polars-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3033,7 +3033,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3143,8 +3143,8 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "tools/run_guide_tasks.py --task docs/source/image_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
+      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-load-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -3153,7 +3153,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3187,7 +3187,7 @@
           },
           {
             "name": "undecoded path",
-            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-jf10uorc/images/image_1.png'"
+            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-b_o21l2g/images/image_1.png'"
           },
           {
             "name": "undecoded bytes",
@@ -3260,7 +3260,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-dataset-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3270,7 +3270,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3350,7 +3350,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/video_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-video-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-video-dataset-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3360,7 +3360,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3440,7 +3440,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/document_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-document-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-document-load-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3450,7 +3450,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3468,7 +3468,7 @@
           },
           {
             "name": "undecoded pdf path",
-            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-vockz1fc/pdfs/pdf_1.pdf'"
+            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-tmu96jqr/pdfs/pdf_1.pdf'"
           },
           {
             "name": "undecoded pdf bytes",
@@ -3553,7 +3553,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/document_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-document-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-document-dataset-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3563,7 +3563,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3653,8 +3653,8 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "tools/run_guide_tasks.py --task docs/source/image_classification.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
+      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_classification.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -3663,7 +3663,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3720,8 +3720,8 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-      "command": "tools/run_guide_tasks.py --task docs/source/object_detection.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/drawboxes.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
+      "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/object_detection.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
@@ -3730,7 +3730,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "efb62abcf92d7e5e06d68fe808d29eb4e5c140b4b3afb74060450df4d1d2144f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3739,14 +3739,6 @@
         "sum": 3
       },
       "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
-      "framework_source": {
-        "base_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
-        "patched_files": {
-          "jittor/compat/shim/resources/stubs/torchvision/__init__.py": "9a212563a18a356a711588b89e015042a65cc3577d241c0ed25cdad50e9c99fd"
-        },
-        "pull_request": "Jittor/jittor#18077",
-        "patch_sha256": "efb62abcf92d7e5e06d68fe808d29eb4e5c140b4b3afb74060450df4d1d2144f"
-      },
       "scenario": "scenarios.applications.object_detection",
       "assertions": {
         "checks": [
@@ -3824,7 +3816,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/semantic_segmentation.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-semantic-segmentation-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-semantic-segmentation-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3834,7 +3826,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3888,7 +3880,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/depth_estimation.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-depth-estimation-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-depth-estimation-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3898,7 +3890,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3952,7 +3944,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/faiss_es.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-faiss-es-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-faiss-es-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -3962,7 +3954,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4065,7 +4057,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/mesh_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-mesh-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-mesh-load-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -4075,7 +4067,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4109,7 +4101,7 @@
           },
           {
             "name": "decode=False path",
-            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-7kzmgiov/local/model.stl'"
+            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-hzefi9k1/local/model.stl'"
           },
           {
             "name": "decode=False bytes",
@@ -4177,7 +4169,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/mesh_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-mesh-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-mesh-dataset-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -4187,7 +4179,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4293,7 +4285,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -4303,7 +4295,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4333,7 +4325,7 @@
           },
           {
             "name": "nifti decode=False path",
-            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-7kdx0deu/local/scan_001.nii.gz'"
+            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-vruk7tt0/local/scan_001.nii.gz'"
           },
           {
             "name": "nifti decode=False bytes",
@@ -4410,7 +4402,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#rename-remove-cast-and-flatten' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-rename-remove-cast-and-flatten-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-rename-remove-cast-and-flatten-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -4420,7 +4412,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4492,7 +4484,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cuda.json",
       "endpoint": "https://hf-mirror.com",
@@ -4502,7 +4494,7 @@
       "hardware": "NVIDIA GeForce RTX 4090",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4592,9 +4584,7 @@
             }
           }
         ],
-        "notes": [
-          "pydub Audio alternative decoding not exercised: pydub is not installed"
-        ],
+        "notes": [],
         "optional_dependencies": {},
         "reported": {
           "workflow": "with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map"
@@ -4615,7 +4605,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cuda.json",
       "endpoint": "https://hf-mirror.com",
@@ -4625,7 +4615,7 @@
       "hardware": "NVIDIA GeForce RTX 4090",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4655,7 +4645,7 @@
           },
           {
             "name": "nifti decode=False path",
-            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-8yi2ouve/local/scan_001.nii.gz'"
+            "observed": "'/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-7lbr1f45/local/scan_001.nii.gz'"
           },
           {
             "name": "nifti decode=False bytes",
@@ -4732,7 +4722,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_pytorch.mdx --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pytorch-mdx-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-pytorch-mdx-cuda.json",
       "endpoint": "https://hf-mirror.com",
@@ -4742,7 +4732,7 @@
       "hardware": "NVIDIA GeForce RTX 4090",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4929,7 +4919,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-convert-from-a-dataset-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-convert-from-a-dataset-cuda.json",
       "endpoint": "https://hf-mirror.com",
@@ -4939,7 +4929,7 @@
       "hardware": "NVIDIA GeForce RTX 4090",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -5010,7 +5000,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda.json",
       "endpoint": "https://hf-mirror.com",
@@ -5020,7 +5010,7 @@
       "hardware": "NVIDIA GeForce RTX 4090",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -5087,7 +5077,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/filesystems.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-filesystems-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-filesystems-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -5097,7 +5087,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -5158,7 +5148,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-process-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -5168,7 +5158,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -5249,7 +5239,7 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "command": "/home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/tsfile_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-tsfile-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile",
       "evidence": "/home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-tsfile-load-mdx-cpu.json",
       "endpoint": "https://hf-mirror.com",
@@ -5259,7 +5249,7 @@
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -5369,10 +5359,10 @@
       ],
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "python": "3.11.18",
-      "framework_payload_sha256": "30e2bbedf18544d32446c1c5ed7311f814b51afefbb6c652110ca953253f282f",
+      "framework_payload_sha256": "d4b96862453759ab6c3f4f56f4d9e66cedaf60f82ad651570e783a73c8a9cbee",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
-      "framework_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_commit": "fead33fbd287642717ed4a915325b4b00c8e9e9c",
       "probe": {
         "device": "cpu",
         "tensor_owner": "jittor.Var",

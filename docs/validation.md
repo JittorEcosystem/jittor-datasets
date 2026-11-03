@@ -159,10 +159,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/nlp_load.mdx; selection: workflow: docs/source/nlp_load.mdx; input: documented representative configuration; device: cpu; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 部分验证 | [执行摘要](#execution-guide-docs-source-nlp-load-mdx-cpu) | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>') |
-| NVIDIA / CUDA | task:docs/source/nlp_load.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 不适用 | — | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>') |
-| AMD / ROCm | task:docs/source/nlp_load.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 不适用 | — | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>') |
-| Ascend | task:docs/source/nlp_load.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 不适用 | — | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>') |
+| CPU | task:docs/source/nlp_load.mdx; selection: workflow: docs/source/nlp_load.mdx; input: documented representative configuration; device: cpu; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 部分验证 | [执行摘要](#execution-guide-docs-source-nlp-load-mdx-cpu) | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>') |
+| NVIDIA / CUDA | task:docs/source/nlp_load.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 不适用 | — | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>') |
+| AMD / ROCm | task:docs/source/nlp_load.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 不适用 | — | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>') |
+| Ascend | task:docs/source/nlp_load.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: 文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text; scope_exclusions: allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com | 不适用 | — | xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>') |
 
 <a id="docs-source-nlp-process-mdx"></a>
 
@@ -432,10 +432,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/audio_load.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 阻塞 | — | — |
-| NVIDIA / CUDA | task:docs/source/audio_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| AMD / ROCm | task:docs/source/audio_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| Ascend | task:docs/source/audio_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
+| CPU | task:docs/source/audio_load.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 阻塞 | — | — |
+| NVIDIA / CUDA | task:docs/source/audio_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| AMD / ROCm | task:docs/source/audio_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| Ascend | task:docs/source/audio_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
 
 <a id="docs-source-audio-process-mdx"></a>
 
@@ -445,10 +445,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/audio_process.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 阻塞 | — | — |
-| NVIDIA / CUDA | task:docs/source/audio_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| AMD / ROCm | task:docs/source/audio_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| Ascend | task:docs/source/audio_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
+| CPU | task:docs/source/audio_process.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 阻塞 | — | — |
+| NVIDIA / CUDA | task:docs/source/audio_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| AMD / ROCm | task:docs/source/audio_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| Ascend | task:docs/source/audio_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
 
 <a id="docs-source-audio-dataset-mdx"></a>
 
@@ -458,10 +458,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/audio_dataset.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 阻塞 | — | — |
-| NVIDIA / CUDA | task:docs/source/audio_dataset.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| AMD / ROCm | task:docs/source/audio_dataset.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| Ascend | task:docs/source/audio_dataset.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
+| CPU | task:docs/source/audio_dataset.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 阻塞 | — | — |
+| NVIDIA / CUDA | task:docs/source/audio_dataset.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| AMD / ROCm | task:docs/source/audio_dataset.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| Ascend | task:docs/source/audio_dataset.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
 
 <a id="docs-source-video-load-mdx"></a>
 
@@ -471,10 +471,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/video_load.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 阻塞 | — | — |
-| NVIDIA / CUDA | task:docs/source/video_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| AMD / ROCm | task:docs/source/video_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
-| Ascend | task:docs/source/video_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime | 不适用 | — | — |
+| CPU | task:docs/source/video_load.mdx; scope: torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 阻塞 | — | — |
+| NVIDIA / CUDA | task:docs/source/video_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| AMD / ROCm | task:docs/source/video_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
+| Ascend | task:docs/source/video_load.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: 官方 workflow 被阻塞 / official workflow blocked | 不适用 | — | — |
 
 <a id="docs-source-video-dataset-mdx"></a>
 
@@ -536,10 +536,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/object_detection.mdx; selection: workflow: docs/source/object_detection.mdx; input: documented representative configuration; device: cpu; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 部分验证 | [执行摘要](#execution-guide-docs-source-object-detection-mdx-cpu) | Jittor core fix required: verified against declared patch efb62abcf92d7e5e on pinned b7b64aa9bfe4 (Jittor/jittor#18077, assumed to merge) |
-| NVIDIA / CUDA | task:docs/source/object_detection.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 不适用 | — | Jittor core fix required: verified against declared patch efb62abcf92d7e5e on pinned b7b64aa9bfe4 (Jittor/jittor#18077, assumed to merge) |
-| AMD / ROCm | task:docs/source/object_detection.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 不适用 | — | Jittor core fix required: verified against declared patch efb62abcf92d7e5e on pinned b7b64aa9bfe4 (Jittor/jittor#18077, assumed to merge) |
-| Ascend | task:docs/source/object_detection.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 不适用 | — | Jittor core fix required: verified against declared patch efb62abcf92d7e5e on pinned b7b64aa9bfe4 (Jittor/jittor#18077, assumed to merge) |
+| CPU | task:docs/source/object_detection.mdx; selection: workflow: docs/source/object_detection.mdx; input: documented representative configuration; device: cpu; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 验证 | [执行摘要](#execution-guide-docs-source-object-detection-mdx-cpu) | — |
+| NVIDIA / CUDA | task:docs/source/object_detection.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 不适用 | — | — |
+| AMD / ROCm | task:docs/source/object_detection.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 不适用 | — | — |
+| Ascend | task:docs/source/object_detection.mdx; scope: 主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement; declared_scope: COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes; scope_exclusions: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes | 不适用 | — | — |
 
 <a id="docs-source-semantic-segmentation-mdx"></a>
 
@@ -824,7 +824,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -853,7 +853,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -882,7 +882,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -911,7 +911,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -940,7 +940,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -969,7 +969,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -998,7 +998,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1027,7 +1027,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1056,7 +1056,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1085,7 +1085,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1114,7 +1114,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1143,7 +1143,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1172,7 +1172,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1201,7 +1201,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1230,7 +1230,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1239,7 +1239,7 @@
 | assertions | checks: name: string stays python; observed: 'foo', name: single torch token tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cpu, name: batched torch token tensor; observed: owner: jittor.Var; shape: 2, 3; dtype: torch.int64; device: cpu, name: format reset; observed: None, name: set_format tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cpu, name: set_format recorded; observed: 'torch', name: numpy batch; observed: {'text': '(2,)', 'tokens': '(2, 3)'}, name: pandas batch rows; observed: 2, name: pandas map upper; observed: ['FOO', 'BAR'], name: arrow batch type; observed: 'Table', name: custom transform text; observed: 'foo', name: custom transform tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cpu; notes: —; optional_dependencies: ; reported: workflow: with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
 | error | — |
 
 原始选定节点：
@@ -1259,13 +1259,13 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: splits; observed: ['test', 'train'], name: train lines; observed: Column(['line one', 'line two', 'line three']), name: test lines; observed: Column(['test line']), name: data_dir rows; observed: 3, name: data_dir splits; observed: ['train'], name: paragraph rows; observed: 3, name: paragraph first; observed: 'first paragraph line 1\nfirst paragraph line 2', name: document rows; observed: 1, name: document preserves whole file; observed: 'first paragraph line 1\nfirst paragraph line 2\n\nsecond paragraph\n\n\nthird paragraph\n', name: grep pattern shards; observed: 4, name: remote columns; observed: ['text'], name: remote rows; observed: 10; notes: allenai/c4 shard pattern substituted with two local text shards, huggingface.co remote URL served through hf-mirror.com, xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>'); optional_dependencies: ; reported: workflow: text data_files/data_dir/sample_by paragraph+document, grep pattern, remote HTTP text, xml document loader |
+| assertions | checks: name: splits; observed: ['test', 'train'], name: train lines; observed: Column(['line one', 'line two', 'line three']), name: test lines; observed: Column(['test line']), name: data_dir rows; observed: 3, name: data_dir splits; observed: ['train'], name: paragraph rows; observed: 3, name: paragraph first; observed: 'first paragraph line 1\nfirst paragraph line 2', name: document rows; observed: 1, name: document preserves whole file; observed: 'first paragraph line 1\nfirst paragraph line 2\n\nsecond paragraph\n\n\nthird paragraph\n', name: grep pattern shards; observed: 4, name: remote columns; observed: ['text'], name: remote rows; observed: 10; notes: allenai/c4 shard pattern substituted with two local text shards, huggingface.co remote URL served through hf-mirror.com, xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '&lt;datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>'); optional_dependencies: ; reported: workflow: text data_files/data_dir/sample_by paragraph+document, grep pattern, remote HTTP text, xml document loader |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nlp_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
@@ -1288,7 +1288,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1297,7 +1297,7 @@
 | assertions | checks: name: tokenizer; observed: 'BertTokenizerFast', name: imdb rows; observed: 2, name: tokenized columns; observed: ['text', 'label', 'input_ids', 'token_type_ids', 'attention_mask'], name: input_ids cls token; observed: 101, name: input_ids sep token; observed: 102, name: attention mask all ones; observed: {1}, name: token type ids zeros; observed: {0}, name: token lengths per row; observed: [391, 322], name: numpy input_ids shape; observed: (391,), name: numpy input_ids type; observed: 'numpy.ndarray', name: mnli rows; observed: 3, name: mnli original label names; observed: ['entailment', 'neutral', 'contradiction'], name: aligned label names; observed: ['contradiction', 'neutral', 'entailment'], name: aligned ids; observed: Column([1, 2, 2]); notes: transformers 未将 Jittor 前端识别为 PyTorch，使用其 tokenizer-only 路径；guide 仅需 AutoTokenizer / transformers does not detect the Jittor frontend as PyTorch and uses its tokenizer-only path; the guide only requires AutoTokenizer; optional_dependencies: transformers: 4.57.6; reported: workflow: AutoTokenizer + batched Dataset.map, return_tensors='np', align_labels_with_mapping |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | tools/run_guide_tasks.py --task docs/source/nlp_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nlp_process.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nlp-process-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
 | error | — |
 
 原始选定节点：
@@ -1317,7 +1317,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1346,13 +1346,13 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: cached rows; observed: 3, name: cache_dir arrow files; observed: ['csv-train.arrow'], name: HF_DATASETS_CACHE env; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-1b0r43qx/cache/from_hf_datasets_cache', name: HF_HOME datasets cache; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-1b0r43qx/cache/hf_home/datasets', name: force_redownload rows; observed: 3, name: download mode builder; observed: 'csv', name: mapped rows; observed: 3, name: cleanup returns int; observed: True, name: removed cache files; observed: 0, name: cached map identical; observed: Column([2, 3, 4]), name: load_from_cache_file=False rows; observed: Column([2, 3, 4]), name: map invocations; observed: 9, name: caching enabled initially; observed: True, name: disable_caching; observed: False, name: uncached map rows; observed: Column([2, 4, 6]), name: enable_caching; observed: True, name: in-memory threshold; observed: 104857600, name: in-memory rows; observed: 3; notes: HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here, HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted; optional_dependencies: ; reported: workflow: cache_dir, HF_DATASETS_CACHE/HF_HOME, force_redownload, cleanup_cache_files, load_from_cache_file=False, disable_caching, IN_MEMORY_MAX_SIZE |
+| assertions | checks: name: cached rows; observed: 3, name: cache_dir arrow files; observed: ['csv-train.arrow'], name: HF_DATASETS_CACHE env; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-jid_n2en/cache/from_hf_datasets_cache', name: HF_HOME datasets cache; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-jid_n2en/cache/hf_home/datasets', name: force_redownload rows; observed: 3, name: download mode builder; observed: 'csv', name: mapped rows; observed: 3, name: cleanup returns int; observed: True, name: removed cache files; observed: 0, name: cached map identical; observed: Column([2, 3, 4]), name: load_from_cache_file=False rows; observed: Column([2, 3, 4]), name: map invocations; observed: 9, name: caching enabled initially; observed: True, name: disable_caching; observed: False, name: uncached map rows; observed: Column([2, 4, 6]), name: enable_caching; observed: True, name: in-memory threshold; observed: 104857600, name: in-memory rows; observed: 3; notes: HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here, HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted; optional_dependencies: ; reported: workflow: cache_dir, HF_DATASETS_CACHE/HF_HOME, force_redownload, cleanup_cache_files, load_from_cache_file=False, disable_caching, IN_MEMORY_MAX_SIZE |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/cache.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-cache-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
@@ -1375,7 +1375,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1404,7 +1404,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1433,7 +1433,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1462,7 +1462,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1471,7 +1471,7 @@
 | assertions | checks: name: numpy row shape; observed: (2,), name: numpy row type; observed: 'numpy.ndarray', name: numpy batch shape; observed: (2, 2), name: numpy batch type; observed: 'numpy.ndarray', name: DatasetDict splits; observed: ['test', 'train'], name: DatasetDict numpy batch shape; observed: (2, 2), name: DatasetDict numpy batch type; observed: 'numpy.ndarray', name: fixed nd row shape; observed: (2, 2), name: fixed nd row type; observed: 'numpy.ndarray', name: varying dtype; observed: 'object', name: varying items; observed: [[1, 2], [3]], name: Array2D row shape; observed: (2, 2), name: Array2D row type; observed: 'numpy.ndarray', name: Array2D batch shape; observed: (2, 2, 2), name: Array2D batch type; observed: 'numpy.ndarray', name: ClassLabel values; observed: [0, 0, 1], name: string stays python; observed: np.str_('a'), name: decoded image shape; observed: (12, 16, 3), name: decoded image type; observed: 'numpy.ndarray', name: image dtype; observed: 'uint8', name: decoded image batch shape; observed: (2, 12, 16, 3), name: decoded image batch type; observed: 'numpy.ndarray', name: mnist rows; observed: 64, name: mnist image batch shape; observed: (32, 28, 28), name: mnist image batch type; observed: 'numpy.ndarray', name: mnist image dtype; observed: 'uint8', name: mnist label batch shape; observed: (32,), name: mnist label batch type; observed: 'numpy.ndarray'; notes: ylecun/mnist loaded as test[:64] instead of the full train split; optional_dependencies: ; reported: workflow: numpy format rows/batches, DatasetDict, n-d arrays, Array2D, ClassLabel, string passthrough, Image, iter(batch_size) |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | tools/run_guide_tasks.py --task docs/source/use_with_numpy.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/use_with_numpy.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-use-with-numpy-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
 | error | — |
 
 原始选定节点：
@@ -1491,7 +1491,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1520,7 +1520,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1549,7 +1549,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1578,16 +1578,16 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: image feature; observed: 'Image(mode=None, decode=True)', name: decoded image class; observed: 'PIL.PngImagePlugin.PngImageFile', name: decoded image size; observed: (16, 12), name: decoded image mode; observed: 'RGB', name: row-wise decode count; observed: 2, name: undecoded path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-jf10uorc/images/image_1.png', name: undecoded bytes; observed: None, name: imagefolder splits; observed: ['train'], name: imagefolder rows; observed: 6, name: imagefolder label names; observed: ['cat', 'dog'], name: imagefolder first label; observed: 0, name: imagefolder last label; observed: 1, name: imagefolder first image; observed: 'PngImageFile', name: manual builder rows; observed: 6, name: drop_labels schema; observed: ['image'], name: filtered rows; observed: 3, name: filtered label names; observed: ['cat', 'dog']; notes: streaming filters not exercised: ArrowNotImplementedError: Function 'equal' has no kernel matching input types (string, int8), the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset, Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified, the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run; optional_dependencies: ; reported: workflow: cast_column Image/decode=False, ImageFolder labels/splits/drop_labels/streaming filters, Image decoding toggles |
+| assertions | checks: name: image feature; observed: 'Image(mode=None, decode=True)', name: decoded image class; observed: 'PIL.PngImagePlugin.PngImageFile', name: decoded image size; observed: (16, 12), name: decoded image mode; observed: 'RGB', name: row-wise decode count; observed: 2, name: undecoded path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-b_o21l2g/images/image_1.png', name: undecoded bytes; observed: None, name: imagefolder splits; observed: ['train'], name: imagefolder rows; observed: 6, name: imagefolder label names; observed: ['cat', 'dog'], name: imagefolder first label; observed: 0, name: imagefolder last label; observed: 1, name: imagefolder first image; observed: 'PngImageFile', name: manual builder rows; observed: 6, name: drop_labels schema; observed: ['image'], name: filtered rows; observed: 3, name: filtered label names; observed: ['cat', 'dog']; notes: streaming filters not exercised: ArrowNotImplementedError: Function 'equal' has no kernel matching input types (string, int8), the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset, Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified, the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run; optional_dependencies: ; reported: workflow: cast_column Image/decode=False, ImageFolder labels/splits/drop_labels/streaming filters, Image decoding toggles |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | tools/run_guide_tasks.py --task docs/source/image_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
 | error | — |
 
 原始选定节点：
@@ -1607,7 +1607,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1636,7 +1636,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1665,13 +1665,13 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: pdf feature; observed: 'Pdf(decode=True)', name: undecoded pdf path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-vockz1fc/pdfs/pdf_1.pdf', name: undecoded pdf bytes; observed: None, name: pdffolder splits; observed: ['train'], name: pdffolder rows; observed: 4, name: pdffolder label names; observed: ['invoice', 'resume'], name: pdffolder feature; observed: 'Pdf(decode=True)', name: drop_labels schema; observed: ['pdf'], name: pdfplumber version; observed: '0.11.10', name: decoded pdf class; observed: 'pdfplumber.pdf.PDF', name: decoded page count; observed: 1, name: first page repr; observed: '&lt;Page:1>', name: extracted text; observed: 'Hello document one', name: extract_tables; observed: [], name: rendered page image; observed: {'size': '(200, 200)', 'mode': "'P'"}, name: pdffolder decoded class; observed: 'PDF'; notes: Dataset.decode(num_threads=...) is not available on this datasets build, streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs; optional_dependencies: pdfplumber: 0.11.10; reported: workflow: Pdf cast_column/decode=False, PdfFolder labels/drop_labels, pdfplumber page text/tables/to_image, decode toggles |
+| assertions | checks: name: pdf feature; observed: 'Pdf(decode=True)', name: undecoded pdf path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-tmu96jqr/pdfs/pdf_1.pdf', name: undecoded pdf bytes; observed: None, name: pdffolder splits; observed: ['train'], name: pdffolder rows; observed: 4, name: pdffolder label names; observed: ['invoice', 'resume'], name: pdffolder feature; observed: 'Pdf(decode=True)', name: drop_labels schema; observed: ['pdf'], name: pdfplumber version; observed: '0.11.10', name: decoded pdf class; observed: 'pdfplumber.pdf.PDF', name: decoded page count; observed: 1, name: first page repr; observed: '&lt;Page:1>', name: extracted text; observed: 'Hello document one', name: extract_tables; observed: [], name: rendered page image; observed: {'size': '(200, 200)', 'mode': "'P'"}, name: pdffolder decoded class; observed: 'PDF'; notes: Dataset.decode(num_threads=...) is not available on this datasets build, streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs; optional_dependencies: pdfplumber: 0.11.10; reported: workflow: Pdf cast_column/decode=False, PdfFolder labels/drop_labels, pdfplumber page text/tables/to_image, decode toggles |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/document_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-document-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
@@ -1694,7 +1694,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1723,7 +1723,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1732,7 +1732,7 @@
 | assertions | checks: name: beans rows; observed: True, name: augmented image shape; observed: (256, 256, 3), name: augmented image dtype; observed: 'uint8', name: augmented fields include pixel_values; observed: True, name: augmented batch rows; observed: 2; notes: —; optional_dependencies: albumentations: 2.0.8; reported: workflow: albumentations Compose RandomCrop/HorizontalFlip/RandomBrightnessContrast applied with Dataset.set_transform; source: AI-Lab-Makerere/beans train |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | tools/run_guide_tasks.py --task docs/source/image_classification.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/image_classification.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-image-classification-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
 | error | — |
 
 原始选定节点：
@@ -1752,7 +1752,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1761,7 +1761,7 @@
 | assertions | checks: name: detection image shape; observed: (480, 480, 3), name: detection bbox count; observed: 2, name: detection categories; observed: [4.0, 0.0], name: bbox width scale; observed: True, name: bbox height scale; observed: True, name: bbox width scale; observed: True, name: bbox height scale; observed: True, name: horizontal flip mirrors bbox centers; observed: True, name: transformed batch rows; observed: 1, name: converted first bbox; observed: [10.0, 10.0, 60.0, 50.0], name: bbox visualization shape; observed: (3, 240, 320), name: bbox visualization dtype; observed: True; notes: rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes; optional_dependencies: albumentations: 2.0.8; reported: workflow: albumentations BboxParams COCO Resize/HorizontalFlip/RandomBrightnessContrast and Dataset.set_transform batching |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | tools/run_guide_tasks.py --task docs/source/object_detection.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json --patched-framework /home/yizhang/.local/state/jittor-datasets/framework-patches/drawboxes.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision |
+| command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/object_detection.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-object-detection-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
 | error | — |
 
 原始选定节点：
@@ -1781,7 +1781,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1810,7 +1810,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1839,7 +1839,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1868,13 +1868,13 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: mesh file kinds; observed: ['Scene', 'Trimesh', 'Trimesh'], name: glb scene geometries; observed: 1, name: glb scene extents; observed: [1.0, 2.0, 3.0], name: stl vertices; observed: 8, name: ply faces; observed: 12, name: decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-7kzmgiov/local/model.stl', name: decode=False bytes; observed: None, name: meshfolder splits; observed: ['train'], name: meshfolder columns; observed: ['mesh', 'label'], name: meshfolder label names; observed: ['diya', 'kalash'], name: meshfolder labels; observed: Column([0, 0, 1, 1]), name: meshfolder decoded; observed: True, name: auto-detected folder columns; observed: ['mesh', 'label'], name: auto-detected folder rows; observed: 4, name: drop_labels columns; observed: ['mesh'], name: streaming decode path; observed: True; notes: the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree; optional_dependencies: trimesh: 5.2.0; reported: workflow: Mesh cast_column decode/decode=False, MeshFolder labels and auto-detection, drop_labels, streaming decode(False) |
+| assertions | checks: name: mesh file kinds; observed: ['Scene', 'Trimesh', 'Trimesh'], name: glb scene geometries; observed: 1, name: glb scene extents; observed: [1.0, 2.0, 3.0], name: stl vertices; observed: 8, name: ply faces; observed: 12, name: decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-hzefi9k1/local/model.stl', name: decode=False bytes; observed: None, name: meshfolder splits; observed: ['train'], name: meshfolder columns; observed: ['mesh', 'label'], name: meshfolder label names; observed: ['diya', 'kalash'], name: meshfolder labels; observed: Column([0, 0, 1, 1]), name: meshfolder decoded; observed: True, name: auto-detected folder columns; observed: ['mesh', 'label'], name: auto-detected folder rows; observed: 4, name: drop_labels columns; observed: ['mesh'], name: streaming decode path; observed: True; notes: the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree; optional_dependencies: trimesh: 5.2.0; reported: workflow: Mesh cast_column decode/decode=False, MeshFolder labels and auto-detection, drop_labels, streaming decode(False) |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/mesh_load.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-mesh-load-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
@@ -1897,7 +1897,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1926,13 +1926,13 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: nifti image owner; observed: True, name: nifti image shape; observed: (32, 32, 32), name: nifti first voxel; observed: 1.0, name: nifti second voxel; observed: 2.0, name: nifti decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-7kdx0deu/local/scan_001.nii.gz', name: nifti decode=False bytes; observed: None, name: nifti folder splits; observed: ['test', 'train', 'validation'], name: nifti folder rows; observed: {'train': '2', 'validation': '1', 'test': '1'}, name: nifti folder columns; observed: ['nifti', 'patient_id', 'age', 'diagnosis'], name: nifti folder patient; observed: 'P001', name: nifti folder image owner; observed: True, name: nifti folder image shape; observed: (8, 8, 8), name: nifti torch tensor; observed: owner: jittor.Var; shape: 32, 32, 32; dtype: torch.float64; device: cpu, name: nifti slices plotted; observed: 3, name: nifti slice figure written; observed: True; notes: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token; optional_dependencies: nibabel: 5.4.2; reported: workflow: Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting |
+| assertions | checks: name: nifti image owner; observed: True, name: nifti image shape; observed: (32, 32, 32), name: nifti first voxel; observed: 1.0, name: nifti second voxel; observed: 2.0, name: nifti decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-vruk7tt0/local/scan_001.nii.gz', name: nifti decode=False bytes; observed: None, name: nifti folder splits; observed: ['test', 'train', 'validation'], name: nifti folder rows; observed: {'train': '2', 'validation': '1', 'test': '1'}, name: nifti folder columns; observed: ['nifti', 'patient_id', 'age', 'diagnosis'], name: nifti folder patient; observed: 'P001', name: nifti folder image owner; observed: True, name: nifti folder image shape; observed: (8, 8, 8), name: nifti torch tensor; observed: owner: jittor.Var; shape: 32, 32, 32; dtype: torch.float64; device: cpu, name: nifti slices plotted; observed: 3, name: nifti slice figure written; observed: True; notes: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token; optional_dependencies: nibabel: 5.4.2; reported: workflow: Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cpu --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cpu.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
@@ -1955,7 +1955,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -1984,13 +1984,13 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: string stays python; observed: 'foo', name: single torch token tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda, name: batched torch token tensor; observed: owner: jittor.Var; shape: 2, 3; dtype: torch.int64; device: cuda, name: format reset; observed: None, name: set_format tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda, name: set_format recorded; observed: 'torch', name: numpy batch; observed: {'text': '(2,)', 'tokens': '(2, 3)'}, name: pandas batch rows; observed: 2, name: pandas map upper; observed: ['FOO', 'BAR'], name: arrow batch type; observed: 'Table', name: custom transform text; observed: 'foo', name: custom transform tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda; notes: pydub Audio alternative decoding not exercised: pydub is not installed; optional_dependencies: ; reported: workflow: with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map |
+| assertions | checks: name: string stays python; observed: 'foo', name: single torch token tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda, name: batched torch token tensor; observed: owner: jittor.Var; shape: 2, 3; dtype: torch.int64; device: cuda, name: format reset; observed: None, name: set_format tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda, name: set_format recorded; observed: 'torch', name: numpy batch; observed: {'text': '(2,)', 'tokens': '(2, 3)'}, name: pandas batch rows; observed: 2, name: pandas map upper; observed: ['FOO', 'BAR'], name: arrow batch type; observed: 'Table', name: custom transform text; observed: 'foo', name: custom transform tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: cuda; notes: —; optional_dependencies: ; reported: workflow: with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-process-mdx-format-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
@@ -2013,13 +2013,13 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: nifti image owner; observed: True, name: nifti image shape; observed: (32, 32, 32), name: nifti first voxel; observed: 1.0, name: nifti second voxel; observed: 2.0, name: nifti decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-8yi2ouve/local/scan_001.nii.gz', name: nifti decode=False bytes; observed: None, name: nifti folder splits; observed: ['test', 'train', 'validation'], name: nifti folder rows; observed: {'train': '2', 'validation': '1', 'test': '1'}, name: nifti folder columns; observed: ['nifti', 'patient_id', 'age', 'diagnosis'], name: nifti folder patient; observed: 'P001', name: nifti folder image owner; observed: True, name: nifti folder image shape; observed: (8, 8, 8), name: nifti torch tensor; observed: owner: jittor.Var; shape: 32, 32, 32; dtype: torch.float64; device: cuda, name: nifti slices plotted; observed: 3, name: nifti slice figure written; observed: True; notes: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token; optional_dependencies: nibabel: 5.4.2; reported: workflow: Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting |
+| assertions | checks: name: nifti image owner; observed: True, name: nifti image shape; observed: (32, 32, 32), name: nifti first voxel; observed: 1.0, name: nifti second voxel; observed: 2.0, name: nifti decode=False path; observed: '/home/yizhang/.local/state/jittor-datasets/tmp/guide-task-7lbr1f45/local/scan_001.nii.gz', name: nifti decode=False bytes; observed: None, name: nifti folder splits; observed: ['test', 'train', 'validation'], name: nifti folder rows; observed: {'train': '2', 'validation': '1', 'test': '1'}, name: nifti folder columns; observed: ['nifti', 'patient_id', 'age', 'diagnosis'], name: nifti folder patient; observed: 'P001', name: nifti folder image owner; observed: True, name: nifti folder image shape; observed: (8, 8, 8), name: nifti torch tensor; observed: owner: jittor.Var; shape: 32, 32, 32; dtype: torch.float64; device: cuda, name: nifti slices plotted; observed: 3, name: nifti slice figure written; observed: True; notes: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token; optional_dependencies: nibabel: 5.4.2; reported: workflow: Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
 | command | /home/yizhang/projects/JittorEcosystem/jittor-datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cuda --evidence /home/yizhang/.local/state/jittor-datasets/evidence/final/guide-docs-source-nifti-dataset-mdx-cuda.json --record --optional-path /home/yizhang/.local/state/jittor-datasets/extras/apps --optional-path /home/yizhang/.local/state/jittor-datasets/extras/io --optional-path /home/yizhang/.local/state/jittor-datasets/extras/media --optional-path /home/yizhang/.local/state/jittor-datasets/extras/vision --optional-path /home/yizhang/.local/state/jittor-datasets/extras/tsfile |
@@ -2042,7 +2042,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -2071,7 +2071,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -2100,7 +2100,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -2129,7 +2129,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -2158,7 +2158,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -2187,7 +2187,7 @@
 | call_results |  |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | — |
 | placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
@@ -2216,7 +2216,7 @@
 | call_results | passed: 21 |
 | versions |  |
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
-| framework_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | — |
