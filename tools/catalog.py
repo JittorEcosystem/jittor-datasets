@@ -5,6 +5,7 @@ from provenance import ROOT,check_source,config
 DEVICES=('cpu','cuda','rocm','ascend')
 # Navigation, publication, and other-framework integrations are tutorial links.
 GUIDE_NAVIGATION={'how_to','troubleshoot','repository_structure','dataset_card','cli','share','use_with_jax','use_with_tensorflow','use_with_spark'}
+GUIDE_SCENARIOS = {'docs/source/loading.mdx': ['hugging-face-hub', 'local-and-remote-files', 'in-memory-data', 'offline', 'slice-splits', 'multiprocessing'], 'docs/source/process.mdx': ['sort-shuffle-select-split-and-shard', 'rename-remove-cast-and-flatten', 'map', 'concatenate', 'format', 'save'], 'docs/source/stream.mdx': ['convert-from-a-dataset', 'shuffle', 'concatenate', 'map', 'stream-in-a-training-loop', 'save']}
 def executable_guide(text):
     for block in re.findall(r'```(?:py|python)\s*\n(.*?)```',text,re.S):
         lines=[line[4:] if line.startswith(('>>> ','... ')) else line for line in block.splitlines()]
@@ -30,7 +31,15 @@ def discover(lock):
             candidates=['docs/source/'+item['local']+ext for ext in ('.mdx','.md')]
             source=next(p for p in candidates if p in lock['files'])
             if not executable_guide((ROOT/'upstream/snapshot'/source).read_text()):continue
-            entries.append(dict(id='task:'+source,group='examples',sources=[source],official_title=item['title'],entry_kind='official-guide'))
+            for fragment in GUIDE_SCENARIOS.get(source, ['']):
+                target = source + ('#' + fragment if fragment else '')
+                entry = dict(id='task:'+target,group='examples',sources=[source],official_title=item['title'],entry_kind='official-guide')
+                if fragment:
+                    text = (ROOT/'upstream/snapshot'/source).read_text()
+                    headings = [re.sub(r'[^a-z0-9 -]', '', heading.lower()).replace(' ', '-') for heading in re.findall(r'^#{2,3} (.+)$', text, re.M)]
+                    if fragment not in headings:raise ValueError('Unknown official tutorial section: '+target)
+                    entry['task_path'] = target
+                entries.append(entry)
     else:
         for source in lock['files']:
             if not source.startswith('bindings/python/examples/') or not source.endswith('.py'):continue

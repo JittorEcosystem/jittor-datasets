@@ -28,3 +28,21 @@ def test_manual_priority_controls_both_languages_and_pages(reverse):
         assert positions==sorted(positions)
         wording='recommended implementation priority' if english else '建议实施优先级'
         assert wording in matrix and wording in ledger
+
+
+def test_independent_guide_scenarios_have_real_heading_links_and_core_priority():
+    import catalog, provenance
+    lock = provenance.check_source()
+    rows = [row for row in catalog.discover(lock) if row['group'] == 'examples']
+    names = json.loads((ROOT / 'support/tasks.json').read_text())
+    targets = [row.get('task_path', row['sources'][0]) for row in rows]
+    assert len(targets) == len(set(targets))
+    assert set(targets) == set(names)
+    for source, fragments in catalog.GUIDE_SCENARIOS.items():
+        assert source not in names
+        assert {source + '#' + fragment for fragment in fragments} <= set(names)
+    order = list(names)
+    assert order.index('docs/source/loading.mdx#hugging-face-hub') < order.index('docs/source/process.mdx#map') < order.index('docs/source/mesh_dataset.mdx')
+    assert order.index('docs/source/process.mdx#save') < order.index('docs/source/loading.mdx#multiprocessing')
+    for row in rows:
+        assert row['sources'][0] in lock['files']

@@ -17,11 +17,11 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-loading-mdx"></a>
+<a id="docs-source-loading-mdx-hugging-face-hub"></a>
 
-## Load
+## Load datasets from the Hub
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/loading.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/loading.mdx#hugging-face-hub)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -30,11 +30,102 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-process-mdx"></a>
+<a id="docs-source-loading-mdx-local-and-remote-files"></a>
 
-## Process
+## Load local and remote data files
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/process.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/loading.mdx#local-and-remote-files)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-loading-mdx-in-memory-data"></a>
+
+## Create datasets from in-memory data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/loading.mdx#in-memory-data)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-process-mdx-sort-shuffle-select-split-and-shard"></a>
+
+## Select, reorder and split data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/process.mdx#sort-shuffle-select-split-and-shard)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-process-mdx-map"></a>
+
+## Batched mapping and preprocessing
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/process.mdx#map)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-process-mdx-rename-remove-cast-and-flatten"></a>
+
+## Transform columns and data types
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/process.mdx#rename-remove-cast-and-flatten)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-process-mdx-concatenate"></a>
+
+## Concatenate and interleave datasets
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/process.mdx#concatenate)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-process-mdx-save"></a>
+
+## Dataset persistence and export
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/process.mdx#save)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-process-mdx-format"></a>
+
+## Tensor and tabular formatting
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/process.mdx#format)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -56,11 +147,37 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-stream-mdx"></a>
+<a id="docs-source-nlp-load-mdx"></a>
 
-## Stream
+## Load text data
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-nlp-process-mdx"></a>
+
+## Process text data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_process.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-tabular-load-mdx"></a>
+
+## Load tabular data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/tabular_load.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -74,6 +191,123 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 ## Cache management
 
 [Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/cache.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-loading-mdx-offline"></a>
+
+## Offline dataset loading
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/loading.mdx#offline)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-loading-mdx-slice-splits"></a>
+
+## Load selected dataset splits
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/loading.mdx#slice-splits)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-loading-mdx-multiprocessing"></a>
+
+## Multiprocess dataset loading
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/loading.mdx#multiprocessing)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-stream-mdx-convert-from-a-dataset"></a>
+
+## Create streaming datasets
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#convert-from-a-dataset)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-stream-mdx-shuffle"></a>
+
+## Reorder and split streaming data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#shuffle)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-stream-mdx-concatenate"></a>
+
+## Combine streaming datasets
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#concatenate)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-stream-mdx-map"></a>
+
+## Streaming batches and filtering
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#map)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-stream-mdx-stream-in-a-training-loop"></a>
+
+## Streaming training data and resume
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#stream-in-a-training-loop)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-stream-mdx-save"></a>
+
+## Persist and export streaming data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/stream.mdx#save)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -139,45 +373,6 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 ## Use with Polars
 
 [Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/use_with_polars.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-nlp-load-mdx"></a>
-
-## Load text data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_load.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-nlp-process-mdx"></a>
-
-## Process text data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_process.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-tabular-load-mdx"></a>
-
-## Load tabular data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/tabular_load.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|

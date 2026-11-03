@@ -1827,13 +1827,134 @@
           "status": "unverified"
         }
       },
-      "id": "task:docs/source/loading.mdx",
+      "id": "task:docs/source/loading.mdx#hugging-face-hub",
       "group": "examples",
       "sources": [
         "docs/source/loading.mdx"
       ],
       "official_title": "Load",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/loading.mdx#hugging-face-hub"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/loading.mdx#local-and-remote-files",
+      "group": "examples",
+      "sources": [
+        "docs/source/loading.mdx"
+      ],
+      "official_title": "Load",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/loading.mdx#local-and-remote-files"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/loading.mdx#in-memory-data",
+      "group": "examples",
+      "sources": [
+        "docs/source/loading.mdx"
+      ],
+      "official_title": "Load",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/loading.mdx#in-memory-data"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/loading.mdx#offline",
+      "group": "examples",
+      "sources": [
+        "docs/source/loading.mdx"
+      ],
+      "official_title": "Load",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/loading.mdx#offline"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/loading.mdx#slice-splits",
+      "group": "examples",
+      "sources": [
+        "docs/source/loading.mdx"
+      ],
+      "official_title": "Load",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/loading.mdx#slice-splits"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/loading.mdx#multiprocessing",
+      "group": "examples",
+      "sources": [
+        "docs/source/loading.mdx"
+      ],
+      "official_title": "Load",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/loading.mdx#multiprocessing"
     },
     {
       "backends": {
@@ -1988,13 +2109,134 @@
           "status": "unverified"
         }
       },
-      "id": "task:docs/source/process.mdx",
+      "id": "task:docs/source/process.mdx#sort-shuffle-select-split-and-shard",
       "group": "examples",
       "sources": [
         "docs/source/process.mdx"
       ],
       "official_title": "Process",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/process.mdx#sort-shuffle-select-split-and-shard"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/process.mdx#rename-remove-cast-and-flatten",
+      "group": "examples",
+      "sources": [
+        "docs/source/process.mdx"
+      ],
+      "official_title": "Process",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/process.mdx#rename-remove-cast-and-flatten"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/process.mdx#map",
+      "group": "examples",
+      "sources": [
+        "docs/source/process.mdx"
+      ],
+      "official_title": "Process",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/process.mdx#map"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/process.mdx#concatenate",
+      "group": "examples",
+      "sources": [
+        "docs/source/process.mdx"
+      ],
+      "official_title": "Process",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/process.mdx#concatenate"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/process.mdx#format",
+      "group": "examples",
+      "sources": [
+        "docs/source/process.mdx"
+      ],
+      "official_title": "Process",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/process.mdx#format"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/process.mdx#save",
+      "group": "examples",
+      "sources": [
+        "docs/source/process.mdx"
+      ],
+      "official_title": "Process",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/process.mdx#save"
     },
     {
       "backends": {
@@ -2034,13 +2276,134 @@
           "status": "unverified"
         }
       },
-      "id": "task:docs/source/stream.mdx",
+      "id": "task:docs/source/stream.mdx#convert-from-a-dataset",
       "group": "examples",
       "sources": [
         "docs/source/stream.mdx"
       ],
       "official_title": "Stream",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/stream.mdx#convert-from-a-dataset"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/stream.mdx#shuffle",
+      "group": "examples",
+      "sources": [
+        "docs/source/stream.mdx"
+      ],
+      "official_title": "Stream",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/stream.mdx#shuffle"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/stream.mdx#concatenate",
+      "group": "examples",
+      "sources": [
+        "docs/source/stream.mdx"
+      ],
+      "official_title": "Stream",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/stream.mdx#concatenate"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/stream.mdx#map",
+      "group": "examples",
+      "sources": [
+        "docs/source/stream.mdx"
+      ],
+      "official_title": "Stream",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/stream.mdx#map"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/stream.mdx#stream-in-a-training-loop",
+      "group": "examples",
+      "sources": [
+        "docs/source/stream.mdx"
+      ],
+      "official_title": "Stream",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/stream.mdx#stream-in-a-training-loop"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "task:docs/source/stream.mdx#save",
+      "group": "examples",
+      "sources": [
+        "docs/source/stream.mdx"
+      ],
+      "official_title": "Stream",
+      "entry_kind": "official-guide",
+      "task_path": "docs/source/stream.mdx#save"
     },
     {
       "backends": {

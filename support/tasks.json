@@ -1,43 +1,43 @@
 {
-  "docs/source/loading.mdx": {
-    "zh": "加载数据",
-    "en": "Load"
+  "docs/source/loading.mdx#hugging-face-hub": {
+    "zh": "从 Hub 加载数据",
+    "en": "Load datasets from the Hub"
   },
-  "docs/source/process.mdx": {
-    "zh": "数据处理",
-    "en": "Process"
+  "docs/source/loading.mdx#local-and-remote-files": {
+    "zh": "从本地与远程文件加载",
+    "en": "Load local and remote data files"
+  },
+  "docs/source/loading.mdx#in-memory-data": {
+    "zh": "从内存数据创建数据集",
+    "en": "Create datasets from in-memory data"
+  },
+  "docs/source/process.mdx#sort-shuffle-select-split-and-shard": {
+    "zh": "数据筛选、重排与划分",
+    "en": "Select, reorder and split data"
+  },
+  "docs/source/process.mdx#map": {
+    "zh": "批量映射与预处理",
+    "en": "Batched mapping and preprocessing"
+  },
+  "docs/source/process.mdx#rename-remove-cast-and-flatten": {
+    "zh": "字段与数据类型转换",
+    "en": "Transform columns and data types"
+  },
+  "docs/source/process.mdx#concatenate": {
+    "zh": "数据集拼接与交错",
+    "en": "Concatenate and interleave datasets"
+  },
+  "docs/source/process.mdx#save": {
+    "zh": "数据集保存与导出",
+    "en": "Dataset persistence and export"
+  },
+  "docs/source/process.mdx#format": {
+    "zh": "张量与表格格式转换",
+    "en": "Tensor and tabular formatting"
   },
   "docs/source/use_with_pytorch.mdx": {
-    "zh": "与 pytorch 互操作",
+    "zh": "与 PyTorch 互操作",
     "en": "Use with PyTorch"
-  },
-  "docs/source/stream.mdx": {
-    "zh": "流式数据",
-    "en": "Stream"
-  },
-  "docs/source/cache.mdx": {
-    "zh": "缓存管理",
-    "en": "Cache management"
-  },
-  "docs/source/filesystems.mdx": {
-    "zh": "云存储",
-    "en": "Cloud storage"
-  },
-  "docs/source/use_with_numpy.mdx": {
-    "zh": "与 numpy 互操作",
-    "en": "Use with NumPy"
-  },
-  "docs/source/use_with_pandas.mdx": {
-    "zh": "与 pandas 互操作",
-    "en": "Use with Pandas"
-  },
-  "docs/source/use_with_pyarrow.mdx": {
-    "zh": "与 pyarrow 互操作",
-    "en": "Use with PyArrow"
-  },
-  "docs/source/use_with_polars.mdx": {
-    "zh": "与 polars 互操作",
-    "en": "Use with Polars"
   },
   "docs/source/nlp_load.mdx": {
     "zh": "加载文本",
@@ -50,6 +50,66 @@
   "docs/source/tabular_load.mdx": {
     "zh": "表格数据",
     "en": "Load tabular data"
+  },
+  "docs/source/cache.mdx": {
+    "zh": "缓存管理",
+    "en": "Cache management"
+  },
+  "docs/source/loading.mdx#offline": {
+    "zh": "离线加载数据",
+    "en": "Offline dataset loading"
+  },
+  "docs/source/loading.mdx#slice-splits": {
+    "zh": "加载指定数据划分",
+    "en": "Load selected dataset splits"
+  },
+  "docs/source/loading.mdx#multiprocessing": {
+    "zh": "多进程加载数据",
+    "en": "Multiprocess dataset loading"
+  },
+  "docs/source/stream.mdx#convert-from-a-dataset": {
+    "zh": "创建流式数据集",
+    "en": "Create streaming datasets"
+  },
+  "docs/source/stream.mdx#shuffle": {
+    "zh": "流式数据重排与划分",
+    "en": "Reorder and split streaming data"
+  },
+  "docs/source/stream.mdx#concatenate": {
+    "zh": "流式数据拼接与交错",
+    "en": "Combine streaming datasets"
+  },
+  "docs/source/stream.mdx#map": {
+    "zh": "流式批处理与过滤",
+    "en": "Streaming batches and filtering"
+  },
+  "docs/source/stream.mdx#stream-in-a-training-loop": {
+    "zh": "训练循环中的流式数据与恢复",
+    "en": "Streaming training data and resume"
+  },
+  "docs/source/stream.mdx#save": {
+    "zh": "流式数据保存与导出",
+    "en": "Persist and export streaming data"
+  },
+  "docs/source/filesystems.mdx": {
+    "zh": "云存储",
+    "en": "Cloud storage"
+  },
+  "docs/source/use_with_numpy.mdx": {
+    "zh": "与 NumPy 互操作",
+    "en": "Use with NumPy"
+  },
+  "docs/source/use_with_pandas.mdx": {
+    "zh": "与 Pandas 互操作",
+    "en": "Use with Pandas"
+  },
+  "docs/source/use_with_pyarrow.mdx": {
+    "zh": "与 PyArrow 互操作",
+    "en": "Use with PyArrow"
+  },
+  "docs/source/use_with_polars.mdx": {
+    "zh": "与 Polars 互操作",
+    "en": "Use with Polars"
   },
   "docs/source/image_load.mdx": {
     "zh": "加载图像",

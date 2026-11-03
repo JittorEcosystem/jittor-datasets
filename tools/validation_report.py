@@ -27,7 +27,7 @@ def make_tasks(scope,lock,names):
     groups=defaultdict(list);tests=list(scope.get('cases',[]))
     for row in scope['upstream_features']:
         if row['group']=='tests':tests.append(row)
-        elif row['group']=='examples':groups[task_key(row['sources'][0])].append(row)
+        elif row['group']=='examples':groups[task_key(row.get('task_path', row['sources'][0]))].append(row)
     if set(names)!={key for key,_ in groups}:raise ValueError('Task names must match discovered tasks')
     tasks=[dict(id='unit-tests',title={'zh':'单测','en':'Unit tests'},url=None,cases=tests)]
     grouped={key:(kind,cases) for (key,kind),cases in groups.items()}
