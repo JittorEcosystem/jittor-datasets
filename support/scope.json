@@ -1517,7 +1517,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "official workflow needs 'torchcodec' (AudioFolder encoding via Audio.encode_example and Local files section: decoded AudioDecoder object from the audio column): ModuleNotFoundError: No module named 'torchcodec'"
+          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1538,13 +1538,14 @@
         "docs/source/audio_dataset.mdx"
       ],
       "official_title": "Create an audio dataset",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     },
     {
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "official workflow needs 'torchcodec' (AudioFolder encoding (Audio.encode_example) and Local files/Audio decoding into a torchcodec AudioDecoder): ModuleNotFoundError: No module named 'torchcodec'"
+          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1565,13 +1566,14 @@
         "docs/source/audio_load.mdx"
       ],
       "official_title": "Load audio data",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     },
     {
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "official workflow needs 'torchcodec' (Cast section: decoded audio.get_all_samples().data and sample_rate after resampling): ModuleNotFoundError: No module named 'torchcodec'"
+          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1592,7 +1594,8 @@
         "docs/source/audio_process.mdx"
       ],
       "official_title": "Process audio data",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     },
     {
       "backends": {
@@ -1625,7 +1628,8 @@
       ],
       "official_title": "Cache management",
       "entry_kind": "official-guide",
-      "limitations": "HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here; HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted"
+      "declared_scope": "缓存目录、环境变量、强制重下与清理 / cache directory, environment variables, redownload and cleanup",
+      "scope_exclusions": "HF_HUB_CACHE relocation belongs to huggingface_hub and is not re-tested here; HF_DATASETS_IN_MEMORY_MAX_SIZE mirrors config.IN_MEMORY_MAX_SIZE, which takes precedence; only the config value is asserted"
     },
     {
       "backends": {
@@ -1658,7 +1662,8 @@
       ],
       "official_title": "Depth estimation",
       "entry_kind": "official-guide",
-      "limitations": "sayakpaul/nyu_depth_v2 is replaced by a generated RGB image and float32 TIFF depth map; additional_targets maps the depth target to mask"
+      "declared_scope": "图像/深度对的 additional_targets 增强 / image/depth additional_targets augmentation",
+      "scope_exclusions": "sayakpaul/nyu_depth_v2 is replaced by a generated RGB image and float32 TIFF depth map; additional_targets maps the depth target to mask"
     },
     {
       "backends": {
@@ -1691,7 +1696,8 @@
       ],
       "official_title": "Create a document dataset",
       "entry_kind": "official-guide",
-      "limitations": "HfApi.upload_folder needs Hub credentials; the list-valued *_file_names variant was not exercised; generated PDFs stand in for the guide's resumes/invoices"
+      "declared_scope": "PDF 文件夹结构与元数据 / PDF folder layout and metadata",
+      "scope_exclusions": "HfApi.upload_folder needs Hub credentials; the list-valued *_file_names variant was not exercised; generated PDFs stand in for the guide's resumes/invoices"
     },
     {
       "backends": {
@@ -1724,7 +1730,9 @@
       ],
       "official_title": "Load document data",
       "entry_kind": "official-guide",
-      "limitations": "Dataset.decode(num_threads=...) is not available on this datasets build; streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs"
+      "limitations": "Dataset.decode(num_threads=...) is not available on this datasets build",
+      "declared_scope": "PDF 加载与行级解码 / PDF loading and row-wise decoding",
+      "scope_exclusions": "streaming filters would decode PDF rows and were not iterated; the guide's Docling report example is represented by generated single-page PDFs"
     },
     {
       "backends": {
@@ -1757,12 +1765,14 @@
       ],
       "official_title": "Search index",
       "entry_kind": "official-guide",
-      "limitations": "Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport'); DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows"
+      "limitations": "Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport')",
+      "declared_scope": "FAISS 索引、查询与保存/加载 / FAISS index, query and save/load",
+      "scope_exclusions": "DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-filesystems-mdx-cpu",
           "selection": {
             "workflow": "docs/source/filesystems.mdx",
@@ -1790,7 +1800,9 @@
       ],
       "official_title": "Cloud storage",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling"
+      "limitations": "create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised",
+      "declared_scope": "fsspec 的 glob/download 与 load_dataset 导入 / fsspec glob/download and load_dataset import",
+      "scope_exclusions": "the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling"
     },
     {
       "backends": {
@@ -1823,7 +1835,8 @@
       ],
       "official_title": "Image classification",
       "entry_kind": "official-guide",
-      "limitations": "the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch"
+      "declared_scope": "albumentations 增强与 set_transform / albumentations augmentation with set_transform",
+      "scope_exclusions": "the Hub beans dataset is replaced by a local ImageFolder-shaped fixture; the guide's set_transform augmentation runs on every batch"
     },
     {
       "backends": {
@@ -1856,7 +1869,8 @@
       ],
       "official_title": "Create an image dataset",
       "entry_kind": "official-guide",
-      "limitations": "Dataset.push_to_hub and HfApi.upload_folder need Hub credentials; the multi-file (*_file_name/*_file_names) metadata variants, WebDataset and Lance sections were not exercised"
+      "declared_scope": "ImageFolder 结构与元数据、自动检测 / ImageFolder layout, metadata and auto-detection",
+      "scope_exclusions": "Dataset.push_to_hub and HfApi.upload_folder need Hub credentials; the multi-file (*_file_name/*_file_names) metadata variants, WebDataset and Lance sections were not exercised"
     },
     {
       "backends": {
@@ -1889,12 +1903,14 @@
       ],
       "official_title": "Load image data",
       "entry_kind": "official-guide",
-      "limitations": "streaming load/filters hit a Jittor torch-shim gap in IterableDataset.__init__ (torch.Tensor.share_memory_): 'Tensor' object has no attribute 'share_memory_'; the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset; Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified; the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run"
+      "limitations": "streaming filters not exercised: ArrowNotImplementedError: Function 'equal' has no kernel matching input types (string, int8); the guide's integer label filter is evaluated before ClassLabel encoding and raises DatasetGenerationError: An error occurred while generating the dataset; Dataset.decode(num_threads=...) is not available on this datasets build; only row-wise Image decoding was verified",
+      "declared_scope": "Image 解码开关与 ImageFolder 加载 / Image decode toggles and ImageFolder loading",
+      "scope_exclusions": "the guide's Hub example (AI-Lab-Makerere/beans) is represented by a local ImageFolder with the same structure; WebDataset/Lance sections need the webdataset/lance packages and remote archives and were not run"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-image-process-mdx-cpu",
           "selection": {
             "workflow": "docs/source/image_process.mdx",
@@ -1922,7 +1938,7 @@
       ],
       "official_title": "Process image data",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch cd14301afa5d7556 on pinned 0a23c2410cf3 (Jittor/jittor#18070, assumed to merge)"
+      "declared_scope": "PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor)"
     },
     {
       "backends": {
@@ -1958,7 +1974,8 @@
       "task_path": "docs/source/loading.mdx#hugging-face-hub",
       "sections": [
         "hugging-face-hub"
-      ]
+      ],
+      "declared_scope": "Hub 加载：lhoestq/demo1 的 split/revision 与 data_files 映射 / Hub loading: lhoestq/demo1 with split/revision and data_files mapping"
     },
     {
       "backends": {
@@ -1996,12 +2013,13 @@
         "local-and-remote-files",
         "remote-files",
         "troubleshooting"
-      ]
+      ],
+      "declared_scope": "本地 CSV/JSON/Parquet/Arrow 与远程 HTTP、hf:// 文件 / local CSV/JSON/Parquet/Arrow and remote HTTP, hf:// files"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-loading-mdx-in-memory-data-cpu",
           "selection": {
             "workflow": "docs/source/loading.mdx#in-memory-data",
@@ -2033,7 +2051,7 @@
       "sections": [
         "in-memory-data"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
+      "declared_scope": "from_dict/from_list/from_generator/from_pandas 及分片生成器 DataLoader / from_dict/from_list/from_generator/from_pandas and sharded generator DataLoader"
     },
     {
       "backends": {
@@ -2069,7 +2087,8 @@
       "task_path": "docs/source/loading.mdx#offline",
       "sections": [
         "offline"
-      ]
+      ],
+      "declared_scope": "离线缓存重载 / offline cache reload"
     },
     {
       "backends": {
@@ -2105,7 +2124,8 @@
       "task_path": "docs/source/loading.mdx#slice-splits",
       "sections": [
         "slice-splits"
-      ]
+      ],
+      "declared_scope": "字符串与 ReadInstruction 切片、百分比和交叉验证折 / string and ReadInstruction slices, percentages and folds"
     },
     {
       "backends": {
@@ -2141,7 +2161,8 @@
       "task_path": "docs/source/loading.mdx#multiprocessing",
       "sections": [
         "multiprocessing"
-      ]
+      ],
+      "declared_scope": "本地分片与 Hub 数据的 num_proc 加载 / num_proc loading of local shards and Hub data"
     },
     {
       "backends": {
@@ -2174,7 +2195,8 @@
       ],
       "official_title": "Create a mesh dataset",
       "entry_kind": "official-guide",
-      "limitations": "push_to_hub is not exercised: it needs an authenticated Hub write token; zip archives and Parquet metadata streaming are also left uncovered"
+      "declared_scope": "MeshFolder 结构、标签与元数据 / MeshFolder layout, labels and metadata",
+      "scope_exclusions": "push_to_hub is not exercised: it needs an authenticated Hub write token; zip archives and Parquet metadata streaming are also left uncovered"
     },
     {
       "backends": {
@@ -2207,7 +2229,8 @@
       ],
       "official_title": "Load mesh data",
       "entry_kind": "official-guide",
-      "limitations": "streaming IterableDataset.decode(False) is not exercisable under Jittor: datasets constructs IterableDataset with torch.tensor(value).share_memory_() and the shim Tensor has no share_memory_ (AttributeError at datasets/iterable_dataset.py:_maybe_share_with_torch_persistent_workers); the map-style Mesh(decode=False) path above verifies decode-disabled output; the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree"
+      "declared_scope": "Mesh 解码、MeshFolder 标签与流式 decode(False) / Mesh decode, MeshFolder labels and streaming decode(False)",
+      "scope_exclusions": "the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local .glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree"
     },
     {
       "backends": {
@@ -2243,7 +2266,8 @@
       ],
       "official_title": "Create a medical imaging dataset",
       "entry_kind": "official-guide",
-      "limitations": "push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token"
+      "declared_scope": "Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion",
+      "scope_exclusions": "push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token"
     },
     {
       "backends": {
@@ -2276,7 +2300,9 @@
       ],
       "official_title": "Load text data",
       "entry_kind": "official-guide",
-      "limitations": "allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com; xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x14d44428a7d0>')"
+      "limitations": "xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>')",
+      "declared_scope": "文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text",
+      "scope_exclusions": "allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com"
     },
     {
       "backends": {
@@ -2309,7 +2335,9 @@
       ],
       "official_title": "Process text data",
       "entry_kind": "official-guide",
-      "limitations": "transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration; tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array; nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names"
+      "limitations": "transformers imported with USE_TORCH=0/USE_TF=0: the tokenizer-only path avoids a failing jittor-compat build_ext triggered by the torch integration",
+      "declared_scope": "分词、截断/填充、返回 NumPy 以及与数据集映射 / tokenization, truncation/padding, NumPy return and dataset mapping",
+      "scope_exclusions": "tokenization uses two in-memory reviews instead of IMDB; the return_tensors='np' call uses one review because no padding/truncation is documented and ragged batches cannot become one dense array; nyu-mll/glue mnli train (392702 rows) substituted with a three-row MNLI-shaped dataset carrying the original ClassLabel names"
     },
     {
       "backends": {
@@ -2342,12 +2370,14 @@
       ],
       "official_title": "Object detection",
       "entry_kind": "official-guide",
-      "limitations": "torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location); rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes"
+      "limitations": "torchvision bbox visualization not exercised under the Jittor torch shim: ImportError: cannot import name 'draw_bounding_boxes' from 'torchvision.utils' (unknown location)",
+      "declared_scope": "COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes",
+      "scope_exclusions": "rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-process-mdx-sort-shuffle-select-split-and-shard-cpu",
           "selection": {
             "workflow": "docs/source/process.mdx#sort-shuffle-select-split-and-shard",
@@ -2379,7 +2409,7 @@
       "sections": [
         "sort-shuffle-select-split-and-shard"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
+      "declared_scope": "MRPC 上的 sort/shuffle/select/filter/train_test_split/shard / sort, shuffle, select, filter, split and shard on MRPC"
     },
     {
       "backends": {
@@ -2416,7 +2446,8 @@
       "sections": [
         "rename-remove-cast-and-flatten"
       ],
-      "limitations": "Audio cast_column not exercised: To support encoding audio data, please install 'torchcodec'."
+      "limitations": "Audio cast_column not exercised: To support encoding audio data, please install 'torchcodec'.",
+      "declared_scope": "rename/remove/select/cast 与 flatten / rename, remove, select, cast and flatten"
     },
     {
       "backends": {
@@ -2454,7 +2485,8 @@
         "map",
         "batch"
       ],
-      "limitations": "transformers pipeline augmentation, async API inference, rank/GPU and distributed barriers are not exercised in this fixed CPU environment"
+      "declared_scope": "单条/批量/with_indices/remove_columns/num_proc 映射与 DatasetDict.map / single, batched, indexed, num_proc map and DatasetDict.map",
+      "scope_exclusions": "transformers pipeline augmentation, async API inference, rank/GPU and distributed barriers are not exercised in this fixed CPU environment"
     },
     {
       "backends": {
@@ -2490,7 +2522,8 @@
       "task_path": "docs/source/process.mdx#concatenate",
       "sections": [
         "concatenate"
-      ]
+      ],
+      "declared_scope": "axis 0/1 拼接与 interleave 策略 / concatenate axis 0/1 and interleave strategies"
     },
     {
       "backends": {
@@ -2530,7 +2563,8 @@
       "sections": [
         "format"
       ],
-      "limitations": "pydub Audio alternative decoding not exercised: pydub is not installed"
+      "declared_scope": "torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform",
+      "scope_exclusions": "pydub Audio alternative decoding not exercised: pydub is not installed"
     },
     {
       "backends": {
@@ -2568,7 +2602,8 @@
         "save",
         "export"
       ],
-      "limitations": "push_to_hub and hf:// export need write credentials; local Arrow/CSV/JSON/Parquet persistence is verified"
+      "declared_scope": "本地 Arrow/CSV/JSON/Parquet 持久化与加载 / local Arrow/CSV/JSON/Parquet persistence and reload",
+      "scope_exclusions": "push_to_hub and hf:// export need write credentials; local Arrow/CSV/JSON/Parquet persistence is verified"
     },
     {
       "backends": {
@@ -2601,12 +2636,13 @@
       ],
       "official_title": "Semantic segmentation",
       "entry_kind": "official-guide",
-      "limitations": "scene_parse_150 is replaced by a generated RGB image and label mask with the same image/annotation/scene_category fields; the torchvision alternative is not exercised under the Jittor torch shim"
+      "declared_scope": "图像/掩码的 Resize 与亮度增强 / image/mask Resize and brightness augmentation",
+      "scope_exclusions": "scene_parse_150 is replaced by a generated RGB image and label mask with the same image/annotation/scene_category fields; the torchvision alternative is not exercised under the Jittor torch shim"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-convert-from-a-dataset-cpu",
           "selection": {
             "workflow": "docs/source/stream.mdx#convert-from-a-dataset",
@@ -2615,7 +2651,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-convert-from-a-dataset-cuda",
           "selection": {
             "workflow": "docs/source/stream.mdx#convert-from-a-dataset",
@@ -2642,12 +2678,13 @@
         "convert-from-a-dataset",
         "column-indexing"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide streams ethz/food101; a small public Hub repository is used instead"
+      "declared_scope": "to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing",
+      "scope_exclusions": "guide streams ethz/food101; a small public Hub repository is used instead"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-shuffle-cpu",
           "selection": {
             "workflow": "docs/source/stream.mdx#shuffle",
@@ -2681,12 +2718,13 @@
         "reshuffle",
         "split-dataset"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods"
+      "declared_scope": "shuffle 缓冲、set_epoch、take/skip/shard / shuffle buffer, set_epoch, take/skip/shard",
+      "scope_exclusions": "guide shuffles fineweb/c4 streams; a local iterable dataset exercises the same methods"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-concatenate-cpu",
           "selection": {
             "workflow": "docs/source/stream.mdx#concatenate",
@@ -2719,12 +2757,13 @@
         "concatenate",
         "interleave"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide concatenates stories + wikipedia streams; small iterable datasets are used"
+      "declared_scope": "IterableDataset 拼接、axis=1 与 interleave / IterableDataset concatenation, axis=1 and interleave",
+      "scope_exclusions": "guide concatenates stories + wikipedia streams; small iterable datasets are used"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-map-cpu",
           "selection": {
             "workflow": "docs/source/stream.mdx#map",
@@ -2758,12 +2797,13 @@
         "rename-remove-and-cast",
         "batch"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); guide maps fineweb/c4 streams; a local iterable dataset is used"
+      "declared_scope": "IterableDataset 的 map/filter/batch / IterableDataset map, filter and batch",
+      "scope_exclusions": "guide maps fineweb/c4 streams; a local iterable dataset is used"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu",
           "selection": {
             "workflow": "docs/source/stream.mdx#stream-in-a-training-loop",
@@ -2772,7 +2812,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda",
           "selection": {
             "workflow": "docs/source/stream.mdx#stream-in-a-training-loop",
@@ -2798,12 +2838,13 @@
       "sections": [
         "stream-in-a-training-loop"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture"
+      "declared_scope": "DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume",
+      "scope_exclusions": "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-stream-mdx-save-cpu",
           "selection": {
             "workflow": "docs/source/stream.mdx#save",
@@ -2836,7 +2877,9 @@
         "save",
         "export"
       ],
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead; push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified"
+      "limitations": "to_dict() without batched=True returns a generator in the pinned datasets build because of its generator-function implementation; the documented batched=True iterator is verified instead",
+      "declared_scope": "CSV/JSON/Parquet 导出、分片导出与内存对象 / CSV/JSON/Parquet export, shard export and in-memory objects",
+      "scope_exclusions": "push_to_hub needs write credentials; local CSV/JSON/Parquet export and shard files are verified"
     },
     {
       "backends": {
@@ -2869,7 +2912,8 @@
       ],
       "official_title": "Load tabular data",
       "entry_kind": "official-guide",
-      "limitations": "huggingface.co remote CSV base URL routed through hf-mirror.com; HDF5 file written with h5py from the optional overlay; NYT covid CSV replaced with a three-row in-memory states table; PostgreSQL section is documentation-only and not exercised"
+      "declared_scope": "CSV/Parquet/HDF5 表格加载 / CSV, Parquet and HDF5 tabular loading",
+      "scope_exclusions": "huggingface.co remote CSV base URL routed through hf-mirror.com; HDF5 file written with h5py from the optional overlay; NYT covid CSV replaced with a three-row in-memory states table; PostgreSQL section is documentation-only and not exercised"
     },
     {
       "backends": {
@@ -2902,7 +2946,8 @@
       ],
       "official_title": "Load TsFile data",
       "entry_kind": "official-guide",
-      "limitations": "the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead; local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised"
+      "declared_scope": "官方 Hub 示例、columns、整数时间窗与 timestamp_unit/tz / official Hub example, columns, integer time window and timestamp_unit/tz",
+      "scope_exclusions": "the datetime/date/ISO spellings of start_time/end_time raise TypeError in the pinned datasets builder (it forwards the value to tsfile, which expects an int); the documented integer-epoch form is exercised instead; local data_files mapping, table_name selection, multi-file schema evolution, on_bad_files and the memory/output batching parameters are not exercised"
     },
     {
       "backends": {
@@ -2935,12 +2980,13 @@
       ],
       "official_title": "Use with NumPy",
       "entry_kind": "official-guide",
-      "limitations": "Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'; ylecun/mnist loaded as test[:64] instead of the full train split"
+      "declared_scope": "numpy 格式、DatasetDict、Array2D 与批迭代 / numpy format, DatasetDict, Array2D and batch iteration",
+      "scope_exclusions": "Audio feature arrays not exercised: ModuleNotFoundError: No module named 'soundfile'; ylecun/mnist loaded as test[:64] instead of the full train split"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-use-with-pandas-mdx-cpu",
           "selection": {
             "workflow": "docs/source/use_with_pandas.mdx",
@@ -2968,12 +3014,12 @@
       ],
       "official_title": "Use with Pandas",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
+      "declared_scope": "pandas 格式、DataFrame 映射与导入导出 / pandas format, DataFrame map and import/export"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-use-with-polars-mdx-cpu",
           "selection": {
             "workflow": "docs/source/use_with_polars.mdx",
@@ -3001,12 +3047,13 @@
       ],
       "official_title": "Use with Polars",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge); ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged"
+      "declared_scope": "Polars 格式、表达式与导入导出 / Polars format, expressions and import/export",
+      "scope_exclusions": "ServiceNow-AI/R1-Distill-SFT 'v0' substituted with two in-memory solutions; the Polars str.extract expression is unchanged"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-use-with-pyarrow-mdx-cpu",
           "selection": {
             "workflow": "docs/source/use_with_pyarrow.mdx",
@@ -3034,12 +3081,12 @@
       ],
       "official_title": "Use with PyArrow",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
+      "declared_scope": "Arrow 表、格式与导入导出 / Arrow tables, format and import/export"
     },
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-use-with-pytorch-mdx-cpu",
           "selection": {
             "workflow": "docs/source/use_with_pytorch.mdx",
@@ -3048,7 +3095,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-use-with-pytorch-mdx-cuda",
           "selection": {
             "workflow": "docs/source/use_with_pytorch.mdx",
@@ -3070,7 +3117,7 @@
       ],
       "official_title": "Use with PyTorch",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch 3bc1a7397c55bf9d on pinned 0a23c2410cf3 (Jittor/jittor#18065, assumed to merge)"
+      "declared_scope": "torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split"
     },
     {
       "backends": {
@@ -3103,13 +3150,14 @@
       ],
       "official_title": "Create a video dataset",
       "entry_kind": "official-guide",
-      "limitations": "HfApi.upload_folder needs Hub credentials; WebDataset and Lance sections need webdataset/lance; the list-valued *_file_names variant was not exercised; .mp4 fixtures are placeholders because no encoder is installed"
+      "declared_scope": "VideoFolder 结构与元数据 / VideoFolder layout and metadata",
+      "scope_exclusions": "HfApi.upload_folder needs Hub credentials; WebDataset and Lance sections need webdataset/lance; the list-valued *_file_names variant was not exercised; .mp4 fixtures are placeholders because no encoder is installed"
     },
     {
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "official workflow needs 'torchcodec' (video decoding: Video feature to torchcodec VideoDecoder plus get_frame_at/get_frames_in_range/get_frames_played_in_range): ModuleNotFoundError: No module named 'torchcodec'"
+          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
         },
         "cuda": {
           "status": "not_applicable",
@@ -3130,7 +3178,8 @@
         "docs/source/video_load.mdx"
       ],
       "official_title": "Load video data",
-      "entry_kind": "official-guide"
+      "entry_kind": "official-guide",
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     }
   ]
 }

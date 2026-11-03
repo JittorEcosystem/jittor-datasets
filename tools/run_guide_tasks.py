@@ -116,6 +116,10 @@ def record_success(record):
                               f"({reference}, assumed to merge)")
     if limitations:
         row["limitations"] = "; ".join(dict.fromkeys(limitations))
+    else:
+        # A later run with no uncovered notes must clear earlier limitation
+        # text; otherwise a patched record's text outlives the patch.
+        row.pop("limitations", None)
     row["backends"][record["device"]] = {
         "status": "bounded_pass" if source else "supported",
         "run_id": name,

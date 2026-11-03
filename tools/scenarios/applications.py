@@ -473,20 +473,24 @@ def mesh_load(ctx):
     unlabeled = load_dataset("meshfolder", data_dir=str(folder), drop_labels=True)
     ctx.equal("drop_labels columns", unlabeled["train"].column_names, ["mesh"])
 
-    ctx.note(
-        "streaming IterableDataset.decode(False) is not exercisable under Jittor: "
-        "datasets constructs IterableDataset with torch.tensor(value).share_memory_() "
-        "and the shim Tensor has no share_memory_ (AttributeError at "
-        "datasets/iterable_dataset.py:_maybe_share_with_torch_persistent_workers); "
-        "the map-style Mesh(decode=False) path above verifies decode-disabled output"
-    )
+    # Streaming decode(False): IterableDataset.decode(False) is the guide's
+    # decode-disabled path for streaming datasets.
+    try:
+        streaming = load_dataset("meshfolder", data_dir=str(folder), streaming=True)
+        raw_stream = streaming["train"].decode(False)
+        first_raw = next(iter(raw_stream))["mesh"]
+        ctx.check("streaming decode path",
+                  isinstance(first_raw, dict) and "path" in first_raw, True)
+    except Exception as error:
+        ctx.note("streaming IterableDataset.decode(False) not exercised: "
+                 f"{type(error).__name__}: {error}")
     ctx.note(
         "the Hub example VINAY-UMRETHE/My-Mesh-Dataset is replaced by generated local "
         ".glb/.ply/.stl files; the MeshFolder sections run against a local four-file tree"
     )
     return {
         "workflow": "Mesh cast_column decode/decode=False, MeshFolder labels and "
-        "auto-detection, drop_labels; streaming decode blocked by shim Tensor.share_memory_"
+        "auto-detection, drop_labels, streaming decode(False)"
     }
 
 
