@@ -52,6 +52,29 @@ def test_accepted_device_claim_requires_complete_execution_evidence():
     with pytest.raises(ValueError):
         validation_report.validate(tasks,{'official_runs':{}})
 
+
+def test_not_applicable_device_renders_bilingual_reason():
+    reason=('主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data '
+            'and I/O workflow; the official guide documents no tensor device placement')
+    backends={device:{'status':'not_applicable','scope':reason}
+              for device in ('cuda','rocm','ascend')}
+    backends['cpu']={'status':'unverified'}
+    case={'id':'task','limitations':'host data workflow','backends':backends}
+    tasks=[{'id':'task','title':{'zh':'任务','en':'Task'},'url':None,'cases':[case]}]
+    results={'official_runs':{}}
+    assert validation_report.label('not_applicable',False)=='不适用'
+    assert validation_report.label('not_applicable',True)=='Not applicable'
+    matrix=validation_report.support(tasks,results,False)
+    ledger=validation_report.validation(tasks,results,True)
+    assert matrix.count('不适用')==3
+    assert ledger.count('Not applicable')==3
+    assert reason in ledger
+    with pytest.raises(ValueError,match='requires a reason'):
+        broken=copy.deepcopy(tasks)
+        broken[0]['cases'][0]['limitations']=''
+        broken[0]['cases'][0]['backends']['cuda']={'status':'not_applicable'}
+        validation_report.validate(broken,results)
+
 @pytest.mark.parametrize('mutation',['change','extra','missing','symlink'])
 def test_snapshot_changes_are_rejected(tmp_path,monkeypatch,mutation):
     root=tmp_path/'upstream/snapshot';root.mkdir(parents=True);p=root/'source.py';p.write_text('original')

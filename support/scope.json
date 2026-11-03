@@ -1520,13 +1520,16 @@
           "scope": "official workflow needs 'torchcodec' (AudioFolder encoding via Audio.encode_example and Local files section: decoded AudioDecoder object from the audio column): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/audio_dataset.mdx",
@@ -1544,13 +1547,16 @@
           "scope": "official workflow needs 'torchcodec' (AudioFolder encoding (Audio.encode_example) and Local files/Audio decoding into a torchcodec AudioDecoder): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/audio_load.mdx",
@@ -1568,13 +1574,16 @@
           "scope": "official workflow needs 'torchcodec' (Cast section: decoded audio.get_all_samples().data and sample_rate after resampling): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/audio_process.mdx",
@@ -1597,13 +1606,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/cache.mdx",
@@ -1627,13 +1639,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/depth_estimation.mdx",
@@ -1657,13 +1672,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/document_dataset.mdx",
@@ -1687,13 +1705,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/document_load.mdx",
@@ -1717,13 +1738,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/faiss_es.mdx",
@@ -1747,13 +1771,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/filesystems.mdx",
@@ -1777,13 +1804,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/image_classification.mdx",
@@ -1807,13 +1837,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/image_dataset.mdx",
@@ -1837,13 +1870,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/image_load.mdx",
@@ -1862,13 +1898,16 @@
           "scope": "Apply transforms section: torchvision 2.11.0 imports through the Jittor torch shim, but Compose(ColorJitter, ToTensor) and set_transform cannot run: TypeError: 'ColorJitter' object is not callable"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/image_process.mdx",
@@ -1891,13 +1930,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/loading.mdx#hugging-face-hub",
@@ -1924,13 +1966,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/loading.mdx#local-and-remote-files",
@@ -1959,13 +2004,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/loading.mdx#in-memory-data",
@@ -1993,13 +2041,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/loading.mdx#offline",
@@ -2026,13 +2077,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/loading.mdx#slice-splits",
@@ -2059,13 +2113,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/loading.mdx#multiprocessing",
@@ -2092,13 +2149,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/mesh_dataset.mdx",
@@ -2122,13 +2182,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/mesh_load.mdx",
@@ -2188,13 +2251,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/nlp_load.mdx",
@@ -2218,13 +2284,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/nlp_process.mdx",
@@ -2248,13 +2317,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/object_detection.mdx",
@@ -2278,13 +2350,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/process.mdx#sort-shuffle-select-split-and-shard",
@@ -2312,13 +2387,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/process.mdx#rename-remove-cast-and-flatten",
@@ -2346,13 +2424,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/process.mdx#map",
@@ -2381,13 +2462,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/process.mdx#concatenate",
@@ -2454,13 +2538,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/process.mdx#save",
@@ -2489,13 +2576,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/semantic_segmentation.mdx",
@@ -2560,13 +2650,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/stream.mdx#shuffle",
@@ -2596,13 +2689,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/stream.mdx#concatenate",
@@ -2631,13 +2727,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/stream.mdx#map",
@@ -2707,13 +2806,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/stream.mdx#save",
@@ -2742,13 +2844,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/tabular_load.mdx",
@@ -2767,13 +2872,16 @@
           "scope": "official workflow needs 'tsfile' (the official tsfile builder reads shards through tsfile.TsFileReader and tsfile.constants.TSDataType; the tsfile>=2.3.0 format library is not installed): ModuleNotFoundError: No module named 'tsfile'"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/tsfile_load.mdx",
@@ -2796,13 +2904,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/use_with_numpy.mdx",
@@ -2826,13 +2937,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/use_with_pandas.mdx",
@@ -2856,13 +2970,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/use_with_polars.mdx",
@@ -2886,13 +3003,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/use_with_pyarrow.mdx",
@@ -2952,13 +3072,16 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/video_dataset.mdx",
@@ -2977,13 +3100,16 @@
           "scope": "official workflow needs 'torchcodec' (video decoding: Video feature to torchcodec VideoDecoder plus get_frame_at/get_frames_in_range/get_frames_played_in_range): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "rocm": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/video_load.mdx",
