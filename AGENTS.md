@@ -9,3 +9,5 @@
 - Raw logs, environments, caches and benchmark artifacts stay outside the repository. Stage explicit task paths.
 
 - Follow the vLLM reader template: unit tests first, stable per-task validation anchors, and CPU / NVIDIA-CUDA / AMD-ROCm / Ascend labels. Keep the support page concise. Validation starts with task records; host tooling summaries go after execution summaries. Preserve all official nodes, example results and source evidence when changing presentation.
+
+- `support/tasks.json` key order is the sole maintained implementation-priority order. Keep unit tests first, then core everyday workflows before specialized integrations and performance tasks. Both support and validation pages use that order in both languages. Do not sort by path, label or verification status; explicitly place every new task in the reviewed order.

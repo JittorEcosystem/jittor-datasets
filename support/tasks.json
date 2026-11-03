@@ -1,103 +1,27 @@
 {
-  "docs/source/audio_dataset.mdx": {
-    "zh": "创建音频数据集",
-    "en": "Create an audio dataset"
-  },
-  "docs/source/audio_load.mdx": {
-    "zh": "加载音频",
-    "en": "Load audio data"
-  },
-  "docs/source/audio_process.mdx": {
-    "zh": "音频处理",
-    "en": "Process audio data"
-  },
-  "docs/source/cache.mdx": {
-    "zh": "缓存管理",
-    "en": "Cache management"
-  },
-  "docs/source/depth_estimation.mdx": {
-    "zh": "深度估计",
-    "en": "Depth estimation"
-  },
-  "docs/source/document_dataset.mdx": {
-    "zh": "创建文档数据集",
-    "en": "Create a document dataset"
-  },
-  "docs/source/document_load.mdx": {
-    "zh": "加载文档",
-    "en": "Load document data"
-  },
-  "docs/source/faiss_es.mdx": {
-    "zh": "搜索索引",
-    "en": "Search index"
-  },
-  "docs/source/filesystems.mdx": {
-    "zh": "云存储",
-    "en": "Cloud storage"
-  },
-  "docs/source/image_classification.mdx": {
-    "zh": "图像分类",
-    "en": "Image classification"
-  },
-  "docs/source/image_dataset.mdx": {
-    "zh": "创建图像数据集",
-    "en": "Create an image dataset"
-  },
-  "docs/source/image_load.mdx": {
-    "zh": "加载图像",
-    "en": "Load image data"
-  },
-  "docs/source/image_process.mdx": {
-    "zh": "图像处理",
-    "en": "Process image data"
-  },
   "docs/source/loading.mdx": {
     "zh": "加载数据",
     "en": "Load"
-  },
-  "docs/source/mesh_dataset.mdx": {
-    "zh": "三维数据集",
-    "en": "Create a mesh dataset"
-  },
-  "docs/source/mesh_load.mdx": {
-    "zh": "加载三维数据",
-    "en": "Load mesh data"
-  },
-  "docs/source/nifti_dataset.mdx": {
-    "zh": "医学影像数据集",
-    "en": "Create a medical imaging dataset"
-  },
-  "docs/source/nlp_load.mdx": {
-    "zh": "加载文本",
-    "en": "Load text data"
-  },
-  "docs/source/nlp_process.mdx": {
-    "zh": "文本处理",
-    "en": "Process text data"
-  },
-  "docs/source/object_detection.mdx": {
-    "zh": "目标检测",
-    "en": "Object detection"
   },
   "docs/source/process.mdx": {
     "zh": "数据处理",
     "en": "Process"
   },
-  "docs/source/semantic_segmentation.mdx": {
-    "zh": "语义分割",
-    "en": "Semantic segmentation"
+  "docs/source/use_with_pytorch.mdx": {
+    "zh": "与 pytorch 互操作",
+    "en": "Use with PyTorch"
   },
   "docs/source/stream.mdx": {
     "zh": "流式数据",
     "en": "Stream"
   },
-  "docs/source/tabular_load.mdx": {
-    "zh": "表格数据",
-    "en": "Load tabular data"
+  "docs/source/cache.mdx": {
+    "zh": "缓存管理",
+    "en": "Cache management"
   },
-  "docs/source/tsfile_load.mdx": {
-    "zh": "时间序列数据",
-    "en": "Load TsFile data"
+  "docs/source/filesystems.mdx": {
+    "zh": "云存储",
+    "en": "Cloud storage"
   },
   "docs/source/use_with_numpy.mdx": {
     "zh": "与 numpy 互操作",
@@ -107,24 +31,100 @@
     "zh": "与 pandas 互操作",
     "en": "Use with Pandas"
   },
-  "docs/source/use_with_polars.mdx": {
-    "zh": "与 polars 互操作",
-    "en": "Use with Polars"
-  },
   "docs/source/use_with_pyarrow.mdx": {
     "zh": "与 pyarrow 互操作",
     "en": "Use with PyArrow"
   },
-  "docs/source/use_with_pytorch.mdx": {
-    "zh": "与 pytorch 互操作",
-    "en": "Use with PyTorch"
+  "docs/source/use_with_polars.mdx": {
+    "zh": "与 polars 互操作",
+    "en": "Use with Polars"
+  },
+  "docs/source/nlp_load.mdx": {
+    "zh": "加载文本",
+    "en": "Load text data"
+  },
+  "docs/source/nlp_process.mdx": {
+    "zh": "文本处理",
+    "en": "Process text data"
+  },
+  "docs/source/tabular_load.mdx": {
+    "zh": "表格数据",
+    "en": "Load tabular data"
+  },
+  "docs/source/image_load.mdx": {
+    "zh": "加载图像",
+    "en": "Load image data"
+  },
+  "docs/source/image_process.mdx": {
+    "zh": "图像处理",
+    "en": "Process image data"
+  },
+  "docs/source/image_dataset.mdx": {
+    "zh": "创建图像数据集",
+    "en": "Create an image dataset"
+  },
+  "docs/source/audio_load.mdx": {
+    "zh": "加载音频",
+    "en": "Load audio data"
+  },
+  "docs/source/audio_process.mdx": {
+    "zh": "音频处理",
+    "en": "Process audio data"
+  },
+  "docs/source/audio_dataset.mdx": {
+    "zh": "创建音频数据集",
+    "en": "Create an audio dataset"
+  },
+  "docs/source/video_load.mdx": {
+    "zh": "加载视频",
+    "en": "Load video data"
   },
   "docs/source/video_dataset.mdx": {
     "zh": "创建视频数据集",
     "en": "Create a video dataset"
   },
-  "docs/source/video_load.mdx": {
-    "zh": "加载视频",
-    "en": "Load video data"
+  "docs/source/document_load.mdx": {
+    "zh": "加载文档",
+    "en": "Load document data"
+  },
+  "docs/source/document_dataset.mdx": {
+    "zh": "创建文档数据集",
+    "en": "Create a document dataset"
+  },
+  "docs/source/image_classification.mdx": {
+    "zh": "图像分类",
+    "en": "Image classification"
+  },
+  "docs/source/object_detection.mdx": {
+    "zh": "目标检测",
+    "en": "Object detection"
+  },
+  "docs/source/semantic_segmentation.mdx": {
+    "zh": "语义分割",
+    "en": "Semantic segmentation"
+  },
+  "docs/source/depth_estimation.mdx": {
+    "zh": "深度估计",
+    "en": "Depth estimation"
+  },
+  "docs/source/faiss_es.mdx": {
+    "zh": "搜索索引",
+    "en": "Search index"
+  },
+  "docs/source/tsfile_load.mdx": {
+    "zh": "时间序列数据",
+    "en": "Load TsFile data"
+  },
+  "docs/source/mesh_load.mdx": {
+    "zh": "加载三维数据",
+    "en": "Load mesh data"
+  },
+  "docs/source/mesh_dataset.mdx": {
+    "zh": "三维数据集",
+    "en": "Create a mesh dataset"
+  },
+  "docs/source/nifti_dataset.mdx": {
+    "zh": "医学影像数据集",
+    "en": "Create a medical imaging dataset"
   }
 }

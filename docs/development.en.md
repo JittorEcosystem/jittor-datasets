@@ -13,3 +13,5 @@ python tools/check_package.py --artifacts "$STATE/dist"
 ```
 
 The framework lock maps installed core/compat files to the fixed source and verifies the full set before and after execution. Dependency updates include licenses, versions, wheel and framework source locks.
+
+`support/tasks.json` key order is the single maintained task priority: unit tests first, then core/common workflows, followed by specialized integrations and performance work. Both languages of the support and validation pages follow this order. Place new tasks explicitly during review; do not sort by path, translated title or verification status.

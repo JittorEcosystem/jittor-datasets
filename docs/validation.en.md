@@ -2,182 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Representative configurations and results by task and device.
+Tasks are ordered by recommended implementation priority; start from the top. Representative configurations and results by task and device.
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
 
 <a id="unit-tests"></a>
 
 ## Unit tests
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-audio-dataset-mdx"></a>
-
-## Create an audio dataset
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_dataset.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-audio-load-mdx"></a>
-
-## Load audio data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_load.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-audio-process-mdx"></a>
-
-## Process audio data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_process.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-cache-mdx"></a>
-
-## Cache management
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/cache.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-depth-estimation-mdx"></a>
-
-## Depth estimation
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/depth_estimation.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-document-dataset-mdx"></a>
-
-## Create a document dataset
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/document_dataset.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-document-load-mdx"></a>
-
-## Load document data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/document_load.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-faiss-es-mdx"></a>
-
-## Search index
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/faiss_es.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-filesystems-mdx"></a>
-
-## Cloud storage
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/filesystems.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-image-classification-mdx"></a>
-
-## Image classification
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_classification.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-image-dataset-mdx"></a>
-
-## Create an image dataset
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_dataset.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-image-load-mdx"></a>
-
-## Load image data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_load.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-image-process-mdx"></a>
-
-## Process image data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_process.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -199,84 +30,6 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-mesh-dataset-mdx"></a>
-
-## Create a mesh dataset
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/mesh_dataset.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-mesh-load-mdx"></a>
-
-## Load mesh data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/mesh_load.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-nifti-dataset-mdx"></a>
-
-## Create a medical imaging dataset
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nifti_dataset.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-nlp-load-mdx"></a>
-
-## Load text data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_load.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-nlp-process-mdx"></a>
-
-## Process text data
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_process.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="docs-source-object-detection-mdx"></a>
-
-## Object detection
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/object_detection.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
 <a id="docs-source-process-mdx"></a>
 
 ## Process
@@ -290,11 +43,11 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-semantic-segmentation-mdx"></a>
+<a id="docs-source-use-with-pytorch-mdx"></a>
 
-## Semantic segmentation
+## Use with PyTorch
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/semantic_segmentation.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/use_with_pytorch.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -316,11 +69,11 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-tabular-load-mdx"></a>
+<a id="docs-source-cache-mdx"></a>
 
-## Load tabular data
+## Cache management
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/tabular_load.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/cache.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -329,11 +82,11 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-tsfile-load-mdx"></a>
+<a id="docs-source-filesystems-mdx"></a>
 
-## Load TsFile data
+## Cloud storage
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/tsfile_load.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/filesystems.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -368,19 +121,6 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-use-with-polars-mdx"></a>
-
-## Use with Polars
-
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/use_with_polars.mdx)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
 <a id="docs-source-use-with-pyarrow-mdx"></a>
 
 ## Use with PyArrow
@@ -394,11 +134,141 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-use-with-pytorch-mdx"></a>
+<a id="docs-source-use-with-polars-mdx"></a>
 
-## Use with PyTorch
+## Use with Polars
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/use_with_pytorch.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/use_with_polars.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-nlp-load-mdx"></a>
+
+## Load text data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-nlp-process-mdx"></a>
+
+## Process text data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nlp_process.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-tabular-load-mdx"></a>
+
+## Load tabular data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/tabular_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-image-load-mdx"></a>
+
+## Load image data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-image-process-mdx"></a>
+
+## Process image data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_process.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-image-dataset-mdx"></a>
+
+## Create an image dataset
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_dataset.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-audio-load-mdx"></a>
+
+## Load audio data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-audio-process-mdx"></a>
+
+## Process audio data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_process.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-audio-dataset-mdx"></a>
+
+## Create an audio dataset
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/audio_dataset.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-video-load-mdx"></a>
+
+## Load video data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/video_load.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -420,11 +290,141 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="docs-source-video-load-mdx"></a>
+<a id="docs-source-document-load-mdx"></a>
 
-## Load video data
+## Load document data
 
-[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/video_load.mdx)
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/document_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-document-dataset-mdx"></a>
+
+## Create a document dataset
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/document_dataset.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-image-classification-mdx"></a>
+
+## Image classification
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/image_classification.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-object-detection-mdx"></a>
+
+## Object detection
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/object_detection.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-semantic-segmentation-mdx"></a>
+
+## Semantic segmentation
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/semantic_segmentation.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-depth-estimation-mdx"></a>
+
+## Depth estimation
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/depth_estimation.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-faiss-es-mdx"></a>
+
+## Search index
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/faiss_es.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-tsfile-load-mdx"></a>
+
+## Load TsFile data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/tsfile_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-mesh-load-mdx"></a>
+
+## Load mesh data
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/mesh_load.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-mesh-dataset-mdx"></a>
+
+## Create a mesh dataset
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/mesh_dataset.mdx)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="docs-source-nifti-dataset-mdx"></a>
+
+## Create a medical imaging dataset
+
+[Official task](https://github.com/huggingface/datasets/blob/921c2a7c0c9494e86fd145e03f68d12fa4ef90a2/docs/source/nifti_dataset.mdx)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
