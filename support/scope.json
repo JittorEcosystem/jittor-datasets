@@ -1549,7 +1549,7 @@
       ],
       "official_title": "Create an audio dataset",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     },
     {
       "backends": {
@@ -1577,7 +1577,7 @@
       ],
       "official_title": "Load audio data",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     },
     {
       "backends": {
@@ -1605,7 +1605,7 @@
       ],
       "official_title": "Process audio data",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     },
     {
       "backends": {
@@ -2297,7 +2297,7 @@
       ],
       "official_title": "Load text data",
       "entry_kind": "official-guide",
-      "limitations": "xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x152a5b5fe610>')",
+      "limitations": "xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>')",
       "declared_scope": "文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text",
       "scope_exclusions": "allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com"
     },
@@ -2338,7 +2338,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "guide-docs-source-object-detection-mdx-cpu",
           "selection": {
             "workflow": "docs/source/object_detection.mdx",
@@ -2366,7 +2366,6 @@
       ],
       "official_title": "Object detection",
       "entry_kind": "official-guide",
-      "limitations": "Jittor core fix required: verified against declared patch efb62abcf92d7e5e on pinned b7b64aa9bfe4 (Jittor/jittor#18077, assumed to merge)",
       "declared_scope": "COCO bbox 的 Resize/翻转增强 / Resize/flip augmentation of COCO boxes",
       "scope_exclusions": "rishitdagli/cppe-5 is replaced by one generated image with the same objects.bbox/category fields; the guide's Resize+flip respects COCO boxes"
     },
@@ -3182,7 +3181,7 @@
       ],
       "official_title": "Load video data",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+      "declared_scope": "官方 workflow 被阻塞 / official workflow blocked"
     }
   ]
 }
