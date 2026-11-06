@@ -49,7 +49,11 @@ def runtime(backend,device='cpu',verify_framework=True):
                 jt.sync_all();info['fallback_after']=int(jt.core.backend_fallback_count())
                 if info['fallback_after']!=before:raise RuntimeError('Backend fallback')
     else:
-        if device!='cpu':raise ValueError('Native reference has no CUDA runtime here')
         if candidate or 'jittor' in sys.modules:raise ValueError('Reference is contaminated')
+        if device=='cuda' and not torch.cuda.is_available():raise ValueError('Native reference has no CUDA runtime')
         info['tensor_owner']='native torch';info['torch_version']=str(torch.__version__)
+        probe=torch.tensor([1,2],device=device);assert probe.device.type==device and int(probe.sum())==3
+        info['device_acceptance']=True
+        info['probe']={'device':probe.device.type,'tensor_owner':'native torch','sum':int(probe.sum())}
+        if device=='cuda':info['device_name']=gpu_name()
         yield torch,info
