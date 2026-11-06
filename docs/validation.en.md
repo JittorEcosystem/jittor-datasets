@@ -136,7 +136,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cpu; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform | Verified | [Execution summary](#execution-guide-docs-source-process-mdx-format-cpu) | — |
 | NVIDIA / CUDA | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: cuda; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform | Verified | [Execution summary](#execution-guide-docs-source-process-mdx-format-cuda) | — |
 | AMD / ROCm | task:docs/source/process.mdx#format; scope: 本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform | Blocked | — | — |
-| Ascend | task:docs/source/process.mdx#format; scope: 本集群无 Ascend 硬件 / no Ascend hardware on this cluster; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform | Blocked | — | — |
+| Ascend | task:docs/source/process.mdx#format; selection: workflow: docs/source/process.mdx#format; input: documented representative configuration; device: ascend; declared_scope: torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform | Verified | [Execution summary](#execution-guide-docs-source-process-mdx-format-ascend) | — |
 
 <a id="docs-source-use-with-pytorch-mdx"></a>
 
@@ -149,7 +149,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cpu; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | Verified | [Execution summary](#execution-guide-docs-source-use-with-pytorch-mdx-cpu) | — |
 | NVIDIA / CUDA | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: cuda; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | Verified | [Execution summary](#execution-guide-docs-source-use-with-pytorch-mdx-cuda) | — |
 | AMD / ROCm | task:docs/source/use_with_pytorch.mdx; scope: 本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | Blocked | — | — |
-| Ascend | task:docs/source/use_with_pytorch.mdx; scope: 本集群无 Ascend 硬件 / no Ascend hardware on this cluster; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | Blocked | — | — |
+| Ascend | task:docs/source/use_with_pytorch.mdx; selection: workflow: docs/source/use_with_pytorch.mdx; input: documented representative configuration; device: ascend; declared_scope: torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split | Verified | [Execution summary](#execution-guide-docs-source-use-with-pytorch-mdx-ascend) | — |
 
 <a id="docs-source-nlp-load-mdx"></a>
 
@@ -253,7 +253,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cpu; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | Verified | [Execution summary](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cpu) | — |
 | NVIDIA / CUDA | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: cuda; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | Verified | [Execution summary](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-cuda) | — |
 | AMD / ROCm | task:docs/source/stream.mdx#convert-from-a-dataset; scope: 本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | Blocked | — | — |
-| Ascend | task:docs/source/stream.mdx#convert-from-a-dataset; scope: 本集群无 Ascend 硬件 / no Ascend hardware on this cluster; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | Blocked | — | — |
+| Ascend | task:docs/source/stream.mdx#convert-from-a-dataset; selection: workflow: docs/source/stream.mdx#convert-from-a-dataset; input: documented representative configuration; device: ascend; declared_scope: to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing; scope_exclusions: guide streams ethz/food101; a small public Hub repository is used instead | Verified | [Execution summary](#execution-guide-docs-source-stream-mdx-convert-from-a-dataset-ascend) | — |
 
 <a id="docs-source-stream-mdx-shuffle"></a>
 
@@ -305,7 +305,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cpu; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | Verified | [Execution summary](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu) | — |
 | NVIDIA / CUDA | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: cuda; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | Verified | [Execution summary](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda) | — |
 | AMD / ROCm | task:docs/source/stream.mdx#stream-in-a-training-loop; scope: 本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | Blocked | — | — |
-| Ascend | task:docs/source/stream.mdx#stream-in-a-training-loop; scope: 本集群无 Ascend 硬件 / no Ascend hardware on this cluster; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | Blocked | — | — |
+| Ascend | task:docs/source/stream.mdx#stream-in-a-training-loop; selection: workflow: docs/source/stream.mdx#stream-in-a-training-loop; input: documented representative configuration; device: ascend; declared_scope: DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume; scope_exclusions: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture | Verified | [Execution summary](#execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-ascend) | — |
 
 <a id="docs-source-stream-mdx-save"></a>
 
@@ -630,7 +630,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cpu; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | Verified | [Execution summary](#execution-guide-docs-source-nifti-dataset-mdx-cpu) | — |
 | NVIDIA / CUDA | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: cuda; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | Verified | [Execution summary](#execution-guide-docs-source-nifti-dataset-mdx-cuda) | — |
 | AMD / ROCm | task:docs/source/nifti_dataset.mdx; scope: 本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | Blocked | — | — |
-| Ascend | task:docs/source/nifti_dataset.mdx; scope: 本集群无 Ascend 硬件 / no Ascend hardware on this cluster; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | Blocked | — | — |
+| Ascend | task:docs/source/nifti_dataset.mdx; selection: workflow: docs/source/nifti_dataset.mdx; input: documented representative configuration; device: ascend; declared_scope: Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion; scope_exclusions: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token | Verified | [Execution summary](#execution-guide-docs-source-nifti-dataset-mdx-ascend) | — |
 
 <a id="execution-results"></a>
 
@@ -2251,5 +2251,150 @@ Original selected nodes:
 - `tests/test_formatting.py::ArrowExtractorTest::test_polars_temporal`
 - `tests/test_formatting.py::ArrowExtractorTest::test_python_extractor`
 - `tests/test_formatting.py::LazyDictTest::test_lazy_dict_copy`
+
+<a id="execution-guide-docs-source-process-mdx-format-ascend"></a>
+
+### guide-docs-source-process-mdx-format-ascend
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: string stays python; observed: 'foo', name: single torch token tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: npu, name: batched torch token tensor; observed: owner: jittor.Var; shape: 2, 3; dtype: torch.int64; device: npu, name: format reset; observed: None, name: set_format tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: npu, name: set_format recorded; observed: 'torch', name: numpy batch; observed: {'text': '(2,)', 'tokens': '(2, 3)'}, name: pandas batch rows; observed: 2, name: pandas map upper; observed: ['FOO', 'BAR'], name: arrow batch type; observed: 'Table', name: custom transform text; observed: 'foo', name: custom transform tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: npu; notes: —; optional_dependencies: ; reported: workflow: with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | tools/run_guide_tasks.py --task 'docs/source/process.mdx#format' --device ascend --evidence /beegfs/home/yizhang/projects/jittor-lab/_state/datasets-ascend/evidence/docs-source-process-mdx-format.json --record |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-use-with-pytorch-mdx-ascend"></a>
+
+### guide-docs-source-use-with-pytorch-mdx-ascend
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: row tensor; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: npu, name: batch tensor; observed: owner: jittor.Var; shape: 2, 2; dtype: torch.int64; device: npu, name: fixed nd array; observed: owner: jittor.Var; shape: 2, 2; dtype: torch.int64; device: npu, name: varying shapes; observed: [(2,), (1,)], name: Array2D batch; observed: owner: jittor.Var; shape: 2, 2, 2; dtype: torch.int64; device: npu, name: class label tensor; observed: owner: jittor.Var; shape: 3; dtype: torch.int64; device: npu, name: decoded image tensor; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.uint8; device: npu, name: decoded image batch; observed: owner: jittor.Var; shape: 2, 3, 12, 16; dtype: torch.uint8; device: npu, name: dataloader batches; observed: 4, name: dataloader data; observed: owner: jittor.Var; shape: 4; dtype: torch.float32; device: npu, name: dataloader label; observed: owner: jittor.Var; shape: 4; dtype: torch.int64; device: npu, name: worker dataloader batch; observed: owner: jittor.Var; shape: 32; dtype: torch.int64; device: npu, name: streamed dataloader batch; observed: owner: jittor.Var; shape: 32; dtype: torch.int64; device: npu, name: distributed rank sizes; observed: [5, 5], name: stateful dataloader batch; observed: owner: jittor.Var; shape: 8; dtype: torch.int64; device: npu; notes: —; optional_dependencies: ; reported: workflow: torch format device placement, nd arrays, feature tensors, DataLoader, workers, streaming, distributed split, checkpoint |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | tools/run_guide_tasks.py --task docs/source/use_with_pytorch.mdx --device ascend --evidence /beegfs/home/yizhang/projects/jittor-lab/_state/datasets-ascend/evidence/docs-source-use_with_pytorch-mdx.json --record |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-convert-from-a-dataset-ascend"></a>
+
+### guide-docs-source-stream-mdx-convert-from-a-dataset-ascend
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: converted rows; observed: [0, 1, 2], name: num_shards; observed: 4, name: shuffled take rows; observed: 4, name: shuffled rows are distinct; observed: 4, name: shuffled values stay in range; observed: True, name: dataloader batch; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: npu, name: streaming hub row fields; observed: ['date', 'id', 'package_name', 'review', 'star', 'version_id']; notes: guide streams ethz/food101; a small public Hub repository is used instead; optional_dependencies: ; reported: workflow: Dataset.to_iterable_dataset, shard+shuffle, DataLoader, load_dataset(streaming=True) |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | tools/run_guide_tasks.py --task 'docs/source/stream.mdx#convert-from-a-dataset' --device ascend --evidence /beegfs/home/yizhang/projects/jittor-lab/_state/datasets-ascend/evidence/docs-source-stream-mdx-convert-from-a-dataset.json --record |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-stream-mdx-stream-in-a-training-loop-ascend"></a>
+
+### guide-docs-source-stream-mdx-stream-in-a-training-loop-ascend
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: checkpoint prefix; observed: [0, 1, 2], name: resume suffix; observed: [3, 4, 5], name: training batch; observed: owner: jittor.Var; shape: 2; dtype: torch.int64; device: npu, name: epoch 0 rows; observed: 3, name: epoch 1 rows; observed: 3, name: stateful dataloader batch; observed: 2; notes: the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture; optional_dependencies: ; reported: workflow: IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | tools/run_guide_tasks.py --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device ascend --evidence /beegfs/home/yizhang/projects/jittor-lab/_state/datasets-ascend/evidence/docs-source-stream-mdx-stream-in-a-training-loop.json --record |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-guide-docs-source-nifti-dataset-mdx-ascend"></a>
+
+### guide-docs-source-nifti-dataset-mdx-ascend
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | fead33fbd287642717ed4a915325b4b00c8e9e9c |
+| fallback_before | 0 |
+| fallback_after | — |
+| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: nifti image owner; observed: True, name: nifti image shape; observed: (32, 32, 32), name: nifti first voxel; observed: 1.0, name: nifti second voxel; observed: 2.0, name: nifti decode=False path; observed: '/beegfs/home/yizhang/projects/jittor-lab/_state/datasets-ascend/tmp/guide-task-1q0b8m0s/local/scan_001.nii.gz', name: nifti decode=False bytes; observed: None, name: nifti folder splits; observed: ['test', 'train', 'validation'], name: nifti folder rows; observed: {'train': '2', 'validation': '1', 'test': '1'}, name: nifti folder columns; observed: ['nifti', 'patient_id', 'age', 'diagnosis'], name: nifti folder patient; observed: 'P001', name: nifti folder image owner; observed: True, name: nifti folder image shape; observed: (8, 8, 8), name: nifti torch tensor; observed: owner: jittor.Var; shape: 32, 32, 32; dtype: torch.float64; device: npu, name: nifti slices plotted; observed: 3, name: nifti slice figure written; observed: True; notes: push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token; optional_dependencies: nibabel: 5.4.2; reported: workflow: Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device ascend --evidence /beegfs/home/yizhang/projects/jittor-lab/_state/datasets-ascend/evidence/docs-source-nifti_dataset-mdx.json --record |
+| error | — |
+
+Original selected nodes:
+
 
 Host tooling checks: 28 passed.

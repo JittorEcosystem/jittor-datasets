@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from provenance import ROOT, check_source, config, installed, inventory  # noqa: E402
-from _runtime import runtime  # noqa: E402
+from _runtime import runtime, torch_device  # noqa: E402
 import scenarios  # noqa: E402
 from scenarios import ScenarioBlocked  # noqa: E402
 
@@ -107,7 +107,11 @@ def record_success(record):
     scope = json.loads(SCOPE.read_text())
     row = task_row(scope, record["task"])
     source = record.get("framework_source")
-    limitations = list(record.get("assertions", {}).get("notes", []))
+    # A note that only restates an already declared scope exclusion is not an
+    # uncovered limitation; keeping it would downgrade every device of the row.
+    excluded = row.get("scope_exclusions") or ""
+    limitations = [note for note in record.get("assertions", {}).get("notes", [])
+                   if note and note not in excluded]
     if source:
         reference = source.get("pull_request") or "Jittor/jittor#18065"
         limitations.insert(0, "Jittor core fix required: verified against declared patch "
@@ -143,7 +147,7 @@ def record_blocked(task, device, reason):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", required=True, help="official task id, e.g. docs/source/process.mdx#map")
-    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--device", choices=("cpu", "cuda", "ascend"), default="cpu")
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--record", action="store_true", help="link a real outcome into support records")
     parser.add_argument("--optional-path", action="append", default=[], help="dependency overlay directory")
@@ -194,11 +198,11 @@ def main():
             if patched:
                 record["framework_source"] = patched
                 record["framework_payload_sha256"] = patched["patch_sha256"]
-            context = scenarios.Context(args.device, work)
+            context = scenarios.Context(torch_device(args.device), work)
             scenario = registry[task]
             record["scenario"] = f"{scenario.__module__}.{scenario.__name__}"
             result = scenario(context) or {}
-            if args.device == "cuda" and not any(
+            if args.device in ("cuda", "ascend") and not any(
                     check["name"] and isinstance(check["observed"], dict)
                     and check["observed"].get("owner") == "jittor.Var"
                     for check in context.checks):

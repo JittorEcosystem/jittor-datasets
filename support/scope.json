@@ -2252,8 +2252,13 @@
           "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "blocked",
-          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
+          "status": "supported",
+          "run_id": "guide-docs-source-nifti-dataset-mdx-ascend",
+          "selection": {
+            "workflow": "docs/source/nifti_dataset.mdx",
+            "input": "documented representative configuration",
+            "device": "ascend"
+          }
         }
       },
       "id": "task:docs/source/nifti_dataset.mdx",
@@ -2545,8 +2550,13 @@
           "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "blocked",
-          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
+          "status": "supported",
+          "run_id": "guide-docs-source-process-mdx-format-ascend",
+          "selection": {
+            "workflow": "docs/source/process.mdx#format",
+            "input": "documented representative configuration",
+            "device": "ascend"
+          }
         }
       },
       "id": "task:docs/source/process.mdx#format",
@@ -2660,8 +2670,13 @@
           "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "blocked",
-          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
+          "status": "supported",
+          "run_id": "guide-docs-source-stream-mdx-convert-from-a-dataset-ascend",
+          "selection": {
+            "workflow": "docs/source/stream.mdx#convert-from-a-dataset",
+            "input": "documented representative configuration",
+            "device": "ascend"
+          }
         }
       },
       "id": "task:docs/source/stream.mdx#convert-from-a-dataset",
@@ -2823,8 +2838,13 @@
           "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "blocked",
-          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
+          "status": "supported",
+          "run_id": "guide-docs-source-stream-mdx-stream-in-a-training-loop-ascend",
+          "selection": {
+            "workflow": "docs/source/stream.mdx#stream-in-a-training-loop",
+            "input": "documented representative configuration",
+            "device": "ascend"
+          }
         }
       },
       "id": "task:docs/source/stream.mdx#stream-in-a-training-loop",
@@ -3108,8 +3128,13 @@
           "scope": "本集群无 AMD ROCm 硬件 / no AMD ROCm hardware on this cluster"
         },
         "ascend": {
-          "status": "blocked",
-          "scope": "本集群无 Ascend 硬件 / no Ascend hardware on this cluster"
+          "status": "supported",
+          "run_id": "guide-docs-source-use-with-pytorch-mdx-ascend",
+          "selection": {
+            "workflow": "docs/source/use_with_pytorch.mdx",
+            "input": "documented representative configuration",
+            "device": "ascend"
+          }
         }
       },
       "id": "task:docs/source/use_with_pytorch.mdx",
