@@ -65,7 +65,7 @@ python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda
 JittorError: Expected all tensor inputs on the same backend and device for setitem
 ```
 
-原因是 `default_collate` 在环境默认放置（CPU）下执行 `jt.stack`，`jt.concat` 的目标落在主机，而输入在 CUDA。`uyzhang/jittor` PR #20 改用 `default_placement=False` 拼批，使结果跟随输入设备。测量使用固定包的作业级覆盖层（`--candidate-overlay`，仅替换 `compat/torch/installers/data.py`；SHA-256 `7a261907…ba13997`），不修改 venv，也不对这些行声张固定版本身份。这些行属于模式 B；候选列不是已发布的固定版本。
+原因是 `default_collate` 在环境默认放置（CPU）下执行 `jt.stack`，`jt.concat` 的目标落在主机，而输入在 CUDA。`uyzhang/jittor` PR #20（已合并到集成分支头 `0125d95`，提交 `b134b95`）改用 `default_placement=False` 拼批，使结果跟随输入设备。本仓库仍固定在 `fead33f`，该提交不含此修复，因此这些行仍属模式 B。测量使用固定包的作业级覆盖层（`--candidate-overlay`，仅替换 `compat/torch/installers/data.py`；SHA-256 `7a261907…ba13997`），不修改 venv，也不对这些行声张固定版本身份。这些行属于模式 B；候选列不是已发布的固定版本。
 
 | 模式 | 工作负载 | 固定版 Jittor | 候选修复 | PyTorch | 候选 vs 固定版 | 候选 vs PyTorch |
 |:---:|---|---:|---:|---:|---:|---:|
@@ -86,4 +86,4 @@ JittorError: Expected all tensor inputs on the same backend and device for setit
   - compat 的 `torch.tensor(ndarray, dtype=...)` 在这里为 17–33 µs/样本，原生为 2.5–3.5 µs。为宿主 ndarray 增加一条窄快速路径可降到 10–16 µs，但它不到 360–470 µs/样本逐行格式化开销的 10%，因此未采用。
   - Jittor 对 256 行做 `jt.stack` 拼批为 10.2 ms/批（40 µs/样本），原生为 0.35 ms（1.35 µs/样本）。
   因此逐行差距只记录为根因，不声称为已修复；缩小它需要批量 DataLoader 取数加批量堆叠快速路径。
-- **固定版本 shim 不能直接迭代 CUDA 格式的 `DataLoader` 是一个正确性缺口，已由 `uyzhang/jittor` PR #20 修复。** `DataLoader(dataset.with_format("torch", device="cuda"))` 会在 jittor-compat 的 `default_collate` → `jt.concat` 中抛出 `JittorError: Expected all tensor inputs on the same backend and device for setitem`，而对同一批 CUDA 张量直接调用 `jt.stack` 可以成功。上表候选列给出修复后的路径；它仍慢于主机侧拼批加显式复制，也远慢于原生。
+- **固定版本 shim 不能直接迭代 CUDA 格式的 `DataLoader` 是一个正确性缺口，已由上游 `uyzhang/jittor` PR #20 修复（合并到集成分支头 `0125d95`，本仓库的 `fead33f` 固定版本不含该修复）。** `DataLoader(dataset.with_format("torch", device="cuda"))` 会在 jittor-compat 的 `default_collate` → `jt.concat` 中抛出 `JittorError: Expected all tensor inputs on the same backend and device for setitem`，而对同一批 CUDA 张量直接调用 `jt.stack` 可以成功。上表候选列给出修复后的路径；它仍慢于主机侧拼批加显式复制，也远慢于原生。
