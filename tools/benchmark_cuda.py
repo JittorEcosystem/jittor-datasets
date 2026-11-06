@@ -7,6 +7,8 @@ backends.  Workloads:
 ``format_batches`` contiguous ``dataset[start:start+batch]`` slices
 ``dataloader_host``   ``DataLoader`` over host torch-format tensors
 ``dataloader_device`` the same batches copied to the requested device
+``dataloader_format_device`` ``DataLoader`` over tensors already formatted on
+                   the requested device (no host copy)
 ``stream``         ``to_iterable_dataset().with_format("torch")`` batches moved
                    to the requested device
 
@@ -18,7 +20,8 @@ import argparse, hashlib, json, os, platform, resource, statistics, sys, time
 from pathlib import Path
 from _runtime import runtime
 
-WORKLOADS = ('format_full', 'format_batches', 'dataloader_host', 'dataloader_device', 'stream')
+WORKLOADS = ('format_full', 'format_batches', 'dataloader_host', 'dataloader_device',
+             'dataloader_format_device', 'stream')
 
 
 def p90(values):
@@ -81,15 +84,20 @@ def make_step(task, dataset, torch, device, batch):
                 out = formatted[start:start + batch]
             return out
         return step
-    if task in ('dataloader_host', 'dataloader_device'):
+    if task in ('dataloader_host', 'dataloader_device', 'dataloader_format_device'):
         from torch.utils.data import DataLoader
-        loader = DataLoader(dataset.with_format('torch'), batch_size=batch, num_workers=0)
-        if task == 'dataloader_host':
+        if task == 'dataloader_format_device':
+            loader = DataLoader(dataset.with_format('torch', device=device), batch_size=batch, num_workers=0)
             def step():
                 return [item for item in loader]
         else:
-            def step():
-                return [{key: value.to(device) for key, value in item.items()} for item in loader]
+            loader = DataLoader(dataset.with_format('torch'), batch_size=batch, num_workers=0)
+            if task == 'dataloader_host':
+                def step():
+                    return [item for item in loader]
+            else:
+                def step():
+                    return [{key: value.to(device) for key, value in item.items()} for item in loader]
         return step
     if task == 'stream':
         def step():
@@ -114,7 +122,7 @@ def check(task, value, expected, device, torch, batch, size):
         raise RuntimeError('%s returned shape %s' % (task, shape))
     if task == 'format_full' and shape[0] != size:
         raise RuntimeError('%s returned %d rows' % (task, shape[0]))
-    if task in ('format_batches', 'dataloader_host', 'dataloader_device', 'stream') and shape[0] > batch:
+    if task in ('format_batches', 'dataloader_host', 'dataloader_device', 'dataloader_format_device', 'stream') and shape[0] > batch:
         raise RuntimeError('%s returned an oversized batch' % task)
     offset = size - shape[0] if task == 'format_batches' else 0
     observed = tensor[0].cpu().numpy().tolist()
@@ -157,6 +165,7 @@ def main():
     parser.add_argument('--warmup', type=int, default=2)
     parser.add_argument('--iterations', type=int, default=5)
     parser.add_argument('--threads', type=int, default=8)
+    parser.add_argument('--candidate-overlay')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if min(args.size, args.seq_len, args.batch_size, args.iterations) < 1 or args.warmup < 0:
@@ -164,6 +173,14 @@ def main():
     workloads = [item.strip() for item in args.workloads.split(',') if item.strip()]
     if not workloads or set(workloads) - set(WORKLOADS):
         parser.error('unknown workload in ' + args.workloads)
+    if args.candidate_overlay and args.backend != 'jittor':
+        parser.error('--candidate-overlay applies to the Jittor backend only')
+    overlay = None
+    if args.candidate_overlay:
+        overlay = Path(args.candidate_overlay).expanduser().resolve()
+        if not (overlay / 'jittor/__init__.py').is_file():
+            parser.error('candidate overlay lacks jittor/__init__.py')
+        sys.path.insert(0, str(overlay))
     path = args.output.expanduser().resolve()
     root = Path(__file__).resolve().parents[1]
     if root in path.parents or path == root:
@@ -190,10 +207,20 @@ def main():
         result.update(dataset_sha256=fingerprint,
                       bytes_per_sample=args.seq_len * 5 + 12,
                       rows=len(dataset))
-        with runtime(args.backend, args.device) as (torch, info):
+        with runtime(args.backend, args.device, verify_framework=overlay is None) as (torch, info):
             torch.set_num_threads(args.threads)
             result.update(info)
             result['threads']['torch'] = args.threads
+            if overlay is not None:
+                files = {}
+                for relative in ('compat/torch/installers/data.py',
+                                 'compat/torch/serialization/safetensors.py'):
+                    path_file = overlay / 'jittor' / relative
+                    if path_file.is_file():
+                        files[relative] = hashlib.sha256(path_file.read_bytes()).hexdigest()
+                result['candidate_overlay'] = dict(overlay=str(overlay),
+                                                   jittor_file=str(Path(sys.modules['jittor'].__file__).resolve()),
+                                                   files=files)
             if args.device == 'cuda':
                 result['device_name'] = torch.cuda.get_device_name(0)
             try:
@@ -201,23 +228,30 @@ def main():
                 torch.backends.cudnn.allow_tf32 = False
             except (AttributeError, RuntimeError):
                 pass
-            records = []
+            records, failures = [], []
             for task in workloads:
-                step = make_step(task, dataset, torch, args.device, args.batch_size)
-                verify = lambda value, task=task: check(task, value, expected, args.device, torch,
-                                                        args.batch_size, args.size)
-                cold, samples, details = measure(step, verify, torch, info, args.warmup, args.iterations)
-                median = statistics.median(samples)
-                record = dict(workload=task, cold_seconds=cold, seconds=samples,
-                              median_seconds=median, p90_seconds=p90(samples),
-                              samples_per_second=args.size / median,
-                              cold_samples_per_second=args.size / cold,
-                              mb_per_second=args.size * (args.seq_len * 5 + 12) / 1e6 / median,
-                              cold_mb_per_second=args.size * (args.seq_len * 5 + 12) / 1e6 / cold,
-                              assertion=details)
+                try:
+                    step = make_step(task, dataset, torch, args.device, args.batch_size)
+                    verify = lambda value, task=task: check(task, value, expected, args.device, torch,
+                                                            args.batch_size, args.size)
+                    cold, samples, details = measure(step, verify, torch, info, args.warmup, args.iterations)
+                    median = statistics.median(samples)
+                    record = dict(workload=task, cold_seconds=cold, seconds=samples,
+                                  median_seconds=median, p90_seconds=p90(samples),
+                                  samples_per_second=args.size / median,
+                                  cold_samples_per_second=args.size / cold,
+                                  mb_per_second=args.size * (args.seq_len * 5 + 12) / 1e6 / median,
+                                  cold_mb_per_second=args.size * (args.seq_len * 5 + 12) / 1e6 / cold,
+                                  assertion=details)
+                except Exception as error:
+                    failures.append(task)
+                    record = dict(workload=task, error=type(error).__name__ + ': ' + str(error))
                 records.append(record)
             result['results'] = records
+            result['failures'] = failures
             result['peak_rss_kib'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            if failures:
+                raise RuntimeError('workloads failed: ' + ','.join(failures))
         result.update(exit_code=0)
         code = 0
     except Exception as error:

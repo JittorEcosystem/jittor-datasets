@@ -33,11 +33,12 @@ python tools/compare_benchmarks.py "$STATE/reference.json" "$STATE/candidate.jso
 
 | 工作负载 | Jittor 行/秒 | PyTorch 行/秒 | Jittor MB/s | PyTorch MB/s | 比值 |
 |---|---:|---:|---:|---:|---:|
-| `format_full` | 312787 | 383703 | 404 | 496 | 1.23× |
-| `format_batches` | 269101 | 271684 | 348 | 351 | 1.01× |
-| `dataloader_host` | 2347 | 46630 | 3.0 | 60.2 | 19.9× |
-| `dataloader_device` | 2337 | 49866 | 3.0 | 64.4 | 21.3× |
-| `stream` | 237645 | 192449 | 307 | 249 | 0.81× |
+| `format_full` | 275302 | 377646 | 356 | 488 | 1.37× |
+| `format_batches` | 215175 | 270584 | 278 | 350 | 1.26× |
+| `dataloader_host` | 2017 | 47355 | 2.6 | 61.2 | 23.5× |
+| `dataloader_device` | 2060 | 51391 | 2.7 | 66.4 | 24.9× |
+| `dataloader_format_device` | 抛出 `JittorError` | 49072 | — | 63.4 | — |
+| `stream` | 213213 | 241982 | 276 | 313 | 1.13× |
 
 复现（每个后端在独立环境中运行；原生环境不得继承 `JITTOR_TORCH_SHIM`）：
 
@@ -49,8 +50,29 @@ python tools/benchmark_cuda.py --backend torch --device cuda --size 32768 --seq-
 python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda.json"
 ```
 
+### 候选兼容层修复：CUDA 格式 DataLoader（不在固定版本中）
+
+固定版本的 jittor-compat 对 `DataLoader(dataset.with_format("torch", device="cuda"))` 抛出
+
+```
+JittorError: Expected all tensor inputs on the same backend and device for setitem
+```
+
+原因是 `default_collate` 在环境默认放置（CPU）下执行 `jt.stack`，`jt.concat` 的目标落在主机，而输入在 CUDA。`uyzhang/jittor` PR #20 改用 `default_placement=False` 拼批，使结果跟随输入设备。测量使用固定包的作业级覆盖层（`--candidate-overlay`，仅替换 `compat/torch/installers/data.py`；SHA-256 `7a261907…ba13997`），不修改 venv，也不对这些行声张固定版本身份。
+
+| 工作负载 | 固定版 Jittor | 候选修复 | PyTorch | 候选 vs 固定版 | 候选 vs PyTorch |
+|---|---:|---:|---:|---:|---:|
+| `format_full` | 275302 | 271806 | 377646 | 0.99× | 0.72× |
+| `format_batches` | 215175 | 223140 | 270584 | 1.04× | 0.82× |
+| `dataloader_host` | 2017 | 2017 | 47355 | 1.00× | 0.043× |
+| `dataloader_device` | 2060 | 2014 | 51391 | 0.98× | 0.039× |
+| `dataloader_format_device` | 抛出 `JittorError` | 1697 | 49072 | 路径已修复 | 0.035× |
+| `stream` | 213213 | 199888 | 241982 | 0.94× | 0.83× |
+
+候选列为行/秒；原有工作负载在运行噪声范围内不变。修复后的路径可以运行，但比原生慢约 29×，且比主机侧拼批加一次显式设备复制略慢（1697 vs 2014 行/秒），因为它在堆叠前要逐样本做主机到设备复制。CPU 拼批与放置无关，因此 CPU 表不变。复现方式为原命令加 `--candidate-overlay "$STATE/overlay"`；覆盖层需包含候选的 `jittor/compat/torch/installers/data.py`。
+
 ### 结果解读
 
 - **批量 Arrow 转张量路径基本持平。** 全表格式化、连续切片与流式管线多次运行都在 0.8–1.3× 之间；`stream` 会因主机调度噪声在约 0.8× 与 1.1× 之间双向波动。这些路径没有 CUDA 内核或拷贝劣势。
 - **`DataLoader` 逐行路径约慢 20×。** `datasets` 的 torch formatter 对每一行单独调用 `torch.tensor(...)`，在 shim 下每次调用的开销约为原生的十倍，随后默认拼批再堆叠各行。两行 dataloader 数据隔离的是这部分主机侧开销，`dataloader_device` 另外包含显式的主机到设备复制。
-- **固定版本的 shim 目前不能直接迭代 CUDA 格式的 `DataLoader`。** `DataLoader(dataset.with_format("torch", device="cuda"))` 会在 jittor-compat 的 `default_collate` → `jt.concat` 中抛出 `JittorError: Expected all tensor inputs on the same backend and device for setitem`，而对同一批 CUDA 张量直接调用 `jt.stack` 可以成功。因此测得的 dataloader 工作负载在主机侧拼批后显式复制，这也是常见的训练循环写法。
+- **固定版本 shim 不能直接迭代 CUDA 格式的 `DataLoader` 是一个正确性缺口，已由 `uyzhang/jittor` PR #20 修复。** `DataLoader(dataset.with_format("torch", device="cuda"))` 会在 jittor-compat 的 `default_collate` → `jt.concat` 中抛出 `JittorError: Expected all tensor inputs on the same backend and device for setitem`，而对同一批 CUDA 张量直接调用 `jt.stack` 可以成功。上表候选列给出修复后的路径；它仍慢于主机侧拼批加显式复制，也远慢于原生。
