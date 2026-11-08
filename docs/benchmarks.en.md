@@ -57,26 +57,17 @@ python tools/benchmark_cuda.py --backend torch --device cuda --size 32768 --seq-
 python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda.json"
 ```
 
-### Candidate compat fix: CUDA-formatted DataLoader (Mode B; not the released pin)
+### Candidate compat fix: formatted datasets fetched per column batch (Mode B; not the released pin)
 
-Pinned jittor-compat raises
+The pinned `fead33f` DataLoader formats every row of a `with_format("torch")` dataset separately; its `default_collate` also raises a device error for a CUDA-formatted loader. The candidate overlay uses `compat/torch/installers/data.py` from integration head `e59354fa`: a dataset whose `_format_type == "torch"` returns one whole column batch (`uyzhang/jittor` PR #25), keeping PR #20's `default_placement=False` collation. This repository remains pinned at `fead33f`, so these rows stay Mode B; the candidate column is not the released pin.
 
-```
-JittorError: Expected all tensor inputs on the same backend and device for setitem
-```
-
-for `DataLoader(dataset.with_format("torch", device="cuda"))`: `default_collate` ran `jt.stack` under an ambient CPU placement, so `jt.concat`'s destination was on the host while the inputs were CUDA. `uyzhang/jittor` PR #20 (merged into the integration head `0125d95`, commit `b134b95`) collates with `default_placement=False`, so the result follows the inputs. This repository remains pinned at `fead33f`, which does not contain the fix, so these rows stay Mode B. Measured with a job-scoped overlay of the pinned package (`--candidate-overlay`, only `compat/torch/installers/data.py` replaced; SHA-256 `7a261907…ba13997`); no venv was mutated and no pinned identity is claimed for these rows. These rows are Mode B; the candidate column is not the released pin.
-
-| Mode | Workload | Pinned Jittor | Candidate fix | PyTorch | Candidate vs pinned | Candidate vs PyTorch |
+| Mode | Workload | Pinned Jittor | Candidate | Native PyTorch (same job) | Candidate vs pinned | Candidate vs PyTorch |
 |:---:|---|---:|---:|---:|---:|---:|
-| B | `format_full` | 275302 | 271806 | 377646 | 0.99× | 0.72× |
-| B | `format_batches` | 215175 | 223140 | 270584 | 1.04× | 0.82× |
-| B | `dataloader_host` | 2017 | 2017 | 47355 | 1.00× | 0.043× |
-| B | `dataloader_device` | 2060 | 2014 | 51391 | 0.98× | 0.039× |
-| B | `dataloader_format_device` | raises `JittorError` | 1697 | 49072 | path fixed | 0.035× |
-| B | `stream` | 213213 | 199888 | 241982 | 0.94× | 0.83× |
+| B | `dataloader_host` | 2,223 | 64,352 | 44,682 | 28.9x faster | 1.44x faster |
+| B | `dataloader_device` | 2,221 | 64,636 | 48,569 | 29.1x faster | 1.33x faster |
+| B | `dataloader_format_device` | raises `JittorError` | 64,666 | 46,459 | path fixed | 1.39x faster |
 
-The candidate numbers are samples/s; existing workloads stay within run-to-run noise. The fixed path now works but is about 29× slower than native and slightly slower than host collation plus one explicit device copy (1697 vs 2014 samples/s), because it pays a per-sample host-to-device copy before the stack. Collation on CPU is placement-neutral, so the CPU table is unchanged. Reproduce with the same command plus `--candidate-overlay "$STATE/overlay"`; the overlay must contain the candidate `jittor/compat/torch/installers/data.py`.
+Candidate values are rows/s, measured with the pinned build, the candidate overlay and native PyTorch in one job. `format_full`, `format_batches` and `stream` were not re-measured in this candidate run and keep the Mode A rows above. Reproduce with the original command plus `--candidate-overlay "$STATE/overlay"` containing the candidate `jittor/compat/torch/installers/data.py`. These rows become Mode A after a downstream re-pin to a head containing the fix.
 
 ### Reading the numbers
 
