@@ -57,26 +57,17 @@ python tools/benchmark_cuda.py --backend torch --device cuda --size 32768 --seq-
 python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda.json"
 ```
 
-### 候选兼容层修复：CUDA 格式 DataLoader（模式 B；不是已发布固定版）
+### 候选兼容层修复：格式化数据集按列取批（模式 B；不是已发布固定版）
 
-固定版本的 jittor-compat 对 `DataLoader(dataset.with_format("torch", device="cuda"))` 抛出
+固定 pin `fead33f` 的 DataLoader 对 `with_format("torch")` 数据集逐行调用格式化器；该 pin 的 `default_collate` 还会在 CUDA 格式 DataLoader 上抛 device 错误。候选覆盖层使用集成分支 `e59354fa` 的 `compat/torch/installers/data.py`：声明 `_format_type == "torch"` 的数据集一次返回整个列批（`uyzhang/jittor` PR #25），并保留 PR #20 的 `default_placement=False` 拼批。本仓库仍固定在 `fead33f`，因此这些行属于模式 B；候选列不是已发布的固定版本。
 
-```
-JittorError: Expected all tensor inputs on the same backend and device for setitem
-```
-
-原因是 `default_collate` 在环境默认放置（CPU）下执行 `jt.stack`，`jt.concat` 的目标落在主机，而输入在 CUDA。`uyzhang/jittor` PR #20（已合并到集成分支头 `0125d95`，提交 `b134b95`）改用 `default_placement=False` 拼批，使结果跟随输入设备。本仓库仍固定在 `fead33f`，该提交不含此修复，因此这些行仍属模式 B。测量使用固定包的作业级覆盖层（`--candidate-overlay`，仅替换 `compat/torch/installers/data.py`；SHA-256 `7a261907…ba13997`），不修改 venv，也不对这些行声张固定版本身份。这些行属于模式 B；候选列不是已发布的固定版本。
-
-| 模式 | 工作负载 | 固定版 Jittor | 候选修复 | PyTorch | 候选 vs 固定版 | 候选 vs PyTorch |
+| 模式 | 工作负载 | 固定版 Jittor | 候选修复 | 同作业 PyTorch | 候选 vs 固定版 | 候选 vs PyTorch |
 |:---:|---|---:|---:|---:|---:|---:|
-| B | `format_full` | 275302 | 271806 | 377646 | 0.99× | 0.72× |
-| B | `format_batches` | 215175 | 223140 | 270584 | 1.04× | 0.82× |
-| B | `dataloader_host` | 2017 | 2017 | 47355 | 1.00× | 0.043× |
-| B | `dataloader_device` | 2060 | 2014 | 51391 | 0.98× | 0.039× |
-| B | `dataloader_format_device` | 抛出 `JittorError` | 1697 | 49072 | 路径已修复 | 0.035× |
-| B | `stream` | 213213 | 199888 | 241982 | 0.94× | 0.83× |
+| B | `dataloader_host` | 2,223 | 64,352 | 44,682 | 快 28.9× | 快 1.44× |
+| B | `dataloader_device` | 2,221 | 64,636 | 48,569 | 快 29.1× | 快 1.33× |
+| B | `dataloader_format_device` | 抛出 `JittorError` | 64,666 | 46,459 | 路径修复 | 快 1.39× |
 
-候选列为行/秒；原有工作负载在运行噪声范围内不变。修复后的路径可以运行，但比原生慢约 29×，且比主机侧拼批加一次显式设备复制略慢（1697 vs 2014 行/秒），因为它在堆叠前要逐样本做主机到设备复制。CPU 拼批与放置无关，因此 CPU 表不变。复现方式为原命令加 `--candidate-overlay "$STATE/overlay"`；覆盖层需包含候选的 `jittor/compat/torch/installers/data.py`。
+候选列为行/秒；固定版、候选与原生在同一作业内测量。`format_full`、`format_batches`、`stream` 未在本次候选作业重测，沿用上方模式 A 行。复现方式为原命令加 `--candidate-overlay "$STATE/overlay"`，覆盖层包含候选的 `jittor/compat/torch/installers/data.py`。下游 re-pin 到包含该修复的 head 后，这些行才会进入模式 A。
 
 ### 结果解读
 
