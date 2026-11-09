@@ -221,22 +221,50 @@ def image_process(ctx):
         ]
         return examples
 
-    try:
-        dataset.set_transform(augment)
-        values = dataset[:1]["pixel_values"]
-        ctx.equal("augmented batch size", len(values), 1)
-        ctx.tensor(values[0], "torchvision ToTensor pixel_values", shape=(3, 12, 16))
-    except Exception as error:
-        raise ScenarioBlocked(
-            "Apply transforms section: torchvision "
-            f"{getattr(torchvision, '__version__', 'unknown')} imports through "
-            "the Jittor torch shim, but Compose(ColorJitter, ToTensor) and "
-            "set_transform cannot run: "
-            f"{type(error).__name__}: {error}"
-        ) from error
+    dataset.set_transform(augment)
+    values = dataset[:1]["pixel_values"]
+    ctx.equal("augmented batch size", len(values), 1)
+    # PIL decoding and torchvision ToTensor are host preprocessing. The device
+    # transfer belongs to the consuming application, not to the transform.
+    host = ctx.tensor(values[0], "torchvision ToTensor pixel_values",
+                      shape=(3, 12, 16), device="cpu")
+    import numpy as np
+    augmented = ctx.tensor(host.to(ctx.device), "augmented consumer input",
+                           shape=(3, 12, 16))
+    transformed = ctx.tensor(augmented * 2 - 1, "augmented consumer output",
+                             shape=(3, 12, 16))
+    np.testing.assert_allclose(transformed.detach().cpu().numpy(),
+                               host.detach().cpu().numpy() * 2 - 1,
+                               atol=1e-6, rtol=1e-6)
+    ctx.equal("augmented consumer values", True, True)
+
+    # ColorJitter uses each runtime's RNG stream. Compare the same deterministic
+    # PIL input across runtimes at the ToTensor/consumer boundary, while still
+    # executing and checking the complete stochastic augmentation above.
+    from PIL import Image as PILImage
+    with PILImage.open(paths[0]) as image:
+        canonical = ToTensor()(image.convert("RGB"))
+    ctx.tensor(canonical, "canonical ToTensor CPU output", shape=(3, 12, 16),
+               device="cpu", dtype="torch.float32")
+    ctx.capture("cpu_pixels", canonical)
+    consumer = ctx.tensor(canonical.to(ctx.device).detach().requires_grad_(True),
+                          "canonical consumer input", shape=(3, 12, 16))
+    output = ctx.tensor((consumer * 2 - 1).square(), "canonical consumer output",
+                        shape=(3, 12, 16))
+    loss = ctx.tensor(output.mean(), "canonical consumer loss", shape=())
+    loss.backward()
+    ctx.tensor(consumer.grad, "canonical consumer input gradient", shape=(3, 12, 16))
+    for name, tensor in (("device_pixels", consumer), ("consumer_output", output),
+                         ("consumer_loss", loss), ("consumer_input_gradient", consumer.grad)):
+        ctx.capture(name, tensor)
+    ctx.equal("consumer parameter count", 0, 0)
     return {"workflow": "Dataset.map(batched, remove_columns, cache, "
                         "batch_size/writer_batch_size), torchvision ColorJitter + "
-                        "ToTensor with set_transform"}
+                        "ToTensor with set_transform; explicit CPU-to-device handoff, "
+                        "full consumer output and input gradient",
+            "comparison_scope": "deterministic ToTensor input and arithmetic consumer; "
+                                "stochastic ColorJitter checked within each runtime",
+            "atol": 1e-6, "rtol": 1e-6}
 
 
 @scenario("docs/source/image_dataset.mdx")

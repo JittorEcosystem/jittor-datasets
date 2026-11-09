@@ -35,4 +35,16 @@ test 安装项固定离线配方的 NumPy 2.2.6、PyArrow 26.0.0、pandas 3.1.0 
 
 框架重新固定后，安装依赖、源码锁和运行记录必须对应同一提交。历史证据保留在本仓先前 Git 提交中；当前支持页仅由当前验收规则接受的记录生成。纯数据或存储任务继续按实际工作流判断设备适用性。
 
+图像预处理按真实边界验收：PIL 解码、ColorJitter 与 ToTensor 在 CPU 执行，应用显式将张量传到目标设备后执行计算。`image_process.mdx` 场景分别断言 CPU 预处理、设备输入、完整输出、loss 和输入梯度的归属与放置；消费者没有可训练参数。完整数组写入仓外 NPZ，候选全程禁止 fallback。随机增强在各运行时内核对 CPU 与设备消费者结果；跨框架使用同一确定性 PIL 图像，CPU ToTensor 输出要求精确一致，设备消费者输出、loss 和全部输入梯度使用预设 `atol=1e-6, rtol=1e-6`。该对照不声明两个框架的随机流一致，也不授予模型训练或性能验收。
+
+```bash
+# 分别在独立的原生 PyTorch CUDA 与 Jittor CUDA 解释器中执行；两端选择同一 GPU UUID。
+python tools/run_guide_tasks.py --backend torch --task docs/source/image_process.mdx --device cuda --evidence "$STATE/image-native.json"
+python tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cuda --evidence "$STATE/image-candidate.json"
+python tools/compare_guide_arrays.py --reference "$STATE/image-native.json" --candidate "$STATE/image-candidate.json" --output "$STATE/image-comparison.json" --record
+python tools/support_matrix.py --update
+```
+
+上述 CUDA 对照要求 `CUDA_VISIBLE_DEVICES` 为单个真实 GPU UUID，且 `CUDA_LAUNCH_BLOCKING` 未设置或为 `0`。原生指南执行不允许直接使用 `--record` 授予候选支持；只有通过完整数组对照后，比较工具才导入对应的候选记录。历史失败和阻塞证据保留其原路径与原始源码身份。
+
 [旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。

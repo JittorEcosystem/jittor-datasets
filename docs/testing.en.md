@@ -35,4 +35,16 @@ Recorded CPU configuration: the offline suite has 18 passes and 3 optional Polar
 
 After a framework re-pin, installation dependencies, source locks and execution records must identify the same revision. Historical evidence remains in prior Git revisions; current support pages are generated from records accepted by the current validation rules. Device applicability follows the actual data or storage workflow.
 
+Image preprocessing is checked at its actual boundaries: PIL decoding, ColorJitter and ToTensor run on CPU; the application explicitly transfers tensors before device computation. The `image_process.mdx` scenario checks ownership and placement of host preprocessing, device inputs, complete outputs, loss and input gradients. The consumer has no trainable parameters. Full arrays are written to external NPZ evidence, with fallback forbidden throughout the candidate run. Stochastic augmentation is checked against the host result within each runtime. Cross-framework comparison uses the same deterministic PIL image: CPU ToTensor output must match exactly; device consumer outputs, loss and all input gradients use the predeclared `atol=1e-6, rtol=1e-6`. This does not claim identical RNG streams, model training or performance acceptance.
+
+```bash
+# Use independent native PyTorch CUDA and Jittor CUDA interpreters on the same GPU UUID.
+python tools/run_guide_tasks.py --backend torch --task docs/source/image_process.mdx --device cuda --evidence "$STATE/image-native.json"
+python tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cuda --evidence "$STATE/image-candidate.json"
+python tools/compare_guide_arrays.py --reference "$STATE/image-native.json" --candidate "$STATE/image-candidate.json" --output "$STATE/image-comparison.json" --record
+python tools/support_matrix.py --update
+```
+
+The CUDA comparison requires a single physical GPU UUID in `CUDA_VISIBLE_DEVICES`, with `CUDA_LAUNCH_BLOCKING` unset or `0`. Native guide runs cannot grant candidate support via `--record`; the comparison tool imports the candidate only after the full-array checks pass. Historical failures and blocked evidence retain their original paths and source identities.
+
 The [prior-framework evidence archive](../support/prior-framework-evidence.json) retains upstream main's additional Ascend records with their original core pins and results-file hash. They require a new run on the current pin before granting current-device acceptance.
