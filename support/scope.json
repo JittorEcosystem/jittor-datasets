@@ -1807,7 +1807,7 @@
       ],
       "official_title": "Search index",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime",
+      "declared_scope": "本地 FAISS 索引、近邻与范围检索、保存及重载，使用固定本地嵌入 / local FAISS index, nearest/range search, save and reload with fixed local embeddings",
       "limitations": "Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elasticsearch'); DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows"
     },
     {
@@ -1841,7 +1841,7 @@
       ],
       "official_title": "Cloud storage",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime",
+      "declared_scope": "fsspec 本地 glob/下载、公开 HfFileSystem 读取与 IterableDataset 批解析 / local fsspec glob/download, public HfFileSystem reads and IterableDataset batch parsing",
       "limitations": "create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling"
     },
     {

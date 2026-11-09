@@ -1,7 +1,7 @@
 {
   "host": {
-    "passed": 28,
-    "command": "python tools/run_host_tests.py"
+    "passed": 44,
+    "command": "python -m pytest -q tests"
   },
   "official_runs": {
     "guide-docs-source-loading-mdx-hugging-face-hub-cpu": {
