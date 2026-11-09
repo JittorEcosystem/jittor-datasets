@@ -58,4 +58,16 @@ python tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx
 python tools/compare_guide_arrays.py --reference "$STATE/format-native.json" --candidate "$STATE/format-candidate.json" --output "$STATE/format-comparison.json" --record
 ```
 
+The representative PyTorch interoperability configuration is fixed by `support/pytorch-profile.json`. Default formatting and DataLoader preprocessing retain CPU semantics; explicit `with_format(device=...)` and main-process consumers use the selected device. Comparisons retain all selected format tensors, 16 data/label rows, 10,000 disk rows, 128 iterable rows, and complete consumer outputs, mean loss and input gradients: 38 arrays in total. Consumers have no trainable parameters. Integer values, host inputs and device transfers match exactly; floating consumers retain `atol=1e-6, rtol=1e-6`, finite-value and zero-pattern checks.
+
+Worker evidence includes actual PID, thread ID, logical worker ID, 313 batches and all 10,000 rows. The native reference runs two child processes. For this formatted pipeline, the current compatibility layer disables background fetching when it constructs Jittor Vars and fetches serially on the main thread. Complete data/consumer parity cannot establish process-worker semantics or performance; this gap remains a Partially verified limitation. Rank 0/1 splitting checks partition APIs and does not establish distributed CUDA training.
+
+Continuation uses 64 fixed rows, two shards, batch size eight and `num_workers=0`, saving the real `StatefulDataLoader.state_dict()` after consuming 24 rows. One interpreter retains the uninterrupted reference and a separate fresh interpreter loads the saved state. All remaining 40 rows, consumer outputs, loss and input gradients must match exactly within each runtime. The native reference locks real torchdata 0.11.0 package bytes; the candidate identifies the functional framework-owned implementation and rejects import-only placeholders. Child JSON/NPZ, logs and checkpoints persist alongside the main evidence. Import checks source identity, distinct PIDs, placement, zero fallback, hashes and the complete future trajectory. This configuration does not establish multi-worker iterable continuation.
+
+```bash
+python tools/run_guide_tasks.py --backend torch --task docs/source/use_with_pytorch.mdx --device cuda --evidence "$STATE/interop-native.json"
+python tools/run_guide_tasks.py --backend jittor --task docs/source/use_with_pytorch.mdx --device cuda --evidence "$STATE/interop-candidate.json"
+python tools/compare_guide_arrays.py --reference "$STATE/interop-native.json" --candidate "$STATE/interop-candidate.json" --output "$STATE/interop-comparison.json" --record
+```
+
 The [prior-framework evidence archive](../support/prior-framework-evidence.json) retains upstream main's additional Ascend records with their original core pins and results-file hash. They require a new run on the current pin before granting current-device acceptance.

@@ -3186,7 +3186,8 @@
       ],
       "official_title": "Use with PyTorch",
       "entry_kind": "official-guide",
-      "declared_scope": "torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split"
+      "declared_scope": "torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split；完整选定格式、16/10000/128 行加载及设备消费者、num_workers=0 恢复的全新进程后续轨迹 / complete selected formats, 16/10000/128 loaded rows and device consumers, fresh-process continuation for a num_workers=0 iterable checkpoint",
+      "limitations": "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.; Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training."
     },
     {
       "backends": {
