@@ -7,7 +7,7 @@
 | 组件 | 版本 |
 |---|---|
 | Datasets | 5.0.1 / `921c2a7c0c9494e86fd145e03f68d12fa4ef90a2` |
-| Jittor / jittor-compat | 2.0.2 / `0a23c2410cf3571e15200466b4caf4019f90d8cf` |
+| Jittor / jittor-compat | 2.0.2 / `e9f936937565`（本地集成提交） |
 | Python | 3.11 |
 
 官方离线数据处理测试结果见[验证记录](docs/validation.md)。CPU/CUDA/ROCm/Ascend 张量支持按[支持表](docs/support.md)维护。
