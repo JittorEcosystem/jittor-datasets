@@ -14,6 +14,11 @@ from stream_conversion import TASK,array_contract,profile
 
 
 def load(path,backend):
+    process_path=path.with_suffix('.process.json')
+    process=json.loads(process_path.read_text())
+    if (process.get('kind')!='supervised-process-exit' or process.get('actual_exit_code')!=0
+            or process.get('raw_sha256')!=hashlib.sha256(path.read_bytes()).hexdigest()):
+        raise ValueError('The numerical record requires a clean authoritative process exit')
     row=json.loads(path.read_text())
     if (row['kind'],row['task'],row['backend'],row['outcome'],row['acceptance_import_allowed'])!=(
             'development-source-guide-probe',TASK,backend,'passed',False):
