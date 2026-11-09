@@ -2616,8 +2616,7 @@
       "sections": [
         "format"
       ],
-      "declared_scope": "torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform",
-      "limitations": "pydub Audio alternative decoding not exercised: pydub is not installed"
+      "declared_scope": "torch/numpy/pandas/arrow 格式与 with_transform / torch, numpy, pandas and arrow formats with with_transform；固定 BERT tokenizer 自定义转换、完整 AMR 解码重采样归一化、显式设备交接与消费者输出/输入梯度 / fixed BERT tokenizer transform, complete AMR decode/resample/normalization, explicit device handoff and consumer outputs/input gradients"
     },
     {
       "backends": {
