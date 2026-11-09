@@ -406,10 +406,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | task:docs/source/image_process.mdx; selection: workflow: docs/source/image_process.mdx; input: documented representative configuration; device: cpu; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor) | 验证 | [执行摘要](#execution-guide-docs-source-image-process-mdx-cpu) | — |
-| NVIDIA / CUDA | task:docs/source/image_process.mdx; scope: Apply transforms section: torchvision 2.11.0 imports through the Jittor torch shim, but Compose(ColorJitter, ToTensor) and set_transform cannot run: ScenarioFailed: torchvision ToTensor pixel_values: tensor on cpu, run targets cuda; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor) | 阻塞 | — | — |
-| AMD / ROCm | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor) | 不适用 | — | — |
-| Ascend | task:docs/source/image_process.mdx; scope: 阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor) | 不适用 | — | — |
+| CPU | task:docs/source/image_process.mdx; selection: workflow: docs/source/image_process.mdx; input: documented representative configuration; device: cpu; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor)；显式 CPU→目标设备交接及消费者完整输出、loss 与输入梯度 / explicit CPU-to-device handoff and complete consumer output, loss and input gradient | 验证 | [执行摘要](#execution-guide-docs-source-image-process-mdx-cpu) | — |
+| NVIDIA / CUDA | task:docs/source/image_process.mdx; selection: workflow: docs/source/image_process.mdx; input: documented representative configuration; device: cuda; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor)；显式 CPU→目标设备交接及消费者完整输出、loss 与输入梯度 / explicit CPU-to-device handoff and complete consumer output, loss and input gradient | 验证 | [执行摘要](#execution-guide-docs-source-image-process-mdx-cuda) | — |
+| AMD / ROCm | task:docs/source/image_process.mdx; scope: CPU 预处理后的显式设备交接尚未在该后端验证 / explicit device handoff after CPU preprocessing has not been verified on this backend; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor)；显式 CPU→目标设备交接及消费者完整输出、loss 与输入梯度 / explicit CPU-to-device handoff and complete consumer output, loss and input gradient | 未验证 | — | — |
+| Ascend | task:docs/source/image_process.mdx; scope: CPU 预处理后的显式设备交接尚未在该后端验证 / explicit device handoff after CPU preprocessing has not been verified on this backend; declared_scope: PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor)；显式 CPU→目标设备交接及消费者完整输出、loss 与输入梯度 / explicit CPU-to-device handoff and complete consumer output, loss and input gradient | 未验证 | — | — |
 
 <a id="docs-source-image-dataset-mdx"></a>
 
@@ -1464,15 +1464,18 @@
 | upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
 | framework_source_commit | e9f936937565ecf5608eabaa86b82f91385fcd60 |
 | fallback_before | 0 |
-| fallback_after | — |
-| placement_scope | Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations |
+| fallback_after | 0 |
+| placement_scope | Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device |
 | scope | — |
 | selection | input: documented representative configuration |
-| assertions | checks: name: mapped schema; observed: ['pixel_values'], name: pixel_values class; observed: 'PIL.PngImagePlugin.PngImageFile', name: pixel_values size; observed: (100, 100), name: pixel_values mode; observed: 'RGB', name: mapped rows; observed: 3, name: cache reload size; observed: (100, 100), name: batch_size/writer_batch_size rows; observed: 3, name: augmented batch size; observed: 1, name: torchvision ToTensor pixel_values; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu; notes: —; optional_dependencies: torchvision: 2.11.0; reported: workflow: Dataset.map(batched, remove_columns, cache, batch_size/writer_batch_size), torchvision ColorJitter + ToTensor with set_transform |
+| assertions | checks: name: mapped schema; observed: ['pixel_values'], name: pixel_values class; observed: 'PIL.PngImagePlugin.PngImageFile', name: pixel_values size; observed: (100, 100), name: pixel_values mode; observed: 'RGB', name: mapped rows; observed: 3, name: cache reload size; observed: (100, 100), name: batch_size/writer_batch_size rows; observed: 3, name: augmented batch size; observed: 1, name: torchvision ToTensor pixel_values; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: augmented consumer input; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: augmented consumer output; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: augmented consumer values; observed: True, name: canonical ToTensor CPU output; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: canonical consumer input; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: canonical consumer output; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: canonical consumer loss; observed: owner: jittor.Var; shape: —; dtype: torch.float32; device: cpu, name: canonical consumer input gradient; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: consumer parameter count; observed: 0; notes: —; optional_dependencies: torchvision: 2.11.0; reported: workflow: Dataset.map(batched, remove_columns, cache, batch_size/writer_batch_size), torchvision ColorJitter + ToTensor with set_transform; explicit CPU-to-device handoff, full consumer output and input gradient; comparison_scope: deterministic ToTensor input and arithmetic consumer; stochastic ColorJitter checked within each runtime; atol: 1e-06; rtol: 1e-06 |
 | upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
 | setup_results |  |
-| command | /home/cgq/jittor-lab/worktrees/hf-ecosystem-migration/datasets/tools/run_guide_tasks.py --task docs/source/image_process.mdx --device cpu --evidence /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-image-process-mdx-cpu.json --record --optional-path /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/datasets-extras-overlay |
+| command | /home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r1/datasets/tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cpu --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-candidate-cpu-r2.json |
 | error | — |
+| validation_source | commit: 5e944688707820fa8dc2be01fbf00a790cbe8c7a; files: tools/run_guide_tasks.py: a222c8cc975d4b43c2770eef2ace9e88ab59ddf4f24129e7350480eb45a7bd39; tools/_runtime.py: c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef; tools/scenarios/__init__.py: 29b96ceae473f8809672863352a530c5e0150bb7962321f4b46503fe7a0089df; tools/scenarios/media.py: 0ca62094717b956ef627f9070ddc4aa0d8267b7b4339922ab8982b61346dff5b |
+| arrays | path: /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-candidate-cpu-r2.npz; sha256: 68c2de35883e8f359d9632823004ea400cd76ac3bf2be82f1101ef1299239b17; entries: cpu_pixels: shape: 3, 12, 16; dtype: float32; device_pixels: shape: 3, 12, 16; dtype: float32; consumer_output: shape: 3, 12, 16; dtype: float32; consumer_loss: shape: —; dtype: float32; consumer_input_gradient: shape: 3, 12, 16; dtype: float32 |
+| comparison | path: /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-comparison-cpu-r2.json; sha256: 59bc218180663be7195153a2b694561858dfb5847f8afe977119c03ad5905848; scope: Full deterministic ToTensor input, consumer output/loss and input gradient; stochastic ColorJitter checked within each runtime, no cross-runtime RNG equality claim; atol: 1e-06; rtol: 1e-06; candidate_evidence: /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-candidate-cpu-r2.json; candidate_evidence_sha256: d3e069ace6423cbdbcdedd7d5392493b4a85f39a185e5f0c3df3a8c43d3f5372 |
 
 原始选定节点：
 
@@ -2082,4 +2085,36 @@
 原始选定节点：
 
 
-Host 工具检查：44 项通过。
+<a id="execution-guide-docs-source-image-process-mdx-cuda"></a>
+
+### guide-docs-source-image-process-mdx-cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA A800 80GB PCIe |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions |  |
+| upstream_commit | 921c2a7c0c9494e86fd145e03f68d12fa4ef90a2 |
+| framework_source_commit | e9f936937565ecf5608eabaa86b82f91385fcd60 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device |
+| scope | — |
+| selection | input: documented representative configuration |
+| assertions | checks: name: mapped schema; observed: ['pixel_values'], name: pixel_values class; observed: 'PIL.PngImagePlugin.PngImageFile', name: pixel_values size; observed: (100, 100), name: pixel_values mode; observed: 'RGB', name: mapped rows; observed: 3, name: cache reload size; observed: (100, 100), name: batch_size/writer_batch_size rows; observed: 3, name: augmented batch size; observed: 1, name: torchvision ToTensor pixel_values; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: augmented consumer input; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cuda, name: augmented consumer output; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cuda, name: augmented consumer values; observed: True, name: canonical ToTensor CPU output; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cpu, name: canonical consumer input; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cuda, name: canonical consumer output; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cuda, name: canonical consumer loss; observed: owner: jittor.Var; shape: —; dtype: torch.float32; device: cuda, name: canonical consumer input gradient; observed: owner: jittor.Var; shape: 3, 12, 16; dtype: torch.float32; device: cuda, name: consumer parameter count; observed: 0; notes: —; optional_dependencies: torchvision: 2.11.0; reported: workflow: Dataset.map(batched, remove_columns, cache, batch_size/writer_batch_size), torchvision ColorJitter + ToTensor with set_transform; explicit CPU-to-device handoff, full consumer output and input gradient; comparison_scope: deterministic ToTensor input and arithmetic consumer; stochastic ColorJitter checked within each runtime; atol: 1e-06; rtol: 1e-06 |
+| upstream | version: 5.0.1; wheel_sha256: 9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4; payload_sha256: e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb |
+| setup_results |  |
+| command | /home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r1/datasets/tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cuda --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-candidate-cuda-r2.json |
+| error | — |
+| validation_source | commit: 5e944688707820fa8dc2be01fbf00a790cbe8c7a; files: tools/run_guide_tasks.py: a222c8cc975d4b43c2770eef2ace9e88ab59ddf4f24129e7350480eb45a7bd39; tools/_runtime.py: c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef; tools/scenarios/__init__.py: 29b96ceae473f8809672863352a530c5e0150bb7962321f4b46503fe7a0089df; tools/scenarios/media.py: 0ca62094717b956ef627f9070ddc4aa0d8267b7b4339922ab8982b61346dff5b |
+| arrays | path: /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-candidate-cuda-r2.npz; sha256: 1f183bb605866b9ec5638fe60a6b576c35c30a032bd225f9cec5292bbdd3c219; entries: cpu_pixels: shape: 3, 12, 16; dtype: float32; device_pixels: shape: 3, 12, 16; dtype: float32; consumer_output: shape: 3, 12, 16; dtype: float32; consumer_loss: shape: —; dtype: float32; consumer_input_gradient: shape: 3, 12, 16; dtype: float32 |
+| comparison | path: /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-comparison-cuda-r2.json; sha256: 85d0e3c13f3a6ddc57ddcef5662d5e917fc19e689c8dce32fb597b81808ff325; scope: Full deterministic ToTensor input, consumer output/loss and input gradient; stochastic ColorJitter checked within each runtime, no cross-runtime RNG equality claim; atol: 1e-06; rtol: 1e-06; candidate_evidence: /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/evidence/image-candidate-cuda-r2.json; candidate_evidence_sha256: 58d53d32122c3a7196af7efdf116ce6ac096e2c869ba1f0b30657d14eaceb5f2 |
+
+原始选定节点：
+
+
+Host 工具检查：59 项通过。

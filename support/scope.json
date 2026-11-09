@@ -1959,16 +1959,21 @@
           }
         },
         "cuda": {
-          "status": "blocked",
-          "scope": "Apply transforms section: torchvision 2.11.0 imports through the Jittor torch shim, but Compose(ColorJitter, ToTensor) and set_transform cannot run: ScenarioFailed: torchvision ToTensor pixel_values: tensor on cpu, run targets cuda"
+          "status": "supported",
+          "run_id": "guide-docs-source-image-process-mdx-cuda",
+          "selection": {
+            "workflow": "docs/source/image_process.mdx",
+            "input": "documented representative configuration",
+            "device": "cuda"
+          }
         },
         "rocm": {
-          "status": "not_applicable",
-          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
+          "status": "unverified",
+          "scope": "CPU 预处理后的显式设备交接尚未在该后端验证 / explicit device handoff after CPU preprocessing has not been verified on this backend"
         },
         "ascend": {
-          "status": "not_applicable",
-          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
+          "status": "unverified",
+          "scope": "CPU 预处理后的显式设备交接尚未在该后端验证 / explicit device handoff after CPU preprocessing has not been verified on this backend"
         }
       },
       "id": "task:docs/source/image_process.mdx",
@@ -1978,7 +1983,7 @@
       ],
       "official_title": "Process image data",
       "entry_kind": "official-guide",
-      "declared_scope": "PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor)"
+      "declared_scope": "PIL 映射与 torchvision Compose(ColorJitter, ToTensor) / PIL map and torchvision Compose(ColorJitter, ToTensor)；显式 CPU→目标设备交接及消费者完整输出、loss 与输入梯度 / explicit CPU-to-device handoff and complete consumer output, loss and input gradient"
     },
     {
       "backends": {
