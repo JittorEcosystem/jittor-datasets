@@ -47,4 +47,15 @@ python tools/support_matrix.py --update
 
 The CUDA comparison requires a single physical GPU UUID in `CUDA_VISIBLE_DEVICES`, with `CUDA_LAUNCH_BLOCKING` unset or `0`. Native guide runs cannot grant candidate support via `--record`; the comparison tool imports the candidate only after the full-array checks pass. Historical failures and blocked evidence retain their original paths and source identities.
 
+The complete format-guide protocol is fixed by `tools/guide_protocols.py` and `support/format-profile.json`. In addition to torch/numpy/pandas/arrow, set_format and reset, it executes the documented BERT tokenizer with_transform and actual pydub AMR set_transform decoding, 8-to-16 kHz resampling, channel splitting and float32 normalization. External `--asset-root` provides the complete official FFmpeg AMR sample and codec manifest. Tool, shared-library and input hashes are checked before and after execution; binaries and audio stay outside Git. Only codec child processes clear incompatible LD_PRELOAD; Python computation retains its loader policy.
+
+The selected inputs are two sentence pairs at a fixed BERT tokenizer revision (2 x 19 int64) and the complete 69,759 x 1 float32 audio. Tokenization stays on CPU before explicit transfer and integer GPU consumption. The audio comparison includes every decoded CPU value, device input, squared output, mean loss and all consumer input gradients. There are zero trainable parameters; integer tokens and host decoding carry no differentiation claim. Across 18 complete arrays, integers/data transfers must match exactly, floating consumer values use the predeclared atol=1e-6, rtol=1e-6, and zero patterns and finite values are checked. Installing or importing pydub alone does not complete this workflow.
+
+```bash
+# Run with independent native/Jittor interpreters and the locked ffmpeg/ffprobe on PATH.
+python tools/run_guide_tasks.py --backend torch --task 'docs/source/process.mdx#format' --device cuda --asset-root "$ASSETS" --evidence "$STATE/format-native.json"
+python tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx#format' --device cuda --asset-root "$ASSETS" --evidence "$STATE/format-candidate.json"
+python tools/compare_guide_arrays.py --reference "$STATE/format-native.json" --candidate "$STATE/format-candidate.json" --output "$STATE/format-comparison.json" --record
+```
+
 The [prior-framework evidence archive](../support/prior-framework-evidence.json) retains upstream main's additional Ascend records with their original core pins and results-file hash. They require a new run on the current pin before granting current-device acceptance.

@@ -22,7 +22,7 @@ class ScenarioFailed(AssertionError):
 
 
 class Context:
-    def __init__(self, device, workdir, backend="jittor"):
+    def __init__(self, device, workdir, backend="jittor", asset_root=None):
         if backend not in ("jittor", "torch"):
             raise ValueError("Unknown tensor backend: " + backend)
         self.device = device
@@ -32,6 +32,7 @@ class Context:
         self.notes = []
         self.optional_dependencies = {}
         self.arrays = {}
+        self.asset_root = Path(asset_root).resolve() if asset_root is not None else None
 
     # -- environment helpers -------------------------------------------------
     def note(self, text):
@@ -108,6 +109,27 @@ class Context:
         if name in self.arrays:
             raise ScenarioFailed("Duplicate captured array: " + name)
         self.arrays[name] = value.detach().cpu().numpy().copy()
+
+    def capture_array(self, name, value):
+        """Capture a complete numeric host/data array without granting device support."""
+        import numpy as np
+        if name in self.arrays:
+            raise ScenarioFailed("Duplicate captured array: " + name)
+        array = np.asarray(value)
+        if array.dtype.kind not in "biuf":
+            raise ScenarioFailed("Numeric array required: " + name)
+        self.arrays[name] = array.copy()
+
+    def asset(self, filename, sha256):
+        import hashlib
+        if self.asset_root is None:
+            raise ScenarioBlocked("This workflow requires --asset-root for its hash-locked input")
+        path = (self.asset_root / filename).resolve()
+        if self.asset_root not in path.parents or not path.is_file():
+            raise ScenarioBlocked("Missing external workflow asset: " + filename)
+        if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
+            raise ScenarioFailed("Workflow asset differs from the selected source: " + filename)
+        return path
 
 
 def _short(value, limit=240):

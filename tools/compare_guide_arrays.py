@@ -1,4 +1,4 @@
-"""Compare the complete image guide CPU/device boundary in independent runtimes."""
+"""Compare reviewed complete guide arrays in independent native/Jittor runtimes."""
 import argparse
 import hashlib
 import json
@@ -9,18 +9,18 @@ import numpy as np
 
 from provenance import ROOT, check_source, config
 from run_guide_tasks import record_success
+from guide_protocols import IMAGE, FORMAT, protocol, source_files, format_profile, ATOL, RTOL
 
 TASK = "docs/source/image_process.mdx"
 ARRAYS = {"cpu_pixels", "device_pixels", "consumer_output", "consumer_loss",
           "consumer_input_gradient"}
-ATOL = RTOL = 1e-6
 
 
 def load(path, backend):
     record = json.loads(path.read_text())
-    if (record.get("task"), record.get("backend"), record.get("outcome"),
-            record.get("exit_code")) != (TASK, backend, "passed", 0):
-        raise ValueError("Expected a successful image guide run for " + backend)
+    spec = protocol(record.get("task"))
+    if (record.get("backend"), record.get("outcome"), record.get("exit_code")) != (backend, "passed", 0):
+        raise ValueError("Expected a successful reviewed guide run for " + backend)
     if not record.get("device_acceptance"):
         raise ValueError("Missing real device acceptance")
     expected_owner = "jittor.Var" if backend == "jittor" else "native torch"
@@ -32,13 +32,24 @@ def load(path, backend):
     if record.get("upstream") != expected_upstream:
         raise ValueError("Upstream wheel payload differs from the pin")
     source = record.get("validation_source", {})
-    paths = {"tools/run_guide_tasks.py", "tools/_runtime.py", "tools/scenarios/__init__.py", "tools/scenarios/media.py"}
+    if source.get("schema_version", 1) == 1:
+        if record["task"] != IMAGE:
+            raise ValueError("Legacy source schema applies only to the original image protocol")
+        paths = {"tools/run_guide_tasks.py", "tools/_runtime.py", "tools/scenarios/__init__.py", "tools/scenarios/media.py"}
+    elif source["schema_version"] == 2:
+        paths = source_files(spec["scenario_file"], record["task"])
+    else:
+        raise ValueError("Unknown frozen source schema")
     if not source.get("commit") or set(source.get("files", {})) != paths:
         raise ValueError("Missing frozen validation source identity")
     for name, digest in source["files"].items():
         blob = subprocess.check_output(["git", "-C", str(ROOT), "show", source["commit"] + ":" + name])
         if hashlib.sha256(blob).hexdigest() != digest:
             raise ValueError("Validation tool differs from its frozen commit: " + name)
+    if source.get("schema_version") == 2:
+        for name in ('tools/compare_guide_arrays.py','tools/guide_protocols.py'):
+            if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != source['files'][name]:
+                raise ValueError("Comparison rules changed after guide execution: " + name)
     if backend == "jittor":
         if record.get("framework_commit") != config()["core_commit"]:
             raise ValueError("Candidate framework differs from the current pin")
@@ -51,23 +62,31 @@ def load(path, backend):
     if hashlib.sha256(arrays_path.read_bytes()).hexdigest() != record["arrays"]["sha256"]:
         raise ValueError("Array evidence changed after execution")
     with np.load(arrays_path, allow_pickle=False) as archive:
-        if set(archive.files) != ARRAYS:
-            raise ValueError("Missing or extra image boundary arrays")
+        if set(archive.files) != set(spec["arrays"]):
+            raise ValueError("Missing or extra guide boundary arrays")
         arrays = {key: archive[key] for key in archive.files}
     for name, array in arrays.items():
-        if array.shape != (() if name == "consumer_loss" else (3, 12, 16)) or array.dtype != np.float32:
-            raise ValueError("Array differs from the declared float32 image configuration: " + name)
+        entry = spec["arrays"][name]
+        if array.shape != tuple(entry["shape"]) or str(array.dtype) != entry["dtype"]:
+            raise ValueError("Array differs from the declared guide configuration: " + name)
     checks = record["assertions"]["checks"]
-    for name, device in (("canonical ToTensor CPU output", "cpu"),
-                         ("canonical consumer input", record["device"]),
-                         ("canonical consumer output", record["device"]),
-                         ("canonical consumer loss", record["device"]),
-                         ("canonical consumer input gradient", record["device"])):
+    for name, device in spec["placements"]:
+        device = record["device"] if device == "target" else device
         observed = [check["observed"] for check in checks if check["name"] == name]
         if len(observed) != 1 or observed[0].get("device") != device or observed[0].get("owner") != record["tensor_owner"]:
             raise ValueError("Missing or incorrect placement: " + name)
-    if not any(check == {"name": "consumer parameter count", "observed": "0"} for check in checks):
+    if not any(check == {"name": spec["parameter_check"], "observed": "0"} for check in checks):
         raise ValueError("The consumer's full parameter scope is not declared")
+    if record['task'] == FORMAT:
+        profile = format_profile()
+        reported = record['assertions'].get('reported', {})
+        expected_tokenizer = {key:profile['tokenizer'][key] for key in ('checkpoint','revision')}
+        if (reported.get('amr') != profile['amr'] or reported.get('codec_versions') != profile['codec']['versions']
+                or reported.get('tokenizer') != expected_tokenizer):
+            raise ValueError('Missing actual codec/tokenizer workflow identity')
+        if not any(check == {'name':'complete decoded audio','observed':repr(profile['amr']['decoded_sha256'])}
+                   for check in checks):
+            raise ValueError('Missing complete AMR decode assertion')
     return record, arrays
 
 
@@ -90,25 +109,26 @@ def compare(reference_path, candidate_path):
         if any(record["execution_environment"].get("CUDA_LAUNCH_BLOCKING") not in (None, "0")
                for record in (reference, candidate)):
             raise ValueError("This acceptance protocol requires normal asynchronous CUDA")
+    spec = protocol(candidate["task"])
     comparisons = {}
-    for name in sorted(ARRAYS):
+    for name in sorted(spec["arrays"]):
         a, b = left[name], right[name]
         if a.shape != b.shape or a.dtype != b.dtype or not np.isfinite(a).all() or not np.isfinite(b).all():
             raise ValueError("Shape/dtype/nonfinite mismatch: " + name)
-        if name == "cpu_pixels":
+        if spec["arrays"][name]["exact"]:
             np.testing.assert_array_equal(a, b, err_msg=name)
         else:
+            np.testing.assert_array_equal(a == 0, b == 0, err_msg=name + " zero pattern")
             np.testing.assert_allclose(a, b, atol=ATOL, rtol=RTOL, err_msg=name)
         comparisons[name] = {"shape": list(a.shape), "dtype": str(a.dtype),
                              "max_absolute_difference": float(np.max(np.abs(a - b)))}
-    return candidate, {"kind": "image-guide-boundary-comparison", "outcome": "passed",
+    return candidate, {"kind": "guide-boundary-comparison", "outcome": "passed", "task": candidate["task"],
         "device": candidate["device"], "atol": ATOL, "rtol": RTOL,
         "reference": str(reference_path), "candidate": str(candidate_path),
         "reference_sha256": hashlib.sha256(reference_path.read_bytes()).hexdigest(),
         "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
         "arrays": comparisons, "parameter_count": 0,
-        "scope": "Full deterministic ToTensor input, consumer output/loss and input gradient; "
-                 "stochastic ColorJitter checked within each runtime, no cross-runtime RNG equality claim"}
+        "scope": spec["scope"]}
 
 
 def main():

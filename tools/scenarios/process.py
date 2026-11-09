@@ -1,5 +1,5 @@
 """Official "Process" guide scenarios: reorder/split, map, columns, concatenate, format, save/export."""
-from . import scenario
+from . import scenario, ScenarioBlocked, ScenarioFailed
 
 PROCESS = "docs/source/process.mdx#"
 
@@ -216,40 +216,142 @@ def format_scenario(ctx):
     row = torch_dataset[0]
     ctx.equal("string stays python", row["text"], "foo")
     ctx.tensor(row["tokens"], "single torch token tensor", shape=(3,))
+    ctx.capture("torch_single", row["tokens"])
     batch = torch_dataset[:2]
     ctx.tensor(batch["tokens"], "batched torch token tensor", shape=(2, 3))
+    ctx.capture("torch_batch", batch["tokens"])
 
     reset = torch_dataset.with_format(None)
     ctx.equal("format reset", reset.format["type"], None)
+    ctx.equal("reset token values", reset[:2]["tokens"], [[0, 1, 2], [3, 4, 5]])
 
     in_place = Dataset.from_dict({"tokens": [[0, 1, 2]]})
     in_place.set_format(type="torch")
     ctx.tensor(in_place[0]["tokens"], "set_format tensor", shape=(3,))
+    ctx.capture("torch_set", in_place[0]["tokens"])
     ctx.equal("set_format recorded", in_place.format["type"], "torch")
 
     numpy_rows = dataset.with_format("numpy")[:2]
     ctx.check("numpy batch", {name: np.asarray(value).shape for name, value in numpy_rows.items()})
+    ctx.capture_array("numpy_tokens", numpy_rows["tokens"])
+    ctx.equal("numpy text values", numpy_rows["text"].tolist(), ["foo", "bar"])
 
     pandas_batch = dataset.with_format("pandas")[:2]
     ctx.equal("pandas batch rows", len(pandas_batch), 2)
+    ctx.capture_array("pandas_tokens", np.stack(pandas_batch["tokens"].to_list()))
+    ctx.equal("pandas text values", pandas_batch["text"].tolist(), ["foo", "bar"])
     upper = dataset.with_format("pandas").map(
         lambda frame: frame.assign(upper_text=frame.text.str.upper()), batched=True)
     ctx.equal("pandas map upper", upper["upper_text"].tolist(), ["FOO", "BAR"])
 
     arrow_batch = dataset.with_format("arrow")[:2]
     ctx.check("arrow batch type", type(arrow_batch).__name__)
+    ctx.capture_array("arrow_tokens", np.asarray(arrow_batch["tokens"].to_pylist(), dtype=np.int64))
+    ctx.equal("arrow text values", arrow_batch["text"].to_pylist(), ["foo", "bar"])
 
-    import torch
+    import hashlib
+    import importlib.metadata as md
+    import json
+    from pathlib import Path
+    import shutil
+    import subprocess
+    from guide_protocols import format_profile
+    from provenance import inventory
 
-    def encode(batch):
-        return {"tokens": torch.tensor(batch["tokens"]), "text": batch["text"]}
+    profile = format_profile()
+    token_spec = profile["tokenizer"]
+    ctx.require("transformers", "official BERT tokenizer with_transform example")
+    import transformers
+    from transformers import AutoTokenizer
+    from huggingface_hub import try_to_load_from_cache
+    ctx.equal("tokenizer library version", md.version("transformers"), token_spec["transformers_version"])
+    tf_payload = hashlib.sha256(json.dumps(inventory(Path(transformers.__file__).parent), sort_keys=True).encode()).hexdigest()
+    ctx.equal("tokenizer library source", tf_payload, token_spec["transformers_payload_sha256"])
+    for name, expected in token_spec["files_sha256"].items():
+        cached = try_to_load_from_cache(token_spec["checkpoint"], name, revision=token_spec["revision"])
+        if not isinstance(cached, str) or not Path(cached).is_file():
+            raise ScenarioBlocked("Missing fixed tokenizer asset: " + name)
+        ctx.equal("tokenizer asset " + name, hashlib.sha256(Path(cached).read_bytes()).hexdigest(), expected)
+    tokenizer = AutoTokenizer.from_pretrained(token_spec["checkpoint"], revision=token_spec["revision"],
+                                              local_files_only=True)
+    ctx.equal("tokenizer class", type(tokenizer).__name__, token_spec["class"])
 
-    custom = dataset.with_transform(encode)
-    encoded = custom[0]
-    ctx.equal("custom transform text", encoded["text"], "foo")
-    ctx.tensor(encoded["tokens"], "custom transform tensor", shape=(3,))
-    try:
-        import pydub  # noqa: F401
-    except ImportError:
-        ctx.note("pydub Audio alternative decoding not exercised: pydub is not installed")
-    return {"workflow": "with_format torch/numpy/pandas/arrow, set_format, with_transform, tabular map"}
+    def encode(examples):
+        # Decoding/tokenization is host preprocessing even when the selected
+        # formatter consumer uses a CUDA default device.
+        with torch.device("cpu"):
+            return tokenizer(examples["sentence1"], examples["sentence2"], padding="longest",
+                             truncation=True, max_length=512, return_tensors="pt")
+
+    custom = Dataset.from_dict(token_spec["sentences"]).with_transform(encode)
+    encoded = custom[:2]
+    for key, shape in token_spec["tensor_shapes"].items():
+        ctx.tensor(encoded[key], "tokenizer cpu " + key, shape=shape, dtype="torch.int64", device="cpu")
+        ctx.capture("tokenizer_cpu_" + key, encoded[key])
+    placed = {key: value.to(ctx.device) for key, value in encoded.items()}
+    for key, shape in token_spec["tensor_shapes"].items():
+        ctx.tensor(placed[key], "tokenizer device " + key, shape=shape, dtype="torch.int64")
+        ctx.capture("tokenizer_device_" + key, placed[key])
+    token_output = (placed["input_ids"] * placed["attention_mask"]).sum(dim=-1)
+    ctx.tensor(token_output, "token consumer output", shape=(2,), dtype="torch.int64")
+    ctx.capture("token_consumer", token_output)
+
+    ctx.require("pydub", "official alternative AMR decoding with set_transform")
+    from pydub import AudioSegment
+    ctx.equal("pydub version", md.version("pydub"), profile["codec"]["pydub_version"])
+    codec_path = ctx.asset(profile["codec"]["manifest_file"], profile["codec"]["manifest_sha256"])
+    codec = json.loads(codec_path.read_text())
+
+    def verify_codec_files():
+        for name, expected in codec["files_sha256"].items():
+            if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
+                raise ScenarioFailed("Codec toolchain changed: " + Path(name).name)
+        ctx.check("verified codec toolchain files", len(codec["files_sha256"]))
+
+    verify_codec_files()
+    for name, expected in profile["codec"]["versions"].items():
+        executable = shutil.which(name)
+        if executable not in codec["files_sha256"]:
+            raise ScenarioBlocked("Select the hash-locked codec tool on PATH: " + name)
+        version = subprocess.check_output([executable, "-version"], text=True).splitlines()[0]
+        ctx.equal(name + " version", version, expected)
+    amr = ctx.asset(profile["amr"]["file"], profile["amr"]["sha256"])
+
+    def decode_audio_with_pydub(examples):
+        values = []
+        for path in examples["audio"]:
+            sound = AudioSegment.from_file(path)
+            ctx.equal("AMR original sampling rate", sound.frame_rate, profile["amr"]["original_sampling_rate"])
+            ctx.equal("AMR channel count", sound.channels, profile["amr"]["channels"])
+            if sound.frame_rate != profile["amr"]["sampling_rate"]:
+                sound = sound.set_frame_rate(profile["amr"]["sampling_rate"])
+            channel_samples = [channel.get_array_of_samples() for channel in sound.split_to_mono()]
+            samples = np.array(channel_samples).T.astype(np.float32)
+            samples /= np.iinfo(channel_samples[0].typecode).max
+            values.append(samples)
+        return {"audio": values}
+
+    audio_dataset = Dataset.from_dict({"audio": [str(amr)]})
+    audio_dataset.set_transform(decode_audio_with_pydub)
+    audio = audio_dataset[0]["audio"]
+    ctx.equal("decoded audio shape", list(audio.shape), profile["amr"]["output_shape"])
+    ctx.equal("decoded audio dtype", str(audio.dtype), "float32")
+    ctx.equal("complete decoded audio", hashlib.sha256(audio.tobytes()).hexdigest(), profile["amr"]["decoded_sha256"])
+    ctx.capture_array("audio_cpu_samples", audio)
+    consumer = torch.as_tensor(audio, dtype=torch.float32, device=ctx.device).detach().requires_grad_(True)
+    ctx.tensor(consumer, "audio consumer input", shape=audio.shape)
+    output = ctx.tensor(consumer.square(), "audio consumer output", shape=audio.shape)
+    loss = ctx.tensor(output.mean(), "audio consumer loss", shape=())
+    loss.backward()
+    ctx.tensor(consumer.grad, "audio consumer input gradient", shape=audio.shape)
+    for name, value in (("audio_device_samples", consumer), ("audio_consumer_output", output),
+                         ("audio_consumer_loss", loss), ("audio_consumer_input_gradient", consumer.grad)):
+        ctx.capture(name, value)
+    ctx.equal("format consumer parameter count", 0, 0)
+    verify_codec_files()
+    return {"workflow": "with_format torch/numpy/pandas/arrow, set_format, tabular map, actual BERT "
+                        "tokenizer with_transform and complete AMR decode/resample/normalization with set_transform",
+            "tokenizer": {"checkpoint": token_spec["checkpoint"], "revision": token_spec["revision"]},
+            "amr": profile["amr"], "codec_versions": profile["codec"]["versions"],
+            "gradient_scope": "all audio consumer input gradients; integer tokens and host codec not differentiated",
+            "atol": 1e-6, "rtol": 1e-6}
