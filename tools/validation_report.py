@@ -148,6 +148,7 @@ def validation(tasks,results,english,preface=''):
                 '| '+('Field | Recorded value' if english else '字段 | 记录值')+' |','|---|---|']
         counts=Counter(r.get('outcome') for r in run.get('reports',[]) if r.get('when')=='call')
         summary={'backend':run.get('backend'),'device':run.get('device'),'hardware':run.get('hardware'),'exit_code':run.get('exit_code'),'collected_nodes':len(set(run.get('collected',[]))),'call_results':dict(counts),'versions':run.get('versions') or {k:v for k,v in run.items() if k.endswith('_version')},'upstream_commit':run.get('upstream_commit'),'framework_source_commit':run.get('framework_source_commit',run.get('framework_commit')),'fallback_before':run.get('fallback_before'),'fallback_after':run.get('fallback_after'),'placement_scope':run.get('placement_scope'),'scope':run.get('scope'),'selection':run.get('selection'),'assertions':run.get('assertions'),'upstream':run.get('upstream'),'setup_results':dict(Counter(r.get('outcome') for r in run.get('reports',[]) if r.get('when')=='setup')),'command':run.get('command'),'error':run.get('error')}
+        summary.update({key:run[key] for key in ('validation_source','execution_environment','arrays','comparison') if key in run})
         for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
         lines+=['',('Original selected nodes:' if english else '原始选定节点：'),'']+['- `'+inline(node)+'`' for node in run.get('collected',[])]+['']
     host=results.get('host',{})

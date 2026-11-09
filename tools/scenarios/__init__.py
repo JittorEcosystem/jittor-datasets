@@ -22,12 +22,16 @@ class ScenarioFailed(AssertionError):
 
 
 class Context:
-    def __init__(self, device, workdir):
+    def __init__(self, device, workdir, backend="jittor"):
+        if backend not in ("jittor", "torch"):
+            raise ValueError("Unknown tensor backend: " + backend)
         self.device = device
+        self.backend = backend
         self.workdir = Path(workdir)
         self.checks = []
         self.notes = []
         self.optional_dependencies = {}
+        self.arrays = {}
 
     # -- environment helpers -------------------------------------------------
     def note(self, text):
@@ -61,18 +65,26 @@ class Context:
     def equal(self, name, observed, expected):
         return self.check(name, observed, expected)
 
-    def tensor(self, value, name="tensor", shape=None, dtype=None):
-        """Assert real Jittor ownership and explicit placement for a tensor value."""
-        import jittor as jt
+    def tensor(self, value, name="tensor", shape=None, dtype=None, device=None):
+        """Assert tensor ownership and the device of this workflow boundary."""
         import torch
+        import sys
 
         if not isinstance(value, torch.Tensor):
             raise ScenarioFailed(f"{name}: expected torch.Tensor, got {type(value).__name__}")
-        if not issubclass(torch.Tensor, jt.Var):
-            raise ScenarioFailed(f"{name}: torch.Tensor is not a Jittor Var")
-        if value.device.type != self.device:
+        if self.backend == "jittor":
+            import jittor as jt
+            if not isinstance(value, jt.Var):
+                raise ScenarioFailed(f"{name}: torch.Tensor is not a Jittor Var")
+            owner = "jittor.Var"
+        else:
+            if "jittor" in sys.modules or hasattr(torch, "_torch_compat_install_context"):
+                raise ScenarioFailed(f"{name}: native reference loaded Jittor")
+            owner = "native torch"
+        expected_device = self.device if device is None else device
+        if value.device.type != expected_device:
             raise ScenarioFailed(
-                f"{name}: tensor on {value.device.type}, run targets {self.device}"
+                f"{name}: tensor on {value.device.type}, boundary requires {expected_device}"
             )
         if shape is not None and tuple(value.shape) != tuple(shape):
             raise ScenarioFailed(f"{name}: shape {tuple(value.shape)} != {tuple(shape)}")
@@ -82,7 +94,7 @@ class Context:
             {
                 "name": name,
                 "observed": {
-                    "owner": "jittor.Var",
+                    "owner": owner,
                     "shape": list(value.shape),
                     "dtype": str(value.dtype),
                     "device": value.device.type,
@@ -90,6 +102,12 @@ class Context:
             }
         )
         return value
+
+    def capture(self, name, value):
+        """Keep complete observed arrays in external evidence, never in Git."""
+        if name in self.arrays:
+            raise ScenarioFailed("Duplicate captured array: " + name)
+        self.arrays[name] = value.detach().cpu().numpy().copy()
 
 
 def _short(value, limit=240):

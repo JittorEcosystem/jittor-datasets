@@ -9,10 +9,12 @@ is linked from ``support/scope.json`` and its execution summary is stored in
 reason instead of being counted as passing.
 """
 import argparse
+import hashlib
 import json
 import os
 import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -146,6 +148,7 @@ def record_blocked(task, device, reason):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", choices=("jittor", "torch"), default="jittor")
     parser.add_argument("--task", required=True, help="official task id, e.g. docs/source/process.mdx#map")
     parser.add_argument("--device", choices=("cpu", "cuda", "ascend"), default="cpu")
     parser.add_argument("--evidence", type=Path, required=True)
@@ -154,6 +157,8 @@ def main():
     parser.add_argument("--patched-framework", type=Path,
                         help="JSON manifest of the declared Jittor core patch installed in the venv")
     args = parser.parse_args()
+    if args.backend != "jittor" and (args.record or args.patched_framework):
+        parser.error("--record and --patched-framework apply only to the Jittor candidate")
 
     out = args.evidence.resolve()
     if ROOT == out or ROOT in out.parents:
@@ -172,39 +177,47 @@ def main():
     record = {
         "kind": "guide-task",
         "task": task,
-        "run_name": run_name(task, args.device),
-        "backend": "jittor",
+        "run_name": run_name(task, args.device) + ("-native" if args.backend == "torch" else ""),
+        "backend": args.backend,
         "device": args.device,
         "upstream_commit": lock["commit"],
         "upstream": installed(),
-        "framework_commit": config()["core_commit"],
+        "framework_commit": config()["core_commit"] if args.backend == "jittor" else None,
         "command": " ".join(shlex.quote(part) for part in sys.argv),
         "evidence": str(out),
         "endpoint": os.environ.get("HF_ENDPOINT"),
         "selection": {"input": "documented representative configuration"},
+        "execution_environment": {key: os.environ.get(key) for key in (
+            "CUDA_VISIBLE_DEVICES", "CUDA_LAUNCH_BLOCKING", "JT_BACKEND", "nvcc_path")},
+        "validation_source": {
+            "commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+            "files": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in (
+                "tools/run_guide_tasks.py", "tools/_runtime.py", "tools/scenarios/__init__.py",
+                "tools/scenarios/media.py")}},
     }
     code = 1
     work = tempfile.mkdtemp(prefix="guide-task-", dir=os.environ.get("TMPDIR"))
     try:
-        with runtime("jittor", args.device, verify_framework=patched is None) as (torch, identity):
+        with runtime(args.backend, args.device, verify_framework=patched is None) as (torch, identity):
             record.update(identity)
             # This runner is the reviewed acceptance protocol for guide tasks:
             # every tensor value is checked for Jittor ownership and the declared
             # device, and the runtime forbids backend fallback for the whole run.
             record["device_acceptance"] = True
             record["placement_scope"] = (
-                "Jittor Var ownership and declared device asserted for every tensor "
-                "value; remaining steps are host data operations")
+                "Tensor ownership and explicit per-boundary placement asserted; host "
+                "preprocessing stays on CPU and consumer tensors use the declared device")
             if patched:
                 record["framework_source"] = patched
                 record["framework_payload_sha256"] = patched["patch_sha256"]
-            context = scenarios.Context(torch_device(args.device), work)
+            context = scenarios.Context(torch_device(args.device), work, backend=args.backend)
             scenario = registry[task]
             record["scenario"] = f"{scenario.__module__}.{scenario.__name__}"
             result = scenario(context) or {}
             if args.device in ("cuda", "ascend") and not any(
                     check["name"] and isinstance(check["observed"], dict)
-                    and check["observed"].get("owner") == "jittor.Var"
+                    and check["observed"].get("owner") == record["tensor_owner"]
+                    and check["observed"].get("device") == torch_device(args.device)
                     for check in context.checks):
                 raise scenarios.ScenarioFailed(
                     "CUDA run asserted no tensor placement; run this data workflow on CPU")
@@ -214,7 +227,17 @@ def main():
                 "optional_dependencies": context.optional_dependencies,
                 "reported": result,
             }
+            if context.arrays:
+                import numpy as np
+                arrays_path = out.with_suffix(".npz")
+                with arrays_path.open("xb") as stream:
+                    np.savez(stream, **context.arrays)
+                record["arrays"] = {"path": str(arrays_path),
+                    "sha256": hashlib.sha256(arrays_path.read_bytes()).hexdigest(),
+                    "entries": {name: {"shape": list(array.shape), "dtype": str(array.dtype)}
+                                for name, array in context.arrays.items()}}
             code = 0
+        record.update(identity)
     except ScenarioBlocked as error:
         _cleanup(work)
         record.update(exit_code=2, outcome="blocked", error="ScenarioBlocked: " + str(error))
