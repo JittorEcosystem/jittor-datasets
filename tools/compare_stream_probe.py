@@ -4,6 +4,9 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
 from provenance import ROOT,check_source,installed
@@ -32,6 +35,12 @@ def load(path,backend):
         'consumer_parameters':0,'original_resolution':True,'worker_pool_closed':True}
     if any(row['reported'].get(key)!=value for key,value in expected.items()):
         raise ValueError('Incomplete real Food101 workflow')
+    from jittor_datasets.parquet_cleanup import ORIGINAL_SOURCE_SHA256,PATCHED_AST_SHA256
+    adapter=row['reported'].get('parquet_cleanup',{})
+    if (adapter.get('original_source_sha256')!=ORIGINAL_SOURCE_SHA256
+            or adapter.get('patched_ast_sha256')!=PATCHED_AST_SHA256
+            or adapter.get('versions')!={'datasets':'5.0.1','pyarrow':'26.0.0'}):
+        raise ValueError('Native/candidate must use the same guarded resource ownership fix')
     for name,pin in profile()['variants'].items():
         conversion=row['reported']['conversions'][name]
         if any(conversion[key]!=pin[key] for key in ('iterable_shards','max_buffer_input_shards')):

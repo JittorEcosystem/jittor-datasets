@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 import numpy as np
+from jittor_datasets.parquet_cleanup import parquet_stream_cleanup
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK = 'docs/source/stream.mdx#convert-from-a-dataset'
@@ -134,21 +135,29 @@ def execute(ctx):
     ctx.equal('complete train rows',len(dataset),75750)
     conversions={name:convert_variant(ctx,dataset,name,variant) for name,variant in pin['variants'].items()}
 
-    remote = load_dataset(pin['repository'],split='train',revision=pin['revision'],streaming=True).with_format('torch')
     labels,indices = [],[]
-    for index,item in enumerate(itertools.islice(remote,4)):
-        expected = pin['streamed_images'][index]
-        ctx.equal('streamed source label '+str(index),int(item['label'].item()),expected['label'])
-        labels.append(item['label'].reshape(1))
-        indices.append(torch.tensor([index],dtype=torch.int64,device='cpu'))
-        consume(ctx,'streamed_'+str(index).zfill(3),item['image'].unsqueeze(0),expected)
+    with parquet_stream_cleanup() as adapter:
+        remote = load_dataset(pin['repository'],split='train',revision=pin['revision'],streaming=True).with_format('torch')
+        iterator = iter(remote)
+        try:
+            for index,item in enumerate(itertools.islice(iterator,4)):
+                expected = pin['streamed_images'][index]
+                ctx.equal('streamed source label '+str(index),int(item['label'].item()),expected['label'])
+                labels.append(item['label'].reshape(1))
+                indices.append(torch.tensor([index],dtype=torch.int64,device='cpu'))
+                consume(ctx,'streamed_'+str(index).zfill(3),item['image'].unsqueeze(0),expected)
+        finally:
+            iterator.close()
+            del iterator,remote
+            gc.collect()
     ctx.equal('remote streamed image count',len(labels),4)
     integer_consumer(ctx,'streamed',labels,indices)
     ctx.equal('stream consumer parameter count',0,0)
     return {'repository':pin['repository'],'revision':pin['revision'],'train_rows':75750,
         'requested_source_shards':64,'shuffle_buffer':10000,'shuffle_seed':42,'num_workers':4,'batch_size':1,
         'selected_converted_images':128,'selected_streamed_images':4,'conversions':conversions,
-        'consumer_parameters':0,'original_resolution':True,'worker_pool_closed':True}
+        'consumer_parameters':0,'original_resolution':True,'worker_pool_closed':True,
+        'parquet_cleanup':adapter}
 
 
 def array_contract():

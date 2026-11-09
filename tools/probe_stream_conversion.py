@@ -9,6 +9,7 @@ import sys
 import traceback
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))  # Explicit source-development integration package.
 os.environ.setdefault('HF_HUB_DISABLE_XET','1')
 from provenance import check_source,installed
 from scenarios import Context
@@ -36,7 +37,8 @@ def main():
     if ROOT in args.output.resolve().parents:
         parser.error('Raw evidence must stay outside the checkout')
     files=('tools/probe_stream_conversion.py','tools/stream_conversion.py','tools/scenarios/__init__.py',
-           'tools/provenance.py','tools/compare_stream_probe.py','support/stream-profile.json')
+           'tools/provenance.py','tools/compare_stream_probe.py','support/stream-profile.json',
+           'jittor_datasets/__init__.py','jittor_datasets/parquet_cleanup.py')
     source=frozen(ROOT,files)
     pin=check_source()
     upstream=installed()
