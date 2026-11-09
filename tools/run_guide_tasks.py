@@ -25,6 +25,7 @@ from provenance import ROOT, check_source, config, installed, inventory  # noqa:
 from _runtime import runtime, torch_device  # noqa: E402
 import scenarios  # noqa: E402
 from scenarios import ScenarioBlocked  # noqa: E402
+from guide_protocols import source_files  # noqa: E402
 
 RESULTS = ROOT / "support/results.json"
 SCOPE = ROOT / "support/scope.json"
@@ -154,6 +155,7 @@ def main():
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--record", action="store_true", help="link a real outcome into support records")
     parser.add_argument("--optional-path", action="append", default=[], help="dependency overlay directory")
+    parser.add_argument("--asset-root", type=Path, help="external directory with the selected hash-locked inputs")
     parser.add_argument("--patched-framework", type=Path,
                         help="JSON manifest of the declared Jittor core patch installed in the venv")
     args = parser.parse_args()
@@ -173,6 +175,8 @@ def main():
     registry = scenarios.load_all()
     if task not in registry:
         raise ValueError("No executable scenario registered for " + task)
+    import inspect
+    scenario_file = Path(inspect.getsourcefile(registry[task])).resolve().relative_to(ROOT).as_posix()
 
     record = {
         "kind": "guide-task",
@@ -190,10 +194,10 @@ def main():
         "execution_environment": {key: os.environ.get(key) for key in (
             "CUDA_VISIBLE_DEVICES", "CUDA_LAUNCH_BLOCKING", "JT_BACKEND", "nvcc_path")},
         "validation_source": {
+            "schema_version": 2,
             "commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
-            "files": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in (
-                "tools/run_guide_tasks.py", "tools/_runtime.py", "tools/scenarios/__init__.py",
-                "tools/scenarios/media.py")}},
+            "files": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                      for name in sorted(source_files(scenario_file, task))}},
     }
     code = 1
     work = tempfile.mkdtemp(prefix="guide-task-", dir=os.environ.get("TMPDIR"))
@@ -210,7 +214,8 @@ def main():
             if patched:
                 record["framework_source"] = patched
                 record["framework_payload_sha256"] = patched["patch_sha256"]
-            context = scenarios.Context(torch_device(args.device), work, backend=args.backend)
+            context = scenarios.Context(torch_device(args.device), work, backend=args.backend,
+                                        asset_root=args.asset_root)
             scenario = registry[task]
             record["scenario"] = f"{scenario.__module__}.{scenario.__name__}"
             result = scenario(context) or {}

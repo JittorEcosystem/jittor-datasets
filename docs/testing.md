@@ -47,4 +47,15 @@ python tools/support_matrix.py --update
 
 上述 CUDA 对照要求 `CUDA_VISIBLE_DEVICES` 为单个真实 GPU UUID，且 `CUDA_LAUNCH_BLOCKING` 未设置或为 `0`。原生指南执行不允许直接使用 `--record` 授予候选支持；只有通过完整数组对照后，比较工具才导入对应的候选记录。历史失败和阻塞证据保留其原路径与原始源码身份。
 
+格式转换指南的完整数组协议由 `tools/guide_protocols.py` 和 `support/format-profile.json` 固定。除 torch/numpy/pandas/arrow 与 set_format/reset 外，实际执行教程中的 BERT tokenizer `with_transform`，以及 pydub 的 AMR `set_transform` 解码、8→16 kHz 重采样、声道拆分和 float32 归一化。外部 `--asset-root` 提供 FFmpeg 官方完整 AMR 样本及解码工具清单，执行前后核对工具、共享库和输入哈希；源码不包含二进制或音频。Codec 子进程单独清除不兼容的 `LD_PRELOAD`，Python 计算进程继续使用其原加载策略。
+
+代表配置为固定 BERT tokenizer 修订的两组句对（`2×19` int64），以及完整 69,759×1 float32 音频。分词保持 CPU 预处理，随后显式传输并执行整数 GPU 消费者；音频比较完整 CPU 解码值、设备输入、平方输出、mean loss 和全部消费者输入梯度。消费者没有可训练参数，整数 token 和主机解码不声明可微。18 组数组中整数和数据交接要求精确一致，浮点消费者使用运行前固定的 `atol=1e-6, rtol=1e-6`，同时核对零值模式和有限值。仅安装或导入 pydub 不能完成该任务。
+
+```bash
+# 在独立原生/Jittor 解释器中分别执行；两端均需 PATH 中的已锁定 ffmpeg/ffprobe。
+python tools/run_guide_tasks.py --backend torch --task 'docs/source/process.mdx#format' --device cuda --asset-root "$ASSETS" --evidence "$STATE/format-native.json"
+python tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx#format' --device cuda --asset-root "$ASSETS" --evidence "$STATE/format-candidate.json"
+python tools/compare_guide_arrays.py --reference "$STATE/format-native.json" --candidate "$STATE/format-candidate.json" --output "$STATE/format-comparison.json" --record
+```
+
 [旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。
