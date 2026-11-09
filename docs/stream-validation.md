@@ -56,3 +56,9 @@ python tools/compare_stream_probe.py \
 生产者须由外层进程监督，在解释器实际终止后生成同名 `.process.json`，其 `kind=supervised-process-exit`、`actual_exit_code=0`、`raw_sha256` 须匹配原始 JSON。交付保留监督脚本。内部 `outcome=passed` 或自行记录的 `exit_code=0` 不能替代正常进程退出。比较器核对两侧实际执行的共同工作流字节、上游版本、固定输入、全部数组、GPU UUID、fallback 与 reader 修复身份；各自入口和来源提交独立保留，不重写旧记录。CPU 同样执行配对比较。
 
 Host 契约覆盖版本、源码、嵌套 scope、异常回滚、外部所有权冲突、非零进程退出、缺失收据和被改写的原始记录。核心公共 DataLoader 的进程行为修复位于本地核心，未复制进本仓。普通 DataLoader 的新实现限定 fork 与 CPU 工作进程输出；StatefulDataLoader 仍保留其明确的线程路径，iterable checkpoint 仍限 `num_workers=0`。此配置不声明其他启动方式、多卡训练、性能或完整流式 masked-LM 训练通过。
+
+## 冻结执行记录
+
+[额外 profile 证据索引](../support/stream-evidence.json)保留 6 次生产者运行、4 次完整数组比较以及每个原始文件、数组归档和外层退出收据的 SHA256。源码与实际安装包均在 CPU/CUDA 通过 671 数组对照；平方输出及全部输入梯度精确一致，mean loss 最大差异为 `5.960464477539063e-8`，处于原定预算内。安装包来源提交为 `c118e69f9af4ffe276d2e4e795d58262077b754d`，使用真正 PyTorch 的独立原生参考。
+
+Host 契约 88 项通过。实际安装核心的进程契约在 CPU/CUDA 各 11 项通过，零 fallback；源码 CUDA core 层回归为 380 通过、10 跳过、2 预期失败，索引保留日志身份；此计数不代表全树完整通过。上述执行使用 NVIDIA A800 80GB PCIe。原始 abort 和未成功的修复尝试继续保留，未纳入通过证据。默认官方任务状态保持其原核心身份。
