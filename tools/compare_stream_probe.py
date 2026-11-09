@@ -12,6 +12,10 @@ import numpy as np
 from provenance import ROOT,check_source,installed
 from stream_conversion import TASK,array_contract,profile
 
+SHARED_EXECUTION_FILES = ('tools/stream_conversion.py','tools/scenarios/__init__.py',
+    'tools/provenance.py','support/stream-profile.json','jittor_datasets/__init__.py',
+    'jittor_datasets/parquet_cleanup.py')
+
 
 def load(path,backend):
     process_path=path.with_suffix('.process.json')
@@ -20,14 +24,28 @@ def load(path,backend):
             or process.get('raw_sha256')!=hashlib.sha256(path.read_bytes()).hexdigest()):
         raise ValueError('The numerical record requires a clean authoritative process exit')
     row=json.loads(path.read_text())
-    if (row['kind'],row['task'],row['backend'],row['outcome'],row['acceptance_import_allowed'])!=(
-            'development-source-guide-probe',TASK,backend,'passed',False):
+    if row['kind'] not in ('development-source-guide-probe','development-artifact-guide-probe') or (
+            row['task'],row['backend'],row['outcome'],row['acceptance_import_allowed'])!=(TASK,backend,'passed',False):
         raise ValueError('Wrong source probe identity')
     source=row['validation_source']
+    if not set(SHARED_EXECUTION_FILES).issubset(source['files']):
+        raise ValueError('Missing executed workload source identity')
     for name,digest in source['files'].items():
         blob=subprocess.check_output(['git','-C',str(ROOT),'show',source['commit']+':'+name])
-        if hashlib.sha256(blob).hexdigest()!=digest or hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:
+        if hashlib.sha256(blob).hexdigest()!=digest or (name in SHARED_EXECUTION_FILES and
+                hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest):
             raise ValueError('Validation source changed: '+name)
+    if row['kind']=='development-artifact-guide-probe':
+        identity=row['artifact_identity']
+        framework=json.loads((ROOT/'upstream/stream-framework.json').read_text())
+        if (identity['framework']['profile_sha256']!=hashlib.sha256((ROOT/'upstream/stream-framework.json').read_bytes()).hexdigest()
+                or identity['framework']['commit']!=framework['commit']
+                or row['core_source']['commit']!=framework['commit']
+                or identity['framework']['verified_files']!=len(framework['package_files'])):
+            raise ValueError('Installed experimental framework profile differs')
+        integration=identity['integration']
+        if hashlib.sha256(Path(integration['lock_path']).read_bytes()).hexdigest()!=integration['lock_sha256']:
+            raise ValueError('Installed integration artifact lock changed')
     if row['upstream_commit']!=check_source()['commit'] or row['upstream']!=installed():
         raise ValueError('Upstream differs from the pinned package')
     owner='jittor.Var' if backend=='jittor' else 'native torch'
@@ -75,7 +93,8 @@ def main():
     args=parser.parse_args()
     reference,left=load(args.reference,'torch')
     candidate,right=load(args.candidate,'jittor')
-    if (reference['device'],reference['validation_source'])!=(candidate['device'],candidate['validation_source']):
+    shared=lambda row:{name:row['validation_source']['files'][name] for name in SHARED_EXECUTION_FILES}
+    if reference['device']!=candidate['device'] or shared(reference)!=shared(candidate):
         raise ValueError('Independent runtimes used different sources/configurations')
     if candidate['device']=='cuda':
         selected=candidate['execution_environment']['CUDA_VISIBLE_DEVICES']
@@ -97,18 +116,23 @@ def main():
             np.testing.assert_allclose(a,b,atol=spec['atol'],rtol=spec['rtol'],err_msg=name)
         results[name]={'shape':list(a.shape),'dtype':str(a.dtype),
             'max_absolute_difference':float(np.max(np.abs(a.astype(np.float64)-b.astype(np.float64))))}
-    result={'kind':'source-development-comparison','outcome':'passed','device':candidate['device'],
+    artifact=candidate['kind']=='development-artifact-guide-probe'
+    result={'kind':'artifact-development-comparison' if artifact else 'source-development-comparison',
+        'outcome':'passed','device':candidate['device'],
         'task':TASK,'acceptance_import_allowed':False,'array_count':len(results),'arrays':results,
         'reference':str(args.reference),'reference_sha256':hashlib.sha256(args.reference.read_bytes()).hexdigest(),
         'candidate':str(args.candidate),'candidate_sha256':hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
         'core_source':candidate['core_source'],'atol':profile()['atol'],'rtol':profile()['rtol'],
-        'gradient_atol':profile()['gradient_atol'],'scope':'Source-development proof; no installed-wheel or support-table acceptance'}
+        'gradient_atol':profile()['gradient_atol'],
+        'candidate_artifact_identity':candidate.get('artifact_identity'),
+        'scope':'Installed extra profile; default pin unchanged, no support-table promotion' if artifact else
+                'Source-development proof; no installed-wheel or support-table acceptance'}
     with args.output.open('x') as stream:
         json.dump(result,stream,indent=2)
         stream.write('\n')
     print(json.dumps({'outcome':'passed','device':candidate['device'],'complete_arrays':len(results),
         'nonzero_differences':{key:value['max_absolute_difference'] for key,value in results.items()
-            if value['max_absolute_difference']},'installed_acceptance':False}),flush=True)
+            if value['max_absolute_difference']},'installed_extra_profile':artifact,'default_pin_acceptance':False}),flush=True)
 
 
 if __name__=='__main__':

@@ -71,3 +71,5 @@ python tools/compare_guide_arrays.py --reference "$STATE/interop-native.json" --
 ```
 
 The [prior-framework evidence archive](../support/prior-framework-evidence.json) retains upstream main's additional Ascend records with their original core pins and results-file hash. They require a new run on the current pin before granting current-device acceptance.
+
+See [streaming and conversion validation](stream-validation.en.md) for complete selected Food101 sharding, real worker processes, remote streaming and the independent installed-artifact profile. This extra profile retains its own core/evidence identity and does not enter the default support matrix.

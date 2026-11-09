@@ -71,3 +71,5 @@ python tools/compare_guide_arrays.py --reference "$STATE/interop-native.json" --
 ```
 
 [旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。
+
+Food101 的完整选定分片、真实工作进程、远程流及独立安装包 profile 见[流式与转换验证](stream-validation.md)。该额外 profile 保留自己的核心与证据身份，不导入默认支持表。
