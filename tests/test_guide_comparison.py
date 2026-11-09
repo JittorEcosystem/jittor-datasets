@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from compare_guide_arrays import ARRAYS, TASK, compare
 from provenance import check_source, config
-from guide_protocols import FORMAT, format_profile, protocol, source_files
+from guide_protocols import FORMAT, PYTORCH, format_profile, protocol, source_files
 
 
 def payload_hash(value):
@@ -53,10 +53,60 @@ def records(tmp_path, task=TASK):
             row['assertions']['reported'] = {'amr':profile['amr'], 'codec_versions':profile['codec']['versions'],
                 'tokenizer':{key:profile['tokenizer'][key] for key in ('checkpoint','revision')}}
             row['assertions']['checks'].append({'name':'complete decoded audio','observed':repr(profile['amr']['decoded_sha256'])})
+        if task == PYTORCH:
+            add_host_only_interop_fixture(tmp_path, row)
         path = tmp_path / (backend + ".json")
         path.write_text(json.dumps(row))
         paths.append(path)
     return paths
+
+
+def add_host_only_interop_fixture(tmp_path, row):
+    """Schema fixtures exercise rejection rules; these are never device evidence."""
+    path = Path(row['arrays']['path'])
+    with np.load(path) as data:
+        arrays = {key:data[key] for key in data.files}
+    for key,size in (('workers_host',10000),('stream_host',128)):
+        arrays[key] = np.arange(size,dtype=np.int64)
+    for phase in ('reference','restarted'):
+        arrays['resume_'+phase+'_future_host'] = np.arange(24,64,dtype=np.int64)
+    np.savez(path,**arrays)
+    row['arrays']['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+    native = row['backend']=='torch'
+    pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
+    digest = (pin['native_torchdata']['python_files']['torchdata/stateful_dataloader/stateful_dataloader.py']
+        if native else json.loads((ROOT/'upstream/framework.json').read_text())['package_files'][
+            'jittor/compat/torch/installers/data.py'])
+    identity = {'kind':'native torchdata' if native else 'jittor.compat.torch',
+                'source':'host-only protocol fixture','source_sha256':digest}
+    workers = {'parent_pid':100,'parent_thread':10,'requested_workers':2,'rows':10000,'batches':313,
+        'implementation':'processes' if native else 'threads',
+        'workers':[{'id':i,'pid':200+i if native else 100,'thread':11+i} for i in range(2)]}
+    if not native:
+        row['assertions']['notes'] = [pin['worker_contract']]
+    children = []
+    directory = tmp_path/row['backend']
+    directory.mkdir()
+    for index,phase in enumerate(('checkpoint','resume')):
+        archive = directory/(phase+'.npz')
+        np.savez(archive,**{key:arrays['resume_reference_'+key] for key in (
+            'future_host','future_input','future_output','future_loss','future_gradient')})
+        child = {key:deepcopy(row.get(key)) for key in ('backend','device','tensor_owner','framework_commit',
+            'framework_payload_sha256','validation_source','fallback_before','fallback_after','device_acceptance')}
+        child.update(phase=phase,outcome='passed',pid=300+index,
+            snapshot_sha256='a'*64,stateful_loader=identity,
+            arrays={'path':str(archive),'sha256':hashlib.sha256(archive.read_bytes()).hexdigest()},
+            execution_environment=row['execution_environment'],
+            checks=[{'name':'future '+name,'observed':{'device':device,'owner':row['tensor_owner']}}
+                for name,device in [('host input','cpu')]+[(name,'cuda') for name in (
+                    'device input','output','loss','input gradient')]])
+        raw = directory/(phase+'.json')
+        raw.write_text(json.dumps(child))
+        child.update(record_path=str(raw),record_sha256=hashlib.sha256(raw.read_bytes()).hexdigest())
+        children.append(child)
+    row['assertions']['reported'] = {'workers':workers,'stateful_loader':identity,
+        'resume':{'parent_pid':100,'children':children,'checkpoint_after_batches':3,
+                  'consumed_rows':24,'remaining_rows':40,'within_runtime_complete_future_exact':True}}
 
 
 def test_complete_protocol_fixture_is_compared(tmp_path):
@@ -151,3 +201,45 @@ def test_format_contract_rejects_incomplete_workflow_and_tiny_nonzero_gradient(t
     candidate.write_text(json.dumps(row))
     with pytest.raises((ValueError, AssertionError)):
         compare(reference, candidate)
+
+
+def test_complete_interop_schema_fixture_keeps_thread_limitation(tmp_path):
+    reference,candidate=records(tmp_path,task=PYTORCH)
+    _,result=compare(reference,candidate)
+    assert len(result['arrays'])==38
+    assert 'process-worker' in result['scope']
+
+
+@pytest.mark.parametrize('damage',('hidden_worker_gap','worker_process_claim','same_resume_process',
+    'initial_checkpoint','import_only_loader','changed_child','child_fallback','missing_gradient','incomplete_rows'))
+def test_interop_rejects_false_worker_or_resume_acceptance(tmp_path,damage):
+    reference,candidate=records(tmp_path,task=PYTORCH)
+    row=json.loads(candidate.read_text())
+    reported=row['assertions']['reported']
+    if damage=='hidden_worker_gap':
+        row['assertions']['notes']=[]
+    elif damage=='worker_process_claim':
+        reported['workers']['implementation']='processes'
+    elif damage=='same_resume_process':
+        reported['resume']['children'][1]['pid']=reported['resume']['children'][0]['pid']
+    elif damage=='initial_checkpoint':
+        reported['resume']['consumed_rows']=0
+    elif damage=='import_only_loader':
+        reported['stateful_loader']['source_sha256']='0'*64
+    elif damage=='changed_child':
+        reported['resume']['children'][1]['record_sha256']='0'*64
+    elif damage=='child_fallback':
+        reported['resume']['children'][1]['fallback_after']=1
+    else:
+        path=Path(row['arrays']['path'])
+        with np.load(path) as data:
+            arrays={key:data[key] for key in data.files}
+        if damage=='missing_gradient':
+            arrays.pop('resume_restarted_future_gradient')
+        else:
+            arrays['workers_host'][-1]=0
+        np.savez(path,**arrays)
+        row['arrays']['sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+    candidate.write_text(json.dumps(row))
+    with pytest.raises((ValueError,AssertionError)):
+        compare(reference,candidate)

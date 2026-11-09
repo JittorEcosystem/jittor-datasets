@@ -22,7 +22,7 @@ class ScenarioFailed(AssertionError):
 
 
 class Context:
-    def __init__(self, device, workdir, backend="jittor", asset_root=None):
+    def __init__(self, device, workdir, backend="jittor", asset_root=None, evidence_root=None):
         if backend not in ("jittor", "torch"):
             raise ValueError("Unknown tensor backend: " + backend)
         self.device = device
@@ -33,6 +33,7 @@ class Context:
         self.optional_dependencies = {}
         self.arrays = {}
         self.asset_root = Path(asset_root).resolve() if asset_root is not None else None
+        self.evidence_root = Path(evidence_root).resolve() if evidence_root is not None else None
 
     # -- environment helpers -------------------------------------------------
     def note(self, text):

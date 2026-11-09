@@ -215,7 +215,8 @@ def main():
                 record["framework_source"] = patched
                 record["framework_payload_sha256"] = patched["patch_sha256"]
             context = scenarios.Context(torch_device(args.device), work, backend=args.backend,
-                                        asset_root=args.asset_root)
+                                        asset_root=args.asset_root,
+                                        evidence_root=out.parent / (out.stem + '-children'))
             scenario = registry[task]
             record["scenario"] = f"{scenario.__module__}.{scenario.__name__}"
             result = scenario(context) or {}

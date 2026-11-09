@@ -9,11 +9,102 @@ import numpy as np
 
 from provenance import ROOT, check_source, config
 from run_guide_tasks import record_success
-from guide_protocols import IMAGE, FORMAT, protocol, source_files, format_profile, ATOL, RTOL
+from guide_protocols import IMAGE, FORMAT, PYTORCH, protocol, source_files, format_profile, ATOL, RTOL
 
 TASK = "docs/source/image_process.mdx"
 ARRAYS = {"cpu_pixels", "device_pixels", "consumer_output", "consumer_loss",
           "consumer_input_gradient"}
+
+
+def validate_interop(record, arrays):
+    """Continuation and worker scope need their own real, persistent child evidence."""
+    reported = record['assertions'].get('reported', {})
+    workers = reported.get('workers', {})
+    if any(workers.get(key) != value for key,value in
+           (('rows',10000),('batches',313),('requested_workers',2))):
+        raise ValueError('Missing complete disk worker workflow')
+    entries = workers.get('workers', [])
+    if len(entries) != 2 or sorted(item['id'] for item in entries) != [0,1]:
+        raise ValueError('Missing actual worker identities')
+    backend = record['backend']
+    if backend == 'torch':
+        if (workers.get('implementation') != 'processes' or len({item['pid'] for item in entries}) != 2
+                or any(item['pid'] == workers['parent_pid'] for item in entries)):
+            raise ValueError('Native reference did not run two worker processes')
+    else:
+        if (workers.get('implementation') != 'threads' or any(item['pid'] != workers['parent_pid']
+                or item['thread'] == workers['parent_thread'] for item in entries)):
+            raise ValueError('Compat worker implementation was not reported accurately')
+        pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
+        if pin['worker_contract'] not in record['assertions'].get('notes', []):
+            raise ValueError('Thread/process worker gap must remain a declared limitation')
+    loader = reported.get('stateful_loader', {})
+    if backend == 'torch':
+        pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
+        digest = pin['native_torchdata']['python_files']['torchdata/stateful_dataloader/stateful_dataloader.py']
+        kind = 'native torchdata'
+    else:
+        digest = json.loads((ROOT/'upstream/framework.json').read_text())['package_files'][
+            'jittor/compat/torch/installers/data.py']
+        kind = 'jittor.compat.torch'
+    if loader.get('kind') != kind or loader.get('source_sha256') != digest:
+        raise ValueError('StatefulDataLoader is not the identified functional implementation')
+    resume = reported.get('resume', {})
+    if any(resume.get(key) != value for key,value in
+           (('checkpoint_after_batches',3),('consumed_rows',24),('remaining_rows',40),
+            ('within_runtime_complete_future_exact',True))):
+        raise ValueError('Missing mid-epoch complete continuation evidence')
+    children = resume.get('children', [])
+    if len(children) != 2 or len({resume['parent_pid'],*(c['pid'] for c in children)}) != 3:
+        raise ValueError('Resume must use a separate fresh interpreter')
+    if children[0]['snapshot_sha256'] != children[1]['snapshot_sha256']:
+        raise ValueError('Fresh resume used a different checkpoint')
+    child_arrays = []
+    for phase, child in zip(('checkpoint','resume'),children):
+        if (child['phase'],child['outcome'],child['backend'],child['device']) != (
+                phase,'passed',backend,record['device']):
+            raise ValueError('Child runtime outcome/identity differs')
+        raw_path = Path(child['record_path'])
+        if hashlib.sha256(raw_path.read_bytes()).hexdigest() != child['record_sha256']:
+            raise ValueError('Persistent child evidence changed')
+        if json.loads(raw_path.read_text()) != {key:value for key,value in child.items()
+                                               if key not in ('record_path','record_sha256')}:
+            raise ValueError('Child evidence summary differs from its source')
+        if (child['validation_source']['files'] != record['validation_source']['files']
+                or child['stateful_loader'] != loader or child['tensor_owner'] != record['tensor_owner']
+                or child.get('framework_commit') != record.get('framework_commit')
+                or child.get('framework_payload_sha256') != record.get('framework_payload_sha256')
+                or not child.get('device_acceptance')):
+            raise ValueError('Fresh child source/runtime differs from the parent')
+        if backend == 'jittor' and (child.get('fallback_before') is None
+                or child.get('fallback_after') != child['fallback_before']):
+            raise ValueError('Fresh child did not prove zero fallback')
+        if record['device'] == 'cuda' and (child['execution_environment']['CUDA_VISIBLE_DEVICES'] !=
+                record['execution_environment']['CUDA_VISIBLE_DEVICES'] or
+                child['execution_environment']['CUDA_LAUNCH_BLOCKING'] not in (None,'0')):
+            raise ValueError('Fresh child GPU/asynchronous mode differs')
+        placements = [('future host input','cpu')] + [('future '+key,record['device'])
+            for key in ('device input','output','loss','input gradient')]
+        for name,device in placements:
+            observed = [item['observed'] for item in child['checks'] if item['name'] == name]
+            if len(observed)!=1 or observed[0]['device']!=device or observed[0]['owner']!=record['tensor_owner']:
+                raise ValueError('Fresh child is missing a real consumer placement: '+name)
+        path = Path(child['arrays']['path'])
+        if hashlib.sha256(path.read_bytes()).hexdigest() != child['arrays']['sha256']:
+            raise ValueError('Fresh child arrays changed')
+        with np.load(path,allow_pickle=False) as data:
+            values = {key:data[key] for key in data.files}
+        if set(values) != {'future_'+key for key in ('host','input','output','loss','gradient')}:
+            raise ValueError('Fresh child is missing complete data/gradient arrays')
+        child_arrays.append(values)
+        prefix = 'resume_'+('reference' if phase=='checkpoint' else 'restarted')+'_'
+        for key,value in values.items():
+            np.testing.assert_array_equal(value,arrays[prefix+key],err_msg='persisted child '+key)
+    for key in child_arrays[0]:
+        np.testing.assert_array_equal(child_arrays[0][key],child_arrays[1][key],err_msg='complete future '+key)
+    for name,size in (('workers_host',10000),('stream_host',128)):
+        np.testing.assert_array_equal(arrays[name],np.arange(size,dtype=np.int64))
+    np.testing.assert_array_equal(arrays['resume_reference_future_host'],np.arange(24,64,dtype=np.int64))
 
 
 def load(path, backend):
@@ -87,6 +178,8 @@ def load(path, backend):
         if not any(check == {'name':'complete decoded audio','observed':repr(profile['amr']['decoded_sha256'])}
                    for check in checks):
             raise ValueError('Missing complete AMR decode assertion')
+    if record['task'] == PYTORCH:
+        validate_interop(record, arrays)
     return record, arrays
 
 

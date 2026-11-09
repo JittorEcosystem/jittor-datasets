@@ -1,0 +1,47 @@
+{
+  "native_torchdata": {
+    "version": "0.11.0",
+    "wheel_url": "https://files.pythonhosted.org/packages/95/d4/af694ef718aedbe95a72760ab9ff7a6a7a44ace2d7f70c27bfeb67c5c503/torchdata-0.11.0-py3-none-any.whl",
+    "wheel_sha256": "52b940fbbe0e00fb21cabddf528449d1bec5bfb0d0823b7487b15f951658ee33",
+    "python_files": {
+      "torchdata/__init__.py": "21a12f0c7381d5faeab810b5027d1f1ded4ec912ade48a94272c50737ba7bb45",
+      "torchdata/version.py": "6ccaa6a195688e9167e38858c24fe1a1b0b1d7163cd3844dadb69ec8b01355c4",
+      "torchdata/stateful_dataloader/__init__.py": "630343e5173e6fad916fe77ff01a71713e26392159e1390b3cb9728c6ac5370b",
+      "torchdata/stateful_dataloader/sampler.py": "6dd9a2574f687ba80b4b4a562cca2a17d96676f5a92c096c1ff0770639536029",
+      "torchdata/stateful_dataloader/worker.py": "cf6e1328debfab6026f2b801ba24c07fddb063491902199e2c220039e8bb7314",
+      "torchdata/stateful_dataloader/stateful_dataloader.py": "426c3ef475481165f9a7d44238040f81de213a4e8ee58ad8fe734e52a2717830",
+      "torchdata/stateful_dataloader/stateful.py": "ab0d9bd98d3f7421e3a6e1a86adb120fb9a0ca6ae300eb7dc1189673f71ec918",
+      "torchdata/stateful_dataloader/incremental_state.py": "d918d027579562e07ca0ac90b0ac63b40fc8871e874929a93a535d9def1141b2",
+      "torchdata/nodes/base_node.py": "5c20473789fb1060d3670e8bec0e992b2723803862f8480ee67951b5f08e809e",
+      "torchdata/nodes/loader.py": "46a59054bd361d059ad0bd8e84c69f27f8cddb655bb699b4feca449c6d388a50",
+      "torchdata/nodes/types.py": "ed5bfc7f48d797302004d3e06732230d6d1881ae89cd5ce42333986e165196f5",
+      "torchdata/nodes/constants.py": "032c6e4a57a28275e90789ac1a869c952c028cd0eaa2bac474937649acda5629",
+      "torchdata/nodes/__init__.py": "d549040f2523196cbc7d3b8af9ce27633f7159b763593ce3676113a3085ddf59",
+      "torchdata/nodes/pin_memory.py": "941d47da8149a0edff8bab8ac6735ef08ae672fffc321ea364476489cd79687a",
+      "torchdata/nodes/_populate_queue.py": "6ac13e1346cbe722b3e7ead386c1c2cdc1e5008ae3bcfcf6983c446916d2f233",
+      "torchdata/nodes/adapters.py": "08199cce53bcacb2954824981c2ec692758a56b2b7549cca10c0c5ed3fa3e3b6",
+      "torchdata/nodes/_apply_udf.py": "248c286fce36c565b72fe46db4ccd4cc9e3f49360c2fae595d7fb97d0419ac74",
+      "torchdata/nodes/exception_wrapper.py": "18af8d49a5e957a91cbd65adfbefc5047daf4c78477b8005eb7fd62aeaeb0b44",
+      "torchdata/nodes/snapshot_store.py": "8b2aed1dba96d7add329449312980d77859106dd0a40861ec0eb1de5a3ae3c29",
+      "torchdata/nodes/prefetch.py": "f688264de8ef8570a2017e06c0eedbe6afa4f9e3c1f834d2dd63722d784b311e",
+      "torchdata/nodes/batch.py": "54de5f1cc1aa25a7a3938a8a378101fcd3f3241025a9b4e4fd4f43099827a7a0",
+      "torchdata/nodes/map.py": "906423fc0560f52fe80ae3e671e5c9f139f39e20451a2fbedb7bc8c2cd1aa302",
+      "torchdata/nodes/samplers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "torchdata/nodes/samplers/utils.py": "c63148a476a4c04443bfa8b303f6cb2e3b273c6f8444e10ff737116bf04db6db",
+      "torchdata/nodes/samplers/stop_criteria.py": "c6bbf96449c5447800b09951dfcd8624c5bb718f41521624c3afbb5c56610d43",
+      "torchdata/nodes/samplers/multi_node_weighted_sampler.py": "063ab73f21c440db914ac507477cb7e29749b45e81bb918623699d4253b78503"
+    }
+  },
+  "seed": 20261109,
+  "worker_count": 2,
+  "disk_rows": 10000,
+  "stream_rows": 128,
+  "stateful": {
+    "rows": 64,
+    "shards": 2,
+    "batch_size": 8,
+    "checkpoint_after_batches": 3,
+    "num_workers": 0
+  },
+  "worker_contract": "Official PyTorch workers are processes; current compat workers are threads. Observe identities explicitly, retain this gap and grant no process-worker equivalence."
+}
