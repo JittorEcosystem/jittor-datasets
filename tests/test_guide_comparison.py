@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import subprocess
 
 import numpy as np
 import pytest
@@ -26,6 +27,10 @@ def records(tmp_path):
         "upstream": {"version": config()["version"], "wheel_sha256": wheel["sha256"],
                      "payload_sha256": payload_hash(wheel["package_payload"])},
         "execution_environment": {"CUDA_VISIBLE_DEVICES": "GPU-host-protocol-fixture", "CUDA_LAUNCH_BLOCKING": "0"}}
+    commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    common["validation_source"] = {"commit": commit, "files": {
+        name: hashlib.sha256(subprocess.check_output(["git", "-C", str(ROOT), "show", commit + ":" + name])).hexdigest()
+        for name in ("tools/run_guide_tasks.py", "tools/_runtime.py", "tools/scenarios/__init__.py", "tools/scenarios/media.py")}}
     paths = []
     for backend, owner in (("torch", "native torch"), ("jittor", "jittor.Var")):
         arrays_path = tmp_path / (backend + ".npz")
@@ -55,7 +60,7 @@ def test_complete_protocol_fixture_is_compared(tmp_path):
 
 
 @pytest.mark.parametrize("damage", ("fallback", "no_fallback_end", "pin", "payload", "wheel", "owner",
-                                   "gpu", "synchronous", "failed", "placement", "missing_gradient", "array_hash"))
+                                   "gpu", "synchronous", "failed", "placement", "missing_gradient", "array_hash", "tool_source"))
 def test_damaged_evidence_is_rejected(tmp_path, damage):
     reference, candidate = records(tmp_path)
     row = json.loads(candidate.read_text())
@@ -81,8 +86,10 @@ def test_damaged_evidence_is_rejected(tmp_path, damage):
         row["assertions"]["checks"][1]["observed"]["device"] = "cpu"
     elif damage == "missing_gradient":
         row["assertions"]["checks"].pop(4)
-    else:
+    elif damage == "array_hash":
         row["arrays"]["sha256"] = "0" * 64
+    else:
+        row["validation_source"]["files"]["tools/scenarios/media.py"] = "0" * 64
     candidate.write_text(json.dumps(row))
     with pytest.raises(ValueError):
         compare(reference, candidate)

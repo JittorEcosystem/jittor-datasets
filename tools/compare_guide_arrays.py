@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 import numpy as np
 
@@ -30,6 +31,14 @@ def load(path, backend):
         "payload_sha256": hashlib.sha256(json.dumps(wheel["package_payload"], sort_keys=True).encode()).hexdigest()}
     if record.get("upstream") != expected_upstream:
         raise ValueError("Upstream wheel payload differs from the pin")
+    source = record.get("validation_source", {})
+    paths = {"tools/run_guide_tasks.py", "tools/_runtime.py", "tools/scenarios/__init__.py", "tools/scenarios/media.py"}
+    if not source.get("commit") or set(source.get("files", {})) != paths:
+        raise ValueError("Missing frozen validation source identity")
+    for name, digest in source["files"].items():
+        blob = subprocess.check_output(["git", "-C", str(ROOT), "show", source["commit"] + ":" + name])
+        if hashlib.sha256(blob).hexdigest() != digest:
+            raise ValueError("Validation tool differs from its frozen commit: " + name)
     if backend == "jittor":
         if record.get("framework_commit") != config()["core_commit"]:
             raise ValueError("Candidate framework differs from the current pin")
@@ -68,6 +77,8 @@ def compare(reference_path, candidate_path):
     for key in ("task", "device", "upstream_commit", "upstream"):
         if reference[key] != candidate[key]:
             raise ValueError("Candidate/reference identity mismatch: " + key)
+    if reference["validation_source"]["files"] != candidate["validation_source"]["files"]:
+        raise ValueError("Candidate and reference used different validation tool bytes")
     if reference["upstream_commit"] != check_source()["commit"]:
         raise ValueError("Upstream source differs from the pin")
     if candidate["device"] == "cuda":
