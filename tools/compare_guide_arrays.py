@@ -9,7 +9,7 @@ import numpy as np
 
 from provenance import ROOT, check_source, config
 from run_guide_tasks import record_success
-from guide_protocols import IMAGE, FORMAT, protocol, source_files, ATOL, RTOL
+from guide_protocols import IMAGE, FORMAT, protocol, source_files, format_profile, ATOL, RTOL
 
 TASK = "docs/source/image_process.mdx"
 ARRAYS = {"cpu_pixels", "device_pixels", "consumer_output", "consumer_loss",
@@ -77,6 +77,16 @@ def load(path, backend):
             raise ValueError("Missing or incorrect placement: " + name)
     if not any(check == {"name": spec["parameter_check"], "observed": "0"} for check in checks):
         raise ValueError("The consumer's full parameter scope is not declared")
+    if record['task'] == FORMAT:
+        profile = format_profile()
+        reported = record['assertions'].get('reported', {})
+        expected_tokenizer = {key:profile['tokenizer'][key] for key in ('checkpoint','revision')}
+        if (reported.get('amr') != profile['amr'] or reported.get('codec_versions') != profile['codec']['versions']
+                or reported.get('tokenizer') != expected_tokenizer):
+            raise ValueError('Missing actual codec/tokenizer workflow identity')
+        if not any(check == {'name':'complete decoded audio','observed':repr(profile['amr']['decoded_sha256'])}
+                   for check in checks):
+            raise ValueError('Missing complete AMR decode assertion')
     return record, arrays
 
 
