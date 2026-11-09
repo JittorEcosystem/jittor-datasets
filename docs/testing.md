@@ -32,3 +32,7 @@ JT_BACKEND=cpu JITTOR_TORCH_SHIM=1 python tools/run_upstream_tests.py \
 test 安装项固定离线配方的 NumPy 2.2.6、PyArrow 26.0.0、pandas 3.1.0 与 huggingface-hub 0.35.3。未安装 Polars 时，三个可选 Polars 提取器用例跳过。
 
 已记录的 CPU 配置：离线套件18项通过、3项可选 Polars 跳过；官方 Torch 格式化节点在原生 PyTorch 与 Jittor 各4项通过。本地2×2 int64格式化示例在两端均匹配固定期望值。
+
+框架重新固定后，安装依赖、源码锁和运行记录必须对应同一提交。历史证据保留在本仓先前 Git 提交中；当前支持页仅由当前验收规则接受的记录生成。纯数据或存储任务继续按实际工作流判断设备适用性。
+
+[旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。

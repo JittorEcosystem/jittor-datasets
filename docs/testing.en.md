@@ -32,3 +32,7 @@ JT_BACKEND=cpu JITTOR_TORCH_SHIM=1 python tools/run_upstream_tests.py \
 The test extra pins NumPy 2.2.6, PyArrow 26.0.0, pandas 3.1.0 and huggingface-hub 0.35.3 for the offline recipe. The three optional Polars extractor cases are skipped when Polars is absent.
 
 Recorded CPU configuration: the offline suite has 18 passes and 3 optional Polars skips; the official Torch formatter has 4 passes on each of native PyTorch and Jittor. The local 2×2 int64 formatting example matches the fixed expected values in both environments.
+
+After a framework re-pin, installation dependencies, source locks and execution records must identify the same revision. Historical evidence remains in prior Git revisions; current support pages are generated from records accepted by the current validation rules. Device applicability follows the actual data or storage workflow.
+
+The [prior-framework evidence archive](../support/prior-framework-evidence.json) retains upstream main's additional Ascend records with their original core pins and results-file hash. They require a new run on the current pin before granting current-device acceptance.
