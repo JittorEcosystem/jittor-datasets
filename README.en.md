@@ -7,7 +7,7 @@ Pinned **Datasets** integration, official tests and offline workloads for Jittor
 | Component | Version |
 |---|---|
 | Datasets | 5.0.1 / `921c2a7c0c9494e86fd145e03f68d12fa4ef90a2` |
-| Jittor / jittor-compat | 2.0.2 / `367faf24d102` (local integration) |
+| Jittor / jittor-compat | 2.0.2 / `e9f936937565` (local integration) |
 | Python | 3.11 |
 
 Official offline data/tokenization test results are in [validation](docs/validation.en.md). Tensor support for CPU/CUDA/ROCm/Ascend is maintained in [support](docs/support.en.md).

@@ -1,5 +1,5 @@
 {
-  "commit": "367faf24d1021b0192625b6d04f6de22ad89b409",
+  "commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
   "repository": "https://github.com/Jittor/jittor",
   "package_files": {
     "jittor/vmap.py": "e0debdda8ba41f0ff0e0adb669e57dd621d62571d59b210dd75f113799867f7c",
@@ -297,7 +297,7 @@
     "jittor/compat/torch/installers/tensor/ordering.py": "583b076fcb4bc7c783ebf548e7a5d9734ac12109ac9d0ed046a78be576134740",
     "jittor/compat/torch/installers/tensor/shape_api.py": "bbcebd12ce1a084b5ae752bd5fc161f549298d57755db418fb8976f8f9aa9e29",
     "jittor/compat/torch/installers/tensor/distributed.py": "2161f73744d606ca004cc360f531c35eee8756fec264d1050794585266003e94",
-    "jittor/compat/torch/installers/tensor/method_api.py": "e11dcfd324f9d6020ab7a6d5d8031938b50c929f2616495e6af3715cc9657ae4",
+    "jittor/compat/torch/installers/tensor/method_api.py": "70155018bd5ca7bb9a9be162bee35bffff71235e2062e4fa571567244adc5fb3",
     "jittor/compat/torch/installers/tensor/methods.py": "1b7b04c00169a34257ae3c5ad732c6b4ea352a374cee091dedcd3e3a7a165107",
     "jittor/compat/torch/installers/tensor/__init__.py": "ba38656fe5539f1133f2945f61692f559d130b3d983bd28e0d93f3f229b3ff32",
     "jittor/compat/torch/installers/tensor/reductions.py": "7c1d5443ac7f11cbf6440e4a575268141e278cfcc65257585c0e6247d732af2b",
