@@ -13,12 +13,12 @@ python tools/compare_benchmarks.py "$STATE/reference.json" "$STATE/candidate.jso
 
 ## CUDA 张量互操作：Jittor 与原生 PyTorch
 
-两个后端格式化同一份内存 Arrow 数据集，行顺序、dtype 与设备一致。数据集 32,768 行，包含 `input_ids`（int32，256）、`attention_mask`（int8，256）、`labels`（int64）与 `score`（float32），每行 1,292 字节（共 42.3 MB）。Jittor 为 2.0.2（`fead33fb`）；原生参考为 PyTorch 2.11.0+cu126 与 datasets 5.0.1。测量日期 2026-11-06，设备为 NVIDIA RTX 4090（CUDA）与 AMD EPYC 7763（CPU），8 个主机线程，预热 2 轮、测量 5 轮，每轮后同步；表中为中位数，冷启动单独保留在 JSON 中。每个工作负载都校验张量所有者、设备、dtype、shape 以及首行数值与源数组一致。
+两个后端格式化同一份内存 Arrow 数据集，行顺序、dtype 与设备一致。数据集 32,768 行，包含 `input_ids`（int32，256）、`attention_mask`（int8，256）、`labels`（int64）与 `score`（float32），每行 1,292 字节（共 42.3 MB）。Jittor 为 2.0.2（核心与 jittor-compat 均固定为 `0fa1e0a`）；原生参考为 PyTorch 2.11.0+cu126 与 datasets 5.0.1。测量日期 2026-11-09，设备为 NVIDIA RTX 4090（CUDA）与 AMD EPYC 7763（CPU），8 个主机线程，预热 2 轮、测量 5 轮，每轮后同步；表中为中位数，冷启动单独保留在 JSON 中。每个工作负载都校验张量所有者、设备、dtype、shape 以及首行数值与源数组一致。
 
 本页使用的比较模式：
 
 - **模式 A** —— 固定版本 Jittor 默认配置 vs 原生 PyTorch 默认配置（eager），不含候选补丁；Jittor 使用固定框架，原生关闭 TF32。这些行描述的是已发布框架。
-- **模式 B** —— 候选 jittor-compat 修复 vs 原生 PyTorch 默认配置（eager）。候选列**不是已发布的固定版本**，也不属于固定框架身份的证据。
+- **模式 B** —— 候选 jittor-compat 修复 vs 原生 PyTorch 默认配置（eager）。本次没有模式 B 行：原先的候选修复已进入固定版本，成为模式 A 结果。
 
 模式 A 的两个 DataLoader 都使用 `num_workers=0`，这是同条件比较设置。jittor-compat 出于计算图安全会串行化 `num_workers>0`（工作线程；批次构建 Var 时串行取数），因此给原生额外工作进程、而 Jittor 保持串行的比较并非同条件；本页不报告这种混合数字。下面的逐行差距因此是 `num_workers=0` 的同条件比较，而不是工作进程并行度的比较。
 
@@ -30,22 +30,23 @@ python tools/compare_benchmarks.py "$STATE/reference.json" "$STATE/candidate.jso
 
 | 模式 | 工作负载 | Jittor 行/秒 | PyTorch 行/秒 | Jittor MB/s | PyTorch MB/s | 比值 |
 |:---:|---|---:|---:|---:|---:|---:|
-| A | `format_full` | 260547 | 421926 | 337 | 545 | 1.62× |
-| A | `format_batches` | 282049 | 357813 | 364 | 462 | 1.27× |
-| A | `dataloader_host` | 2336 | 44397 | 3.0 | 57.4 | 19.0× |
-| A | `dataloader_device` | 2366 | 52786 | 3.1 | 68.2 | 22.3× |
-| A | `stream` | 252792 | 298837 | 327 | 386 | 1.18× |
+| A | `format_full` | 245530 | 403318 | 317 | 521 | 1.64× |
+| A | `format_batches` | 268201 | 309683 | 347 | 400 | 1.15× |
+| A | `dataloader_host` | 67978 | 45231 | 88 | 58 | 0.67× |
+| A | `dataloader_device` | 67862 | 50242 | 88 | 65 | 0.74× |
+| A | `dataloader_format_device` | 68481 | 49620 | 88 | 64 | 0.72× |
+| A | `stream` | 242569 | 215680 | 313 | 279 | 0.89× |
 
 ### CUDA（RTX 4090）
 
 | 模式 | 工作负载 | Jittor 行/秒 | PyTorch 行/秒 | Jittor MB/s | PyTorch MB/s | 比值 |
 |:---:|---|---:|---:|---:|---:|---:|
-| A | `format_full` | 275302 | 377646 | 356 | 488 | 1.37× |
-| A | `format_batches` | 215175 | 270584 | 278 | 350 | 1.26× |
-| A | `dataloader_host` | 2017 | 47355 | 2.6 | 61.2 | 23.5× |
-| A | `dataloader_device` | 2060 | 51391 | 2.7 | 66.4 | 24.9× |
-| A | `dataloader_format_device` | 抛出 `JittorError` | 49072 | — | 63.4 | — |
-| A | `stream` | 213213 | 241982 | 276 | 313 | 1.13× |
+| A | `format_full` | 304767 | 358183 | 394 | 463 | 1.18× |
+| A | `format_batches` | 251043 | 242898 | 324 | 314 | 0.97× |
+| A | `dataloader_host` | 67746 | 42880 | 88 | 55 | 0.63× |
+| A | `dataloader_device` | 66150 | 46691 | 85 | 60 | 0.71× |
+| A | `dataloader_format_device` | 65906 | 45556 | 85 | 59 | 0.69× |
+| A | `stream` | 225855 | 215862 | 292 | 279 | 0.96× |
 
 复现（每个后端在独立环境中运行；原生环境不得继承 `JITTOR_TORCH_SHIM`）：
 
@@ -57,24 +58,13 @@ python tools/benchmark_cuda.py --backend torch --device cuda --size 32768 --seq-
 python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda.json"
 ```
 
-### 候选兼容层修复：格式化数据集按列取批（模式 B；不是已发布固定版）
+### 已发布的候选兼容修复
 
-固定 pin `fead33f` 的 DataLoader 对 `with_format("torch")` 数据集逐行调用格式化器；该 pin 的 `default_collate` 还会在 CUDA 格式 DataLoader 上抛 device 错误。候选覆盖层使用集成分支 `e59354fa` 的 `compat/torch/installers/data.py`：声明 `_format_type == "torch"` 的数据集一次返回整个列批（`uyzhang/jittor` PR #25），并保留 PR #20 的 `default_placement=False` 拼批。本仓库仍固定在 `fead33f`，因此这些行属于模式 B；候选列不是已发布的固定版本。
-
-| 模式 | 工作负载 | 固定版 Jittor | 候选修复 | 同作业 PyTorch | 候选 vs 固定版 | 候选 vs PyTorch |
-|:---:|---|---:|---:|---:|---:|---:|
-| B | `dataloader_host` | 2,223 | 64,352 | 44,682 | 快 28.9× | 快 1.44× |
-| B | `dataloader_device` | 2,221 | 64,636 | 48,569 | 快 29.1× | 快 1.33× |
-| B | `dataloader_format_device` | 抛出 `JittorError` | 64,666 | 46,459 | 路径修复 | 快 1.39× |
-
-候选列为行/秒；固定版、候选与原生在同一作业内测量。`format_full`、`format_batches`、`stream` 未在本次候选作业重测，沿用上方模式 A 行。复现方式为原命令加 `--candidate-overlay "$STATE/overlay"`，覆盖层包含候选的 `jittor/compat/torch/installers/data.py`。下游 re-pin 到包含该修复的 head 后，这些行才会进入模式 A。
+`uyzhang/jittor` PR #25（格式化数据集按列取批）与 PR #20（CUDA 拼批放置）已进入固定集成头 `0fa1e0a`，因此原先的模式 B 候选行已经成为上表的模式 A 结果：`dataloader_host` 67.9k 行/秒、`dataloader_device` 67.9k、`dataloader_format_device` 68.5k（CPU）。工具仍保留 `--candidate-overlay` 供未来候选测量，本页不再把候选行作为已发布证据。
 
 ### 结果解读
 
-- **批量 Arrow 转张量路径基本持平。** 全表格式化、连续切片与流式管线多次运行都在 0.8–1.3× 之间；`stream` 会因主机调度噪声在约 0.8× 与 1.1× 之间双向波动。这些路径没有 CUDA 内核或拷贝劣势。
-- **模式 A 的 `DataLoader` 逐行路径在两端都使用 `num_workers=0` 时约慢 20–25×。** 一次有界的根因调查（2026-11-06）表明差距是结构性的，而不是单个包装函数慢：
-  - 原生 PyTorch DataLoader 会使用 `datasets` 的 `__getitems__`，一次格式化整个批次切片；compat 的 DataLoader 逐行调用 `dataset[i]`。直接移植 `__getitems__` 实测反而慢 9×（4.31 ms/样本 vs 0.47 ms），因为 `datasets` 会用 Jittor 逐行索引把整批张量拆开。
-  - compat 的 `torch.tensor(ndarray, dtype=...)` 在这里为 17–33 µs/样本，原生为 2.5–3.5 µs。为宿主 ndarray 增加一条窄快速路径可降到 10–16 µs，但它不到 360–470 µs/样本逐行格式化开销的 10%，因此未采用。
-  - Jittor 对 256 行做 `jt.stack` 拼批为 10.2 ms/批（40 µs/样本），原生为 0.35 ms（1.35 µs/样本）。
-  因此逐行差距只记录为根因，不声称为已修复；缩小它需要批量 DataLoader 取数加批量堆叠快速路径。
-- **固定版本 shim 不能直接迭代 CUDA 格式的 `DataLoader` 是一个正确性缺口，已由上游 `uyzhang/jittor` PR #20 修复（合并到集成分支头 `0125d95`，本仓库的 `fead33f` 固定版本不含该修复）。** `DataLoader(dataset.with_format("torch", device="cuda"))` 会在 jittor-compat 的 `default_collate` → `jt.concat` 中抛出 `JittorError: Expected all tensor inputs on the same backend and device for setitem`，而对同一批 CUDA 张量直接调用 `jt.stack` 可以成功。上表候选列给出修复后的路径；它仍慢于主机侧拼批加显式复制，也远慢于原生。
+- **DataLoader 修复已发布并反超原生。** 固定 pin `0fa1e0a` 的按列取批与拼批放置让 `dataloader_host`/`dataloader_device`/`dataloader_format_device` 从慢 19.0–24.9× 变为快 1.35–1.58×（比值 0.63–0.74）；CUDA 的 `dataloader_format_device` 也从异常变为可执行且快 1.45×。
+- **批量与流式路径基本持平或略快。** `format_batches` CUDA 0.97×、CPU 1.15×；`stream` CUDA 0.96×、CPU 0.89×。多次运行有约 ±10% 的主机调度噪声。
+- **`format_full` 仍偏慢。** CUDA 1.18×、CPU 1.64×，差距来自整表格式化时的张量构造与主机数据路径，而不是 CUDA 内核或拷贝。
+- **历史根因调查保留。** 旧 pin 的差距不是单个包装函数慢，而是逐行 `dataset[i]`、逐行 `torch.tensor` 与逐行 `jt.stack` 的叠加；本 pin 通过批量取数路径绕开了逐行格式化，而不是把这些单点做快。

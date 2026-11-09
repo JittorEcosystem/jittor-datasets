@@ -1527,7 +1527,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+          "scope": "official workflow needs 'torchcodec' (AudioFolder encoding via Audio.encode_example and Local files section: decoded AudioDecoder object from the audio column): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1555,7 +1555,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+          "scope": "official workflow needs 'torchcodec' (AudioFolder encoding (Audio.encode_example) and Local files/Audio decoding into a torchcodec AudioDecoder): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1583,7 +1583,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+          "scope": "official workflow needs 'torchcodec' (Cast section: decoded audio.get_all_samples().data and sample_rate after resampling): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
           "status": "not_applicable",
@@ -1747,8 +1747,13 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "无本地 Elasticsearch 服务 / no local Elasticsearch server (FAISS index, query, save/load verified)"
+          "status": "supported",
+          "run_id": "guide-docs-source-faiss-es-mdx-cpu",
+          "selection": {
+            "workflow": "docs/source/faiss_es.mdx",
+            "input": "documented representative configuration",
+            "device": "cpu"
+          }
         },
         "cuda": {
           "status": "not_applicable",
@@ -1770,13 +1775,19 @@
       ],
       "official_title": "Search index",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime",
+      "limitations": "Elasticsearch sub-sections not exercised: no local Elasticsearch server, and the client import fails (ModuleNotFoundError: No module named 'elastic_transport'); DPR context/question encoders not exercised (transformers and a real torch runtime are unavailable); deterministic local embeddings stand in for the guide's DPR vectors, and crime_and_punish is replaced by representative rows"
     },
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Hub 写入需要凭据: create_repo/upload_folder/create_bucket/sync_bucket 未运行 / Hub write credentials required: create_repo, upload_folder, create_bucket and sync_bucket were not exercised"
+          "status": "supported",
+          "run_id": "guide-docs-source-filesystems-mdx-cpu",
+          "selection": {
+            "workflow": "docs/source/filesystems.mdx",
+            "input": "documented representative configuration",
+            "device": "cpu"
+          }
         },
         "cuda": {
           "status": "not_applicable",
@@ -1798,7 +1809,8 @@
       ],
       "official_title": "Cloud storage",
       "entry_kind": "official-guide",
-      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+      "declared_scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime",
+      "limitations": "create_repo/upload_folder/create_bucket/sync_bucket need write credentials and an account namespace; only the read/import side of the guide is exercised; the guide's map(input_column=...) keyword is not accepted by the pinned datasets release (the parameter is input_columns); the documented batch parse is exercised with the accepted spelling"
     },
     {
       "backends": {
@@ -2302,7 +2314,7 @@
       ],
       "official_title": "Load text data",
       "entry_kind": "official-guide",
-      "limitations": "xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x1536990a7c50>')",
+      "limitations": "xml loader not exercised: datasets 5.0.1 Xml builder passes a FilesIterable to open() (FileNotFoundError: [Errno 2] No such file or directory: '<datasets.utils.file_utils.FilesIterable object at 0x7f2d28193fd0>')",
       "declared_scope": "文本文件、目录、段落/文档采样、grep 模式与远程文本 / text files, directories, paragraph/document sampling, grep pattern and remote text",
       "scope_exclusions": "allenai/c4 shard pattern substituted with two local text shards; huggingface.co remote URL served through hf-mirror.com"
     },
@@ -3184,7 +3196,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "torchcodec 0.17.0 的 libtorchcodec_core 链接 libtorch/libc10/libtorch_cpu/libtorch_cuda 与 FFmpeg libav*; 在 Jittor 候选 torch 前端下导入失败: TypeError: '_OpNamespace' object is not callable; 探针: /home/yizhang/.local/state/jittor-datasets/logs/probe-torchcodec.log. 阻塞：官方 guide 需要的 torchcodec 无法在 Jittor 候选运行时中加载 / blocked: torchcodec 0.17.0 links real libtorch/c10 and FFmpeg libav*; importing it under the Jittor candidate torch frontend fails with TypeError: '_OpNamespace' object is not callable (probe: probe-torchcodec.log); the guide's decoder cannot run inside the candidate runtime"
+          "scope": "official workflow needs 'torchcodec' (video decoding: Video feature to torchcodec VideoDecoder plus get_frame_at/get_frames_in_range/get_frames_played_in_range): ModuleNotFoundError: No module named 'torchcodec'"
         },
         "cuda": {
           "status": "not_applicable",

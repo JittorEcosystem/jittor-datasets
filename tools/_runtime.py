@@ -69,7 +69,7 @@ def runtime(backend,device='cpu',verify_framework=True):
     else:
         if device=='ascend':
             import torch_npu  # noqa: F401  registers the npu device backend
-        elif device!='cpu':raise ValueError('Native reference has no CUDA runtime here')
+        elif device not in ('cpu','cuda'):raise ValueError('Native reference supports cpu and cuda only')
         if device=='ascend' and not torch.npu.is_available():raise ValueError('Ascend requested but native torch_npu sees no device')
         if candidate or 'jittor' in sys.modules:raise ValueError('Reference is contaminated')
         if device=='cuda' and not torch.cuda.is_available():raise ValueError('Native reference has no CUDA runtime')

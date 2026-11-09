@@ -13,12 +13,12 @@ Timing covers completed eager Arrow/Rust host calls, excluding input creation. R
 
 ## CUDA tensor interop: Jittor versus native PyTorch
 
-Both backends format the same in-memory Arrow dataset with the same row order, dtypes and device. The dataset has 32,768 rows with `input_ids` (int32, 256), `attention_mask` (int8, 256), `labels` (int64) and `score` (float32), 1,292 bytes per row (42.3 MB). Jittor is 2.0.2 at `fead33fb`; the native reference is PyTorch 2.11.0+cu126 with datasets 5.0.1. Measured 2026-11-06 on an NVIDIA RTX 4090 (CUDA) and an AMD EPYC 7763 (CPU), 8 host threads, warmup 2 and 5 measured iterations, with a synchronize after every iteration; the median is reported and the cold start is kept separately in the JSON. Every workload checks tensor owner, device, dtype, shape and the first-row values against the source arrays.
+Both backends format the same in-memory Arrow dataset with the same row order, dtypes and device. The dataset has 32,768 rows with `input_ids` (int32, 256), `attention_mask` (int8, 256), `labels` (int64) and `score` (float32), 1,292 bytes per row (42.3 MB). Jittor is 2.0.2 with both the core and jittor-compat pinned at `0fa1e0a`; the native reference is PyTorch 2.11.0+cu126 with datasets 5.0.1. Measured 2026-11-09 on an NVIDIA RTX 4090 (CUDA) and an AMD EPYC 7763 (CPU), 8 host threads, warmup 2 and 5 measured iterations, with a synchronize after every iteration; the median is reported and the cold start is kept separately in the JSON. Every workload checks tensor owner, device, dtype, shape and the first-row values against the source arrays.
 
 Comparison modes used on this page:
 
 - **Mode A** - released-pin Jittor default vs native PyTorch default, eager, no candidate patch. Jittor uses its pinned framework; native disables TF32. These rows describe the released framework.
-- **Mode B** - candidate jittor-compat fix vs native PyTorch default, eager. The candidate column is **not the released pin** and is not covered by the pinned framework identity.
+- **Mode B** - candidate jittor-compat fix vs native PyTorch default, eager. There are no Mode B rows this time: the former candidate fix is part of the released pin and appears as Mode A results.
 
 Both DataLoaders in Mode A use `num_workers=0`; that is the like-for-like parity setting. jittor-compat serializes `num_workers>0` (worker threads, and serial fetching when a batch builds Vars) for graph-safety reasons, so a comparison that gave native extra worker processes while Jittor stayed serial would not be like-for-like; no such mixed number is reported. The per-row gap below is therefore the `num_workers=0` parity comparison, not a worker-parallelism comparison.
 
@@ -30,22 +30,23 @@ Ratio = Jittor median / PyTorch median; greater than 1 means Jittor is slower. T
 
 | Mode | Workload | Jittor samples/s | PyTorch samples/s | Jittor MB/s | PyTorch MB/s | Ratio |
 |:---:|---|---:|---:|---:|---:|---:|
-| A | `format_full` | 260547 | 421926 | 337 | 545 | 1.62× |
-| A | `format_batches` | 282049 | 357813 | 364 | 462 | 1.27× |
-| A | `dataloader_host` | 2336 | 44397 | 3.0 | 57.4 | 19.0× |
-| A | `dataloader_device` | 2366 | 52786 | 3.1 | 68.2 | 22.3× |
-| A | `stream` | 252792 | 298837 | 327 | 386 | 1.18× |
+| A | `format_full` | 245530 | 403318 | 317 | 521 | 1.64× |
+| A | `format_batches` | 268201 | 309683 | 347 | 400 | 1.15× |
+| A | `dataloader_host` | 67978 | 45231 | 88 | 58 | 0.67× |
+| A | `dataloader_device` | 67862 | 50242 | 88 | 65 | 0.74× |
+| A | `dataloader_format_device` | 68481 | 49620 | 88 | 64 | 0.72× |
+| A | `stream` | 242569 | 215680 | 313 | 279 | 0.89× |
 
 ### CUDA (RTX 4090)
 
 | Mode | Workload | Jittor samples/s | PyTorch samples/s | Jittor MB/s | PyTorch MB/s | Ratio |
 |:---:|---|---:|---:|---:|---:|---:|
-| A | `format_full` | 275302 | 377646 | 356 | 488 | 1.37× |
-| A | `format_batches` | 215175 | 270584 | 278 | 350 | 1.26× |
-| A | `dataloader_host` | 2017 | 47355 | 2.6 | 61.2 | 23.5× |
-| A | `dataloader_device` | 2060 | 51391 | 2.7 | 66.4 | 24.9× |
-| A | `dataloader_format_device` | raises `JittorError` | 49072 | — | 63.4 | — |
-| A | `stream` | 213213 | 241982 | 276 | 313 | 1.13× |
+| A | `format_full` | 304767 | 358183 | 394 | 463 | 1.18× |
+| A | `format_batches` | 251043 | 242898 | 324 | 314 | 0.97× |
+| A | `dataloader_host` | 67746 | 42880 | 88 | 55 | 0.63× |
+| A | `dataloader_device` | 66150 | 46691 | 85 | 60 | 0.71× |
+| A | `dataloader_format_device` | 65906 | 45556 | 85 | 59 | 0.69× |
+| A | `stream` | 225855 | 215862 | 292 | 279 | 0.96× |
 
 Reproduce (each backend in its own environment; the native environment must not inherit `JITTOR_TORCH_SHIM`):
 
@@ -57,24 +58,13 @@ python tools/benchmark_cuda.py --backend torch --device cuda --size 32768 --seq-
 python tools/compare_benchmarks.py "$STATE/jittor-cuda.json" "$STATE/native-cuda.json"
 ```
 
-### Candidate compat fix: formatted datasets fetched per column batch (Mode B; not the released pin)
+### Released candidate compat fix
 
-The pinned `fead33f` DataLoader formats every row of a `with_format("torch")` dataset separately; its `default_collate` also raises a device error for a CUDA-formatted loader. The candidate overlay uses `compat/torch/installers/data.py` from integration head `e59354fa`: a dataset whose `_format_type == "torch"` returns one whole column batch (`uyzhang/jittor` PR #25), keeping PR #20's `default_placement=False` collation. This repository remains pinned at `fead33f`, so these rows stay Mode B; the candidate column is not the released pin.
-
-| Mode | Workload | Pinned Jittor | Candidate | Native PyTorch (same job) | Candidate vs pinned | Candidate vs PyTorch |
-|:---:|---|---:|---:|---:|---:|---:|
-| B | `dataloader_host` | 2,223 | 64,352 | 44,682 | 28.9x faster | 1.44x faster |
-| B | `dataloader_device` | 2,221 | 64,636 | 48,569 | 29.1x faster | 1.33x faster |
-| B | `dataloader_format_device` | raises `JittorError` | 64,666 | 46,459 | path fixed | 1.39x faster |
-
-Candidate values are rows/s, measured with the pinned build, the candidate overlay and native PyTorch in one job. `format_full`, `format_batches` and `stream` were not re-measured in this candidate run and keep the Mode A rows above. Reproduce with the original command plus `--candidate-overlay "$STATE/overlay"` containing the candidate `jittor/compat/torch/installers/data.py`. These rows become Mode A after a downstream re-pin to a head containing the fix.
+`uyzhang/jittor` PR #25 (formatted datasets fetched as one column batch) and PR #20 (CUDA collation placement) are part of the pinned integration head `0fa1e0a`, so the former Mode B candidate rows are the Mode A results above: `dataloader_host` 67.9k rows/s, `dataloader_device` 67.9k and `dataloader_format_device` 68.5k on CPU. The harness keeps `--candidate-overlay` for future candidates; no candidate row is presented as released evidence here.
 
 ### Reading the numbers
 
-- **Bulk Arrow-to-tensor paths are at parity.** Full-table formatting, contiguous batch slicing and the streaming pipeline stay within 0.8–1.3× across runs; run-to-run scheduling noise moves `stream` between roughly 0.8× and 1.1× in either direction. There is no CUDA kernel or copy disadvantage on these paths.
-- **The Mode A `DataLoader` per-row path is about 20-25× slower with `num_workers=0` on both sides.** A bounded root-cause investigation (2026-11-06) shows the gap is structural rather than one slow wrapper:
-  - Native PyTorch's DataLoader finds `datasets`' `__getitems__` and formats the whole batch slice once; compat's DataLoader calls `dataset[i]` row by row. A literal `__getitems__` port was measured and is 9× *worse* under Jittor (4.31 ms/sample vs 0.47 ms), because `datasets` splits the formatted batch with per-row Jittor indexing.
-  - Compat `torch.tensor(ndarray, dtype=...)` costs 17-33 µs/sample here versus 2.5-3.5 µs native. A narrow fast path for host ndarrays cut that to 10-16 µs, but it is under 10% of the 360-470 µs/sample row-formatting cost, so it was not adopted.
-  - Jittor `jt.stack` collation of 256 rows costs 10.2 ms/batch (40 µs/sample) versus 0.35 ms (1.35 µs/sample) native.
-  The per-row gap is therefore documented, not claimed fixed; closing it needs a batched DataLoader fetch plus a batch-stack fast path.
-- **Direct CUDA-formatted `DataLoader` is a correctness gap in the pinned shim, fixed upstream by `uyzhang/jittor` PR #20 (merged into integration head `0125d95`, not in this repository's `fead33f` pin).** `DataLoader(dataset.with_format("torch", device="cuda"))` raised `JittorError: Expected all tensor inputs on the same backend and device for setitem` inside jittor-compat's `default_collate` → `jt.concat`, although `jt.stack` over the same CUDA tensors succeeded when called directly. The candidate table above shows the fixed path; it remains slower than host collation plus an explicit copy and far behind native.
+- **The DataLoader fix is released and now ahead of native.** With the `0fa1e0a` pin, fetching one column batch and collating on the inputs' device moves `dataloader_host`, `dataloader_device` and `dataloader_format_device` from 19.0-24.9x slower to 1.35-1.58x faster (ratios 0.63-0.74); the CUDA `dataloader_format_device` path also turns from an error into a working 1.45x-faster path.
+- **Batch and streaming paths are near parity or slightly ahead.** `format_batches` is 0.97x on CUDA and 1.15x on CPU; `stream` is 0.96x on CUDA and 0.89x on CPU. Host scheduling noise moves repeated runs by roughly ±10%.
+- **`format_full` remains slower.** 1.18x on CUDA and 1.64x on CPU; the gap is table-wide tensor construction and the host data path, not a CUDA kernel or copy disadvantage.
+- **The earlier root-cause survey stands as history.** The old pin's gap was not one slow wrapper: it was per-row `dataset[i]`, per-row `torch.tensor` and per-row `jt.stack` together. The current pin bypasses per-row formatting through the batch fetch rather than making those single calls fast.
