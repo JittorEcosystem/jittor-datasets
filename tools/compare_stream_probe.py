@@ -27,18 +27,22 @@ def load(path,backend):
         raise ValueError('Tensor owner differs')
     if backend=='jittor' and (row['fallback_before']!=0 or row['fallback_after']!=0):
         raise ValueError('Source candidate fallback occurred')
-    expected={'train_rows':75750,'shards':64,'shuffle_buffer':10000,'shuffle_seed':42,'num_workers':4,
-        'batch_size':1,'selected_converted_images':64,'selected_streamed_images':4,
+    expected={'train_rows':75750,'requested_source_shards':64,'shuffle_buffer':10000,'shuffle_seed':42,'num_workers':4,
+        'batch_size':1,'selected_converted_images':128,'selected_streamed_images':4,
         'consumer_parameters':0,'original_resolution':True,'worker_pool_closed':True}
     if any(row['reported'].get(key)!=value for key,value in expected.items()):
         raise ValueError('Incomplete real Food101 workflow')
-    workers=row['reported']['workers']
-    if len(workers)!=64 or len({item['pid'] for item in workers})!=4:
-        raise ValueError('Missing four actual worker processes')
-    if any(item['owner']!=owner for item in workers):
-        raise ValueError('Worker tensor owner differs')
-    if backend=='jittor' and any(item['fallback_before']!=0 or item['fallback_after']!=0 for item in workers):
-        raise ValueError('Worker fallback occurred')
+    for name,pin in profile()['variants'].items():
+        conversion=row['reported']['conversions'][name]
+        if any(conversion[key]!=pin[key] for key in ('iterable_shards','max_buffer_input_shards')):
+            raise ValueError('Actual shuffle sharding configuration differs')
+        workers=conversion['workers']
+        if len(workers)!=64 or len({item['pid'] for item in workers})!=4:
+            raise ValueError('Missing four actual worker processes')
+        if any(item['owner']!=owner for item in workers):
+            raise ValueError('Worker tensor owner differs')
+        if backend=='jittor' and any(item['fallback_before']!=0 or item['fallback_after']!=0 for item in workers):
+            raise ValueError('Worker fallback occurred')
     archive=Path(row['arrays']['path'])
     if hashlib.sha256(archive.read_bytes()).hexdigest()!=row['arrays']['sha256']:
         raise ValueError('Array bytes changed')

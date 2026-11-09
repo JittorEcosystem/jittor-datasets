@@ -66,39 +66,37 @@ def integer_consumer(ctx,prefix,labels,indices):
         ctx.capture(prefix+'_'+suffix,value)
 
 
-def execute(ctx):
+def convert_variant(ctx,dataset,name,variant):
     import torch
-    from datasets import load_dataset,load_from_disk
     from torch.utils.data import DataLoader
-    pin = profile()
-    torch.set_default_device('cpu')
-    torch.manual_seed(20261109)
-    for name,digest in pin['arrow_files'].items():
-        ctx.asset(name,digest)
-    dataset = load_from_disk(str(ctx.asset_root/'food101-train-arrow'))
-    ctx.equal('complete train rows',len(dataset),75750)
-    stream = dataset.to_iterable_dataset(num_shards=64).shuffle(seed=42,buffer_size=10000)
-    ctx.equal('conversion shards',stream.num_shards,64)
-    stream = stream.with_format('torch',device='cpu')
+    prefix='converted_'+name
+    source = dataset.to_iterable_dataset(num_shards=64)
+    ctx.equal(prefix+' source shards',source.num_shards,64)
+    kwargs={'seed':42,'buffer_size':10000}
+    if name!='default':
+        kwargs['max_buffer_input_shards']=variant['max_buffer_input_shards']
+    stream = source.shuffle(**kwargs)
+    ctx.equal(prefix+' iterable shards',stream.num_shards,variant['iterable_shards'])
+    stream = stream.with_format('torch')
     loader = DataLoader(stream,num_workers=4,collate_fn=audited_collate)
     iterator = iter(loader)
     workers,labels,indices = [],[],[]
     try:
         for index,item in enumerate(itertools.islice(iterator,64)):
             batch = item['batch']
-            expected = pin['selected_images'][index]
-            ctx.equal('converted source row '+str(index),int(batch['_source_row'].item()),expected['source_row'])
-            ctx.equal('converted source label '+str(index),int(batch['label'].item()),expected['label'])
-            ctx.equal('converted worker '+str(index),item['worker'],expected['worker'])
-            ctx.equal('converted tensor owner '+str(index),item['owner'],
+            expected = variant['selected_images'][index]
+            ctx.equal(prefix+' source row '+str(index),int(batch['_source_row'].item()),expected['source_row'])
+            ctx.equal(prefix+' source label '+str(index),int(batch['label'].item()),expected['label'])
+            ctx.equal(prefix+' worker '+str(index),item['worker'],expected['worker'])
+            ctx.equal(prefix+' tensor owner '+str(index),item['owner'],
                       'jittor.Var' if ctx.backend=='jittor' else 'native torch')
             if ctx.backend=='jittor':
-                ctx.equal('converted worker fallback '+str(index),
+                ctx.equal(prefix+' worker fallback '+str(index),
                           [item['fallback_before'],item['fallback_after']],[0,0])
             workers.append({key:value for key,value in item.items() if key!='batch'})
             labels.append(batch['label'])
             indices.append(batch['_source_row'])
-            consume(ctx,'converted_'+str(index).zfill(3),batch['image'],expected)
+            consume(ctx,prefix+'_'+str(index).zfill(3),batch['image'],expected)
     finally:
         # A selected prefix leaves prefetched batches. Close the actual worker
         # pool explicitly in both implementations, then verify it has exited.
@@ -108,20 +106,35 @@ def execute(ctx):
             iterator._shutdown(force=True,wait=True)
         del iterator,loader
         gc.collect()
-    ctx.equal('selected converted image count',len(workers),64)
+    ctx.equal(prefix+' selected image count',len(workers),64)
     pids = {item['pid'] for item in workers}
-    ctx.equal('actual conversion worker process count',len(pids),4)
-    ctx.check('conversion workers are child processes',all(pid!=os.getpid() for pid in pids),True)
+    ctx.equal(prefix+' actual worker process count',len(pids),4)
+    ctx.check(prefix+' workers are child processes',all(pid!=os.getpid() for pid in pids),True)
     for pid in pids:
         try:
             os.kill(pid,0)
         except ProcessLookupError:
             continue
         raise AssertionError('Selected-prefix worker pool did not exit: '+str(pid))
-    integer_consumer(ctx,'converted',labels,indices)
-    ctx.capture_array('worker_ids',np.array([item['worker'] for item in workers],dtype=np.int64))
+    integer_consumer(ctx,prefix,labels,indices)
+    ctx.capture_array(prefix+'_worker_ids',np.array([item['worker'] for item in workers],dtype=np.int64))
+    return {'iterable_shards':variant['iterable_shards'],'max_buffer_input_shards':variant['max_buffer_input_shards'],
+            'workers':workers,'selected_images':64,'worker_pool_closed':True}
 
-    remote = load_dataset(pin['repository'],split='train',revision=pin['revision'],streaming=True).with_format('torch',device='cpu')
+
+def execute(ctx):
+    import torch
+    from datasets import load_dataset,load_from_disk
+    pin = profile()
+    torch.set_default_device('cpu')
+    torch.manual_seed(20261109)
+    for name,digest in pin['arrow_files'].items():
+        ctx.asset(name,digest)
+    dataset = load_from_disk(str(ctx.asset_root/'food101-train-arrow'))
+    ctx.equal('complete train rows',len(dataset),75750)
+    conversions={name:convert_variant(ctx,dataset,name,variant) for name,variant in pin['variants'].items()}
+
+    remote = load_dataset(pin['repository'],split='train',revision=pin['revision'],streaming=True).with_format('torch')
     labels,indices = [],[]
     for index,item in enumerate(itertools.islice(remote,4)):
         expected = pin['streamed_images'][index]
@@ -133,22 +146,25 @@ def execute(ctx):
     integer_consumer(ctx,'streamed',labels,indices)
     ctx.equal('stream consumer parameter count',0,0)
     return {'repository':pin['repository'],'revision':pin['revision'],'train_rows':75750,
-        'shards':64,'shuffle_buffer':10000,'shuffle_seed':42,'num_workers':4,'batch_size':1,
-        'selected_converted_images':64,'selected_streamed_images':4,'workers':workers,
+        'requested_source_shards':64,'shuffle_buffer':10000,'shuffle_seed':42,'num_workers':4,'batch_size':1,
+        'selected_converted_images':128,'selected_streamed_images':4,'conversions':conversions,
         'consumer_parameters':0,'original_resolution':True,'worker_pool_closed':True}
 
 
 def array_contract():
     pin = profile()
     entries = {}
-    for kind,key in (('converted','selected_images'),('streamed','streamed_images')):
-        for index,image in enumerate(pin[key]):
+    groups=[('converted_'+name,variant['selected_images']) for name,variant in pin['variants'].items()]
+    groups.append(('streamed',pin['streamed_images']))
+    for kind,images in groups:
+        for index,image in enumerate(images):
             prefix = kind+'_'+str(index).zfill(3)
             for suffix in ('raw','input','output','loss','gradient'):
                 entries[prefix+'_'+suffix] = {'shape':[] if suffix=='loss' else image['shape'],
                     'dtype':'uint8' if suffix=='raw' else 'float32','exact':suffix in ('raw','input'),
                     'atol':pin['gradient_atol'] if suffix=='gradient' else pin['atol'],'rtol':pin['rtol']}
         for suffix in ('labels','ids','label_consumer'):
-            entries[kind+'_'+suffix] = {'shape':[len(pin[key])],'dtype':'int64','exact':True}
-    entries['worker_ids'] = {'shape':[64],'dtype':'int64','exact':True}
+            entries[kind+'_'+suffix] = {'shape':[len(images)],'dtype':'int64','exact':True}
+    for name in pin['variants']:
+        entries['converted_'+name+'_worker_ids'] = {'shape':[64],'dtype':'int64','exact':True}
     return entries
