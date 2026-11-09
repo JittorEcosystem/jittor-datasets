@@ -178,9 +178,9 @@ def use_with_pytorch(ctx):
         worker_report['implementation']='processes'
     else:
         ctx.equal('compat worker process count',len({item[1] for item in workers}),1)
-        ctx.check('compat workers are background threads',all(
-            item[1]==os.getpid() and item[2]!=threading.get_ident() for item in workers),True)
-        worker_report['implementation']='threads'
+        ctx.check('compat formatted pipeline runs on the main thread',all(
+            item[1]==os.getpid() and item[2]==threading.get_ident() for item in workers),True)
+        worker_report['implementation']='serial-main-thread'
         ctx.note(profile()['worker_contract'])
     consume(ctx,'workers',complete)
 

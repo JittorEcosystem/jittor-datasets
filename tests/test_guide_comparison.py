@@ -80,8 +80,8 @@ def add_host_only_interop_fixture(tmp_path, row):
     identity = {'kind':'native torchdata' if native else 'jittor.compat.torch',
                 'source':'host-only protocol fixture','source_sha256':digest}
     workers = {'parent_pid':100,'parent_thread':10,'requested_workers':2,'rows':10000,'batches':313,
-        'implementation':'processes' if native else 'threads',
-        'workers':[{'id':i,'pid':200+i if native else 100,'thread':11+i} for i in range(2)]}
+        'implementation':'processes' if native else 'serial-main-thread',
+        'workers':[{'id':i,'pid':200+i if native else 100,'thread':11+i if native else 10} for i in range(2)]}
     if not native:
         row['assertions']['notes'] = [pin['worker_contract']]
     children = []
@@ -203,14 +203,14 @@ def test_format_contract_rejects_incomplete_workflow_and_tiny_nonzero_gradient(t
         compare(reference, candidate)
 
 
-def test_complete_interop_schema_fixture_keeps_thread_limitation(tmp_path):
+def test_complete_interop_schema_fixture_keeps_serial_worker_limitation(tmp_path):
     reference,candidate=records(tmp_path,task=PYTORCH)
     _,result=compare(reference,candidate)
     assert len(result['arrays'])==38
     assert 'process-worker' in result['scope']
 
 
-@pytest.mark.parametrize('damage',('hidden_worker_gap','worker_process_claim','same_resume_process',
+@pytest.mark.parametrize('damage',('hidden_worker_gap','worker_process_claim','background_thread_claim','same_resume_process',
     'initial_checkpoint','import_only_loader','changed_child','child_fallback','missing_gradient','incomplete_rows'))
 def test_interop_rejects_false_worker_or_resume_acceptance(tmp_path,damage):
     reference,candidate=records(tmp_path,task=PYTORCH)
@@ -220,6 +220,8 @@ def test_interop_rejects_false_worker_or_resume_acceptance(tmp_path,damage):
         row['assertions']['notes']=[]
     elif damage=='worker_process_claim':
         reported['workers']['implementation']='processes'
+    elif damage=='background_thread_claim':
+        reported['workers']['implementation']='threads'
     elif damage=='same_resume_process':
         reported['resume']['children'][1]['pid']=reported['resume']['children'][0]['pid']
     elif damage=='initial_checkpoint':

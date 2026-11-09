@@ -32,12 +32,12 @@ def validate_interop(record, arrays):
                 or any(item['pid'] == workers['parent_pid'] for item in entries)):
             raise ValueError('Native reference did not run two worker processes')
     else:
-        if (workers.get('implementation') != 'threads' or any(item['pid'] != workers['parent_pid']
-                or item['thread'] == workers['parent_thread'] for item in entries)):
+        if (workers.get('implementation') != 'serial-main-thread' or any(item['pid'] != workers['parent_pid']
+                or item['thread'] != workers['parent_thread'] for item in entries)):
             raise ValueError('Compat worker implementation was not reported accurately')
         pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
         if pin['worker_contract'] not in record['assertions'].get('notes', []):
-            raise ValueError('Thread/process worker gap must remain a declared limitation')
+            raise ValueError('Serial/process worker gap must remain a declared limitation')
     loader = reported.get('stateful_loader', {})
     if backend == 'torch':
         pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())

@@ -52,8 +52,9 @@ def protocol(task):
                 'scope':'Complete selected torch formats, all 16 paired loader rows, 10000 disk-worker rows, '
                         '128 iterable rows, host rank partition values, explicit device consumers and all input '
                         'gradients. Fresh-process StatefulDataLoader continuation after 24/64 rows with '
-                        'num_workers=0. Compat background threads do not establish official process-worker '
-                        'equivalence; no distributed training, performance, Hub upload or remote-stream claim.'}
+                        'num_workers=0. Compat formatted worker fetching runs serially on the main thread '
+                        'and does not establish official process-worker equivalence; no distributed training, '
+                        'performance, Hub upload or remote-stream claim.'}
     if task == IMAGE:
         entries = {name: {'shape': [] if name == 'consumer_loss' else [3,12,16],
                          'dtype': 'float32', 'exact': name == 'cpu_pixels'}

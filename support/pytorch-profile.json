@@ -43,5 +43,5 @@
     "checkpoint_after_batches": 3,
     "num_workers": 0
   },
-  "worker_contract": "Official PyTorch workers are processes; current compat workers are threads. Observe identities explicitly, retain this gap and grant no process-worker equivalence."
+  "worker_contract": "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence."
 }
