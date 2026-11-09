@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = 'docs/source/image_process.mdx'
 FORMAT = 'docs/source/process.mdx#format'
+PYTORCH = 'docs/source/use_with_pytorch.mdx'
 COMMON_SOURCE = {'tools/run_guide_tasks.py', 'tools/_runtime.py',
                  'tools/scenarios/__init__.py', 'tools/provenance.py', 'tools/guide_protocols.py',
                  'tools/compare_guide_arrays.py'}
@@ -15,6 +16,8 @@ def source_files(scenario_file, task):
     names = COMMON_SOURCE | {scenario_file}
     if task == FORMAT:
         names.add('support/format-profile.json')
+    if task == PYTORCH:
+        names |= {'support/pytorch-profile.json','tools/run_dataloader_resume.py'}
     return names
 
 
@@ -23,6 +26,35 @@ def format_profile():
 
 
 def protocol(task):
+    if task == PYTORCH:
+        shapes = {'format_row':[2], 'format_batch':[2,2], 'fixed':[2,2,2],
+                  'ragged_0_0':[2], 'ragged_0_1':[1], 'ragged_1_0':[3], 'ragged_1_1':[2],
+                  'array2d':[2,2,2], 'class_labels':[3], 'images':[2,3,12,16],
+                  'split_rank_0':[5], 'split_rank_1':[5]}
+        entries = {key:{'shape':shape,'dtype':'uint8' if key=='images' else 'int64','exact':True}
+                   for key,shape in shapes.items()}
+        placements = [('explicit row','target'),('explicit batch','target')]
+        for name, size, host_dtype in (('loader',16,'float32'),('workers',10000,'int64'),('stream',128,'int64')):
+            entries[name+'_host'] = {'shape':[size],'dtype':host_dtype,'exact':True}
+            placements.append((name+' host input','cpu'))
+            for suffix in ('input','output','loss','gradient'):
+                entries[name+'_'+suffix] = {'shape':[] if suffix=='loss' else [size],
+                    'dtype':'float32','exact':suffix=='input'}
+            placements += [(name+' '+suffix,'target') for suffix in ('device input','output','loss','input gradient')]
+        entries['loader_labels']={'shape':[16],'dtype':'int64','exact':True}
+        placements += [('loader host labels','cpu'),('loader device labels','target')]
+        for phase in ('reference','restarted'):
+            for suffix in ('host','input','output','loss','gradient'):
+                entries['resume_'+phase+'_future_'+suffix] = {'shape':[] if suffix=='loss' else [40],
+                    'dtype':'int64' if suffix=='host' else 'float32','exact':suffix in ('host','input')}
+        return {'scenario_file':'tools/scenarios/pytorch.py','arrays':entries,'placements':placements,
+                'parameter_check':'interop consumer parameter count',
+                'scope':'Complete selected torch formats, all 16 paired loader rows, 10000 disk-worker rows, '
+                        '128 iterable rows, host rank partition values, explicit device consumers and all input '
+                        'gradients. Fresh-process StatefulDataLoader continuation after 24/64 rows with '
+                        'num_workers=0. Compat formatted worker fetching runs serially on the main thread '
+                        'and does not establish official process-worker equivalence; no distributed training, '
+                        'performance, Hub upload or remote-stream claim.'}
     if task == IMAGE:
         entries = {name: {'shape': [] if name == 'consumer_loss' else [3,12,16],
                          'dtype': 'float32', 'exact': name == 'cpu_pixels'}

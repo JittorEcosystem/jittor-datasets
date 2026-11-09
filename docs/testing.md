@@ -58,4 +58,16 @@ python tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx
 python tools/compare_guide_arrays.py --reference "$STATE/format-native.json" --candidate "$STATE/format-candidate.json" --output "$STATE/format-comparison.json" --record
 ```
 
+PyTorch 互操作的代表配置由 `support/pytorch-profile.json` 固定。默认格式与 DataLoader 预处理保留 CPU 语义，显式 `with_format(device=...)` 和主进程消费者使用所选设备。对照保存全部格式张量、16 行数据/标签、10,000 行磁盘数据与 128 行 iterable 数据，以及完整消费者输出、mean loss 和输入梯度，共 38 组数组；消费者没有可训练参数。整数、主机输入和设备交接精确对齐，浮点消费者沿用 `atol=1e-6, rtol=1e-6`，并检查有限值与零值模式。
+
+多 worker 的验收同时记录真实 PID、线程 ID、逻辑 worker ID、313 个 batch 和全部 10,000 行。原生端运行两个子进程；当前兼容层在这条格式化管线创建 Jittor Var 时关闭后台取数，改在主线程串行执行。完整数据与消费者对照通过不能授予子进程 worker 语义或性能验收，这一缺口保留为“部分验证”的限制。rank 0/1 切分检查只验证分区 API，不授予分布式 CUDA 训练。
+
+恢复验证使用固定 64 行、2 个 shard、batch size 8、`num_workers=0`，在消费 24 行后保存真实 `StatefulDataLoader.state_dict()`。一个解释器保留连续参考，另起全新解释器加载保存状态；比较其余 40 行及全部消费者输出、loss 和输入梯度，同一后端要求精确一致。原生端固定真实 torchdata 0.11.0 的包字节，候选端识别框架所有的功能实现，拒绝仅导入占位模块。子进程 JSON/NPZ、日志与检查点持久保存在主证据旁，导入前检查来源、独立 PID、设备、零回退、哈希与完整未来轨迹。本配置没有验收多 worker iterable 恢复，不能外推该能力。
+
+```bash
+python tools/run_guide_tasks.py --backend torch --task docs/source/use_with_pytorch.mdx --device cuda --evidence "$STATE/interop-native.json"
+python tools/run_guide_tasks.py --backend jittor --task docs/source/use_with_pytorch.mdx --device cuda --evidence "$STATE/interop-candidate.json"
+python tools/compare_guide_arrays.py --reference "$STATE/interop-native.json" --candidate "$STATE/interop-candidate.json" --output "$STATE/interop-comparison.json" --record
+```
+
 [旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。
