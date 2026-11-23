@@ -1,0 +1,195 @@
+{
+  "kind": "extra-profile-evidence-index",
+  "created_utc": "2026-11-09T13:31:30.174638+00:00",
+  "task": "docs/source/stream.mdx#convert-from-a-dataset",
+  "default_pin_acceptance": false,
+  "default_core_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+  "extra_core_commit": "f287acdd77200d9cc1c721342409bfa1915ef1dd",
+  "integration_artifact_commit": "c118e69f9af4ffe276d2e4e795d58262077b754d",
+  "external_location": "Closing-batch delivery evidence directory; raw arrays and logs are outside this repository",
+  "producer_runs": [
+    {
+      "file": "food101-source-native-cpu-r3.json",
+      "sha256": "86de06fba840c7af2884373294f6f374f6992a0778b2e5caea0dcda098217fff",
+      "archive": "food101-source-native-cpu-r3.npz",
+      "archive_sha256": "b1109225504c4edd38c6bf5725780af2f7966f72bfd70f14f3fb0d38f2837a30",
+      "process_receipt": "food101-source-native-cpu-r3.process.json",
+      "process_receipt_sha256": "276a85841e9923c55487d7c8d0ae6d65f2f017eaa8a25b28ba6f6fc6bf7f39f5",
+      "actual_exit_code": 0,
+      "mode": "source-native",
+      "device": "cpu",
+      "arrays": 671,
+      "backend": "torch",
+      "validation_commit": "44b9a4db946e9bd64a8295d2bf374461f27f83bf",
+      "core_commit": null,
+      "fallback_before": null,
+      "fallback_after": null
+    },
+    {
+      "file": "food101-source-candidate-cpu-r3.json",
+      "sha256": "27d40981dc3e6d62ea9fc29d0cc6b194de77fdc141371bfd0ace54921cf3fa53",
+      "archive": "food101-source-candidate-cpu-r3.npz",
+      "archive_sha256": "a369180515d6f244ffe5b19bb4d6f7f06cdef0ea3e2e8b9fab48affaa2a8e84b",
+      "process_receipt": "food101-source-candidate-cpu-r3.process.json",
+      "process_receipt_sha256": "d4c1341d3d3ee450f16fb3105b80b7e7b2b62002b5368711216a058d6e298459",
+      "actual_exit_code": 0,
+      "mode": "source-candidate",
+      "device": "cpu",
+      "arrays": 671,
+      "backend": "jittor",
+      "validation_commit": "44b9a4db946e9bd64a8295d2bf374461f27f83bf",
+      "core_commit": "f287acdd77200d9cc1c721342409bfa1915ef1dd",
+      "fallback_before": 0,
+      "fallback_after": 0
+    },
+    {
+      "file": "food101-installed-cpu.json",
+      "sha256": "4e3a9af636b6c11c5250f3d82efb0f9554a721dcbcef37e3f536902a70086752",
+      "archive": "food101-installed-cpu.npz",
+      "archive_sha256": "a369180515d6f244ffe5b19bb4d6f7f06cdef0ea3e2e8b9fab48affaa2a8e84b",
+      "process_receipt": "food101-installed-cpu.process.json",
+      "process_receipt_sha256": "4bc26559bd549c9ae28d551b05eeb3249e01c4c91a34ea2cbf49b56e687d6659",
+      "actual_exit_code": 0,
+      "mode": "installed",
+      "device": "cpu",
+      "arrays": 671,
+      "backend": "jittor",
+      "validation_commit": "c118e69f9af4ffe276d2e4e795d58262077b754d",
+      "core_commit": "f287acdd77200d9cc1c721342409bfa1915ef1dd",
+      "fallback_before": 0,
+      "fallback_after": 0
+    },
+    {
+      "file": "food101-source-native-cuda-r3.json",
+      "sha256": "119d6f8573676e43705ed13d73388c2e6f8873dc4a210d673fd89f9fe37b94bf",
+      "archive": "food101-source-native-cuda-r3.npz",
+      "archive_sha256": "bb695e82241eb6327f127d78ffcd6d4ac2ee308fdf4eb5323caf2db7dcf3567f",
+      "process_receipt": "food101-source-native-cuda-r3.process.json",
+      "process_receipt_sha256": "2774780a98df5f73ff0d49938bfae42aa3fdc137c57183c1697dc926ecc7cd69",
+      "actual_exit_code": 0,
+      "mode": "source-native",
+      "device": "cuda",
+      "arrays": 671,
+      "backend": "torch",
+      "validation_commit": "44b9a4db946e9bd64a8295d2bf374461f27f83bf",
+      "core_commit": null,
+      "fallback_before": null,
+      "fallback_after": null
+    },
+    {
+      "file": "food101-source-candidate-cuda-r3.json",
+      "sha256": "6e44a5c2791dd0887f0a47beb115d2c5894fd68218b04faa775c44e73ec5e8b5",
+      "archive": "food101-source-candidate-cuda-r3.npz",
+      "archive_sha256": "4a603430f0945a548a0e80a8a9bd74507fd41a62a4d7b4580d54bc61bfa51e6f",
+      "process_receipt": "food101-source-candidate-cuda-r3.process.json",
+      "process_receipt_sha256": "f3925df267258bd339fb9463aae088dbe041a082844e27e10d191a007ff08a46",
+      "actual_exit_code": 0,
+      "mode": "source-candidate",
+      "device": "cuda",
+      "arrays": 671,
+      "backend": "jittor",
+      "validation_commit": "44b9a4db946e9bd64a8295d2bf374461f27f83bf",
+      "core_commit": "f287acdd77200d9cc1c721342409bfa1915ef1dd",
+      "fallback_before": 0,
+      "fallback_after": 0
+    },
+    {
+      "file": "food101-installed-cuda.json",
+      "sha256": "d5aa156a3bd5478fbccfa0c47905b3e9ae5359971dec837b2267a2638e6206de",
+      "archive": "food101-installed-cuda.npz",
+      "archive_sha256": "4a603430f0945a548a0e80a8a9bd74507fd41a62a4d7b4580d54bc61bfa51e6f",
+      "process_receipt": "food101-installed-cuda.process.json",
+      "process_receipt_sha256": "07271804e797da7c56c059714db28ce8467a6a1e349d39ae530ba5d71790b12d",
+      "actual_exit_code": 0,
+      "mode": "installed",
+      "device": "cuda",
+      "arrays": 671,
+      "backend": "jittor",
+      "validation_commit": "c118e69f9af4ffe276d2e4e795d58262077b754d",
+      "core_commit": "f287acdd77200d9cc1c721342409bfa1915ef1dd",
+      "fallback_before": 0,
+      "fallback_after": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "file": "food101-source-comparison-cpu-r3.json",
+      "sha256": "ca8a63befa5b620df1839a6a9afadda862420a9b84105a9fbbebb11bd59fd217",
+      "mode": "source",
+      "device": "cpu",
+      "arrays": 671,
+      "maximum_loss_difference": 5.960464477539063e-08,
+      "maximum_output_difference": 0.0,
+      "maximum_gradient_difference": 0.0
+    },
+    {
+      "file": "food101-installed-cpu-comparison.json",
+      "sha256": "37df8e625bdc1a623757f3772c30681b8128186ae9233fb10784499eb16f8c5b",
+      "mode": "installed",
+      "device": "cpu",
+      "arrays": 671,
+      "maximum_loss_difference": 5.960464477539063e-08,
+      "maximum_output_difference": 0.0,
+      "maximum_gradient_difference": 0.0
+    },
+    {
+      "file": "food101-source-comparison-cuda-r3.json",
+      "sha256": "d9133e17e8c0f175179cdfebe6369224a2bdfdb08f5ec70fe3b8bdc36ee214c3",
+      "mode": "source",
+      "device": "cuda",
+      "arrays": 671,
+      "maximum_loss_difference": 5.960464477539063e-08,
+      "maximum_output_difference": 0.0,
+      "maximum_gradient_difference": 0.0
+    },
+    {
+      "file": "food101-installed-cuda-comparison.json",
+      "sha256": "2f337cda94b6c948629a341f135afdd5d51dc7a001ed80781308e00d2b85c23f",
+      "mode": "installed",
+      "device": "cuda",
+      "arrays": 671,
+      "maximum_loss_difference": 5.960464477539063e-08,
+      "maximum_output_difference": 0.0,
+      "maximum_gradient_difference": 0.0
+    }
+  ],
+  "budgets": {
+    "atol": 1e-06,
+    "rtol": 1e-06,
+    "gradient_atol": 1e-09,
+    "raw_input_integer": "exact",
+    "zero_patterns": "exact"
+  },
+  "hardware": "NVIDIA A800 80GB PCIe",
+  "cuda_mode": "normal asynchronous CUDA_LAUNCH_BLOCKING=0",
+  "cpu_mode": "explicit use_cuda=0 scope in the CUDA-enabled candidate build",
+  "host": {
+    "passed": 88,
+    "log": "final-host-r1.log",
+    "log_sha256": "a8630e96206b03840938160f904d1660bc8d993eec98855876dc1c6de95bbae2"
+  },
+  "core_gate": {
+    "tier": "core",
+    "backend": "cuda",
+    "passed": 380,
+    "skipped": 10,
+    "xfailed": 2,
+    "log": "core-tier-cuda-r1.log",
+    "log_sha256": "d36be99092f0e446f7ee198b313c1cefc21644dc6d135199297112ccfff0a38e",
+    "whole_tree_acceptance": false
+  },
+  "installed_core_workers": {
+    "cpu_passed": 11,
+    "cuda_passed": 11,
+    "fallback": 0
+  },
+  "historical_failures_preserved": [
+    "Source native r2 wrote arrays but aborted during finalization; it is not an accepted reference",
+    "Explicit iterator close/GC, disabled prebuffer and widened old version guard did not repair the abort"
+  ],
+  "remaining_boundaries": [
+    "Core f287 is local only; default profile still e9, with no support-table promotion",
+    "Stateful iterable resume remains num_workers=0; ordinary worker outputs are CPU tensors and start method is fork",
+    "Complete streaming masked-LM training, other start methods, distributed execution and performance are outside this extra profile"
+  ]
+}

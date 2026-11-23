@@ -22,6 +22,7 @@
 |---|---|
 | 查询功能与芯片支持 | [支持范围](docs/support.md) |
 | 查看选择与执行证据 | [验证记录](docs/validation.md) |
+| Food101 额外验证 profile | [流式与转换验证](docs/stream-validation.md) |
 | 使用官方教程 | [官方教程](docs/upstream-guide.md) |
 | 维护与升级 | [开发维护](docs/development.md) |
 

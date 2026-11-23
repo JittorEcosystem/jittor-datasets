@@ -22,6 +22,7 @@ Official offline data/tokenization test results are in [validation](docs/validat
 |---|---|
 | Check task and hardware support | [Support](docs/support.en.md) |
 | Inspect selections and evidence | [Validation](docs/validation.en.md) |
+| Food101 extra validation profile | [Streaming and conversion](docs/stream-validation.en.md) |
 | Use official tutorials | [Upstream](docs/upstream-guide.en.md) |
 | Maintain and upgrade | [Development](docs/development.en.md) |
 

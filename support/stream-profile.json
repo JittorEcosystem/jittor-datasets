@@ -1,0 +1,1928 @@
+{
+  "repository": "ethz/food101",
+  "revision": "83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9",
+  "split": "train",
+  "dataset_rows": 75750,
+  "parquet_files": [
+    {
+      "file": "data/train-00000-of-00008.parquet",
+      "size": 489582959,
+      "sha256": "015e9a99c7d302efbd261b8015a27f61083d8efa6dcb495bffd296778ffd9d36"
+    },
+    {
+      "file": "data/train-00001-of-00008.parquet",
+      "size": 464225341,
+      "sha256": "22519893e937136db7a791e2815a63a4dbbdd8ba75bb4b8b37df83871ca3d2b1"
+    },
+    {
+      "file": "data/train-00002-of-00008.parquet",
+      "size": 472211726,
+      "sha256": "119cdf8ad024e8563f2bf60393b167aa9a18d1bbf4f9dc7227473a94db168d7a"
+    },
+    {
+      "file": "data/train-00003-of-00008.parquet",
+      "size": 463644865,
+      "sha256": "8fa54bb56be8b9b75aec29046d952947587f266b5ec54633a6e44c35c34fde22"
+    },
+    {
+      "file": "data/train-00004-of-00008.parquet",
+      "size": 475091267,
+      "sha256": "8f127dcc262bce811e8b690b5834fc7cb13f82461a1fe1650711623e86aa4a19"
+    },
+    {
+      "file": "data/train-00005-of-00008.parquet",
+      "size": 469875468,
+      "sha256": "6c02192cb6183ae554a97ecf7b3e7e25240c3a32e99a630343c430eabd859fcc"
+    },
+    {
+      "file": "data/train-00006-of-00008.parquet",
+      "size": 478240948,
+      "sha256": "e45129fa1cb069859df21467b68bab7e57fcb0d93c9cf36c7e4bc56d3cdddc0b"
+    },
+    {
+      "file": "data/train-00007-of-00008.parquet",
+      "size": 485648421,
+      "sha256": "44affd2f82062a2824093fb5675f0d753ebc5c72a983b6b4876837f3799441e5"
+    }
+  ],
+  "num_shards": 64,
+  "shuffle_seed": 42,
+  "shuffle_buffer": 10000,
+  "num_workers": 4,
+  "batch_size": 1,
+  "selected_batches": 64,
+  "input_policy": "Complete 75750-row train Dataset and requested64 source shards. Test both unmodified shuffle defaults (10 interleaved inputs,6 logical shards) and explicit max_buffer_input_shards=1 (64 logical shards). Compare every pixel/output/loss/input gradient of64 original-resolution emitted images per variant plus4 true Hub streaming images.",
+  "consumer": "float32 image normalized through common NumPy /255, squared on target device, full output/mean loss/input gradient; zero trainable parameters",
+  "atol": 1e-06,
+  "rtol": 1e-06,
+  "gradient_atol": 1e-09,
+  "arrow_files": {
+    "food101-train-arrow/data-00000-of-00008.arrow": "ec205016c09bb64cc5eff4ea763c229a6e83f8f1dfc7d4471487a7c3c91334f6",
+    "food101-train-arrow/data-00003-of-00008.arrow": "3e66c03c09a3340d6d73d1406d4f58ed259d56bf410cae0bf9aadd9df71afccd",
+    "food101-train-arrow/data-00005-of-00008.arrow": "16ca6b2c93b238babb09c2ff489577bedeccc8f081d2232a11b50dfe3a073aa8",
+    "food101-train-arrow/data-00006-of-00008.arrow": "efb7ac3dd2b5678e47fd013bef43e134074327073a7333854646994e1631752e",
+    "food101-train-arrow/data-00007-of-00008.arrow": "f2f249f1806f62a421e1e68b4259befea457c1d552f2710cca91d4d78fcbe9c3",
+    "food101-train-arrow/data-00002-of-00008.arrow": "9862d2f3335d1105b32a3e4cbc5c9a29915aab5ce4811e0008c1722c42b7276a",
+    "food101-train-arrow/data-00004-of-00008.arrow": "b1e96625fc78bff12285f3e6a0d8920591b4e5a219ea3f2609d8446a3eba92ae",
+    "food101-train-arrow/data-00001-of-00008.arrow": "20b4cb09b6a965fcc4fdf04177de6249edce2cdcf7fe3e8afa23b1291b9faa1e",
+    "food101-train-arrow/state.json": "67298432344b937f88c4b6d69e984341796cf31a60d5ed0f7d705a026e48517f",
+    "food101-train-arrow/dataset_info.json": "f37ee5ef72a84d46def5a0c5c1be86c184a10cc1b4e710fe524b26932b2e27f8"
+  },
+  "streamed_images": [
+    {
+      "source_row": 0,
+      "label": 6,
+      "shape": [
+        1,
+        3,
+        512,
+        384
+      ],
+      "dtype": "uint8",
+      "pixels_sha256": "4b6d8214a0f96a39deae5af672610e247884d06898f97b65fe3b2179c9fb98ed"
+    },
+    {
+      "source_row": 1,
+      "label": 6,
+      "shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "dtype": "uint8",
+      "pixels_sha256": "da79f632e7698fa025d7391a7f46c5e1f1ef8c288feee196211a557737ce4eb9"
+    },
+    {
+      "source_row": 2,
+      "label": 6,
+      "shape": [
+        1,
+        3,
+        383,
+        512
+      ],
+      "dtype": "uint8",
+      "pixels_sha256": "a84b2b3fddb0def9473ff257cfc13c8e1000bbfd31f950cbafa008f16be42b9f"
+    },
+    {
+      "source_row": 3,
+      "label": 6,
+      "shape": [
+        1,
+        3,
+        348,
+        512
+      ],
+      "dtype": "uint8",
+      "pixels_sha256": "eacd74268c1ba1f0401ea79cf775302f19ea1c34a43701e86d114400c3cba125"
+    }
+  ],
+  "source_note": "DatasetDict has no to_iterable_dataset in 5.0.1: select the real train Dataset explicitly. The complete train split was loaded from its pinned Hub revision and persisted without resizing, with an added source-row index. Native 5.0.1 groups shards in default shuffle; preserve this default and also test the explicit64-shard setting. Original native64-vs6 failure remains in logs.",
+  "variants": {
+    "default": {
+      "max_buffer_input_shards": 10,
+      "iterable_shards": 6,
+      "selected_images": [
+        {
+          "position": 0,
+          "source_row": 2560,
+          "label": 53,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "78d9922be48c8dc650e832d8fedf6c86f4eef815d3b9d6946616e050d792e0fa",
+          "worker": 0
+        },
+        {
+          "position": 1,
+          "source_row": 75292,
+          "label": 90,
+          "shape": [
+            1,
+            3,
+            512,
+            306
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "fde54e5bb3e2d85f7689b13655efc5acc4694482606554b7b4f45a82e3aa0656",
+          "worker": 1
+        },
+        {
+          "position": 2,
+          "source_row": 71478,
+          "label": 23,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "47a72ec993515a154ffd97a3c042d40ecf2b2c21f805a05b9b0a729b2d6d9fc1",
+          "worker": 2
+        },
+        {
+          "position": 3,
+          "source_row": 1899,
+          "label": 81,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "5ce8f0336a085ea29690b1ba5137a151e523431dc8820fe37eef3cea8ea67cef",
+          "worker": 3
+        },
+        {
+          "position": 4,
+          "source_row": 69150,
+          "label": 29,
+          "shape": [
+            1,
+            3,
+            512,
+            384
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "e112a837d973fb51208cc4b0a4f78ccb989e9596bdfb1868fc35b6933e4e4864",
+          "worker": 0
+        },
+        {
+          "position": 5,
+          "source_row": 50030,
+          "label": 89,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "f0f98a81cdebd4a6945c98cdbeece12347ee92ab5ac5c21bda62c2d71aabdc97",
+          "worker": 1
+        },
+        {
+          "position": 6,
+          "source_row": 52535,
+          "label": 61,
+          "shape": [
+            1,
+            3,
+            382,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "23d0358700759e4f4d5574fa8fb9ac2c17ee3288dc35811e59c3c0265153ae91",
+          "worker": 2
+        },
+        {
+          "position": 7,
+          "source_row": 24360,
+          "label": 70,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "59c2fc702a5576d339a7a7f230442677f3178a42465cf8e7ac0f3f32af5909c7",
+          "worker": 3
+        },
+        {
+          "position": 8,
+          "source_row": 19240,
+          "label": 98,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "60b353208d8f9b0361893b044d72989f817e162880b6da6e10986e4e838fb749",
+          "worker": 0
+        },
+        {
+          "position": 9,
+          "source_row": 25090,
+          "label": 16,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "372f42ab18d0c3debd54930023049b7187c95156075ec3cea5c0b2a63d90a4bc",
+          "worker": 1
+        },
+        {
+          "position": 10,
+          "source_row": 11213,
+          "label": 64,
+          "shape": [
+            1,
+            3,
+            512,
+            384
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "e93b3e6365b6fe3a7420cbb9d69c3b9ff5dcb6c4fc824fc13def05bb69994a3c",
+          "worker": 2
+        },
+        {
+          "position": 11,
+          "source_row": 24647,
+          "label": 70,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "b972591af9e6322878aba108906c0a8558751d433ed505450a78a167f99390fb",
+          "worker": 3
+        },
+        {
+          "position": 12,
+          "source_row": 53396,
+          "label": 33,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "7fa644a80a43ab27f0708bdb109cf84e79081aa958094b603a64f12fe1627319",
+          "worker": 0
+        },
+        {
+          "position": 13,
+          "source_row": 14878,
+          "label": 57,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "fc506e3e66bb198e9fd10b2f06ad50f49d76a916abceb7bd0068c7bcec146581",
+          "worker": 1
+        },
+        {
+          "position": 14,
+          "source_row": 41173,
+          "label": 40,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "a87a018034179c51db8a7014a8e8c40a7ccdaa700f9b9abe8faedc42fc6574b9",
+          "worker": 2
+        },
+        {
+          "position": 15,
+          "source_row": 51818,
+          "label": 97,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "b5872985a8d58a1b61c9280cab25b02b856d9e366abf56565f72a9737feab37d",
+          "worker": 3
+        },
+        {
+          "position": 16,
+          "source_row": 64200,
+          "label": 52,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "5290ca00ce95c5b94f284abe404c1b9b6914b31dbd3211e8976439d1455d1821",
+          "worker": 0
+        },
+        {
+          "position": 17,
+          "source_row": 22825,
+          "label": 22,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "f0d8ff409ad33a0a8cc34255fa86bb781b15d98273669f110375a00fbc05bb1b",
+          "worker": 1
+        },
+        {
+          "position": 18,
+          "source_row": 11435,
+          "label": 0,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "c1696fdcedd196de6158dc40aa66f37ce47bb5d801c7884ba035bbe61eb69a08",
+          "worker": 2
+        },
+        {
+          "position": 19,
+          "source_row": 36267,
+          "label": 27,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "756901cb3410e35284d0aad0cbf1b5b1597db34eed488d7be32ecf99bcf84e99",
+          "worker": 3
+        },
+        {
+          "position": 20,
+          "source_row": 19940,
+          "label": 38,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "99e37df92c89954fa91967d3f2d1107d6b2540bbd71277ae7df14547b0654fa2",
+          "worker": 0
+        },
+        {
+          "position": 21,
+          "source_row": 50015,
+          "label": 89,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "18463d25cceae63e4e01cceec323c3d3820ff30b690d9e980a4ac8260adbb381",
+          "worker": 1
+        },
+        {
+          "position": 22,
+          "source_row": 5629,
+          "label": 48,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "05d0de43c58e2115988a0d6621c72660ce6af20cd852d9734930f325cd0c8f20",
+          "worker": 2
+        },
+        {
+          "position": 23,
+          "source_row": 31104,
+          "label": 88,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "480e409fc5416493c7f81e139f61dca7a789fc39c3d1c48e0e57de5d29b90adc",
+          "worker": 3
+        },
+        {
+          "position": 24,
+          "source_row": 34903,
+          "label": 65,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "e149abaa9654ab2bf20e37f13fac0bcb9076bcf90b716915fa111bb27494589d",
+          "worker": 0
+        },
+        {
+          "position": 25,
+          "source_row": 75192,
+          "label": 90,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "9c7d2d544b7685d05a43c8f5e4a15983123fb63f11d8190b28801b5c02f3e543",
+          "worker": 1
+        },
+        {
+          "position": 26,
+          "source_row": 71748,
+          "label": 23,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "05c77df9a839491255846741da70f3475255897d3d60568a3ae48174169437a3",
+          "worker": 2
+        },
+        {
+          "position": 27,
+          "source_row": 31704,
+          "label": 9,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "418974d4a97cc51874ac1b564e3d65ceb083e8ec05d5e03978e7ef0e9b2fafc4",
+          "worker": 3
+        },
+        {
+          "position": 28,
+          "source_row": 67872,
+          "label": 95,
+          "shape": [
+            1,
+            3,
+            289,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "b220f8c0b5d3836b1ef42189fa18e0f2c4952bab420d996cb86d8089cce90f54",
+          "worker": 0
+        },
+        {
+          "position": 29,
+          "source_row": 23434,
+          "label": 59,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "0440b15d2094e5ac06514d5e1c510fa4e699c9f69b3de45de31ca25ef14f2490",
+          "worker": 1
+        },
+        {
+          "position": 30,
+          "source_row": 71829,
+          "label": 23,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "d7bed9cbdf378b6638b2c989160aed8358cdba77d8efa09a6bf5ddcf4c62d715",
+          "worker": 2
+        },
+        {
+          "position": 31,
+          "source_row": 24413,
+          "label": 70,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "fe3b9597d82ba69b1b5459de26e10f2fa335f3ecee867b749a370ec212a51b96",
+          "worker": 3
+        },
+        {
+          "position": 32,
+          "source_row": 26984,
+          "label": 58,
+          "shape": [
+            1,
+            3,
+            512,
+            384
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "e94069e75802cbce917542ad359c2a7d63cb4b7996c8e2af20f8deb7daf474ae",
+          "worker": 0
+        },
+        {
+          "position": 33,
+          "source_row": 25567,
+          "label": 2,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "b35f664618e32ae92d427812ffafb8d1d25834e38fe989dfe8ae7b0d1ee0477d",
+          "worker": 1
+        },
+        {
+          "position": 34,
+          "source_row": 39155,
+          "label": 85,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "e183bc7c3882bab5142648593af9f0154c4de3f70e8abd5597237378be947f73",
+          "worker": 2
+        },
+        {
+          "position": 35,
+          "source_row": 24607,
+          "label": 70,
+          "shape": [
+            1,
+            3,
+            382,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "5f2d73401d1db964a40c7e0ae853fe06c8246aa8abd5dfa9fcacd1b0cbed1f45",
+          "worker": 3
+        },
+        {
+          "position": 36,
+          "source_row": 64523,
+          "label": 54,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "89e9cf4532a808f889f006894fb2722c8879a49774c16d1ec6d91e109e50da94",
+          "worker": 0
+        },
+        {
+          "position": 37,
+          "source_row": 43573,
+          "label": 42,
+          "shape": [
+            1,
+            3,
+            382,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "2dcfc99541842d8fb71e41a08c0826dbd93668bbd8e13305fb36ec12f12aea32",
+          "worker": 1
+        },
+        {
+          "position": 38,
+          "source_row": 41002,
+          "label": 40,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "f1880ef1508d09270468dd041cb89fb224ca4c3ecdcd93b864f826ded7948c36",
+          "worker": 2
+        },
+        {
+          "position": 39,
+          "source_row": 2123,
+          "label": 81,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "29977d99738d110825ad4355c8bf13c71aa4d0f875abd43e2afbfb60034f0cd3",
+          "worker": 3
+        },
+        {
+          "position": 40,
+          "source_row": 3312,
+          "label": 10,
+          "shape": [
+            1,
+            3,
+            512,
+            384
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "0f51566535a7f2a8f6e26c9b0d19414cc94532ecc391b07492361d7d9cdf1220",
+          "worker": 0
+        },
+        {
+          "position": 41,
+          "source_row": 8033,
+          "label": 76,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "f8cc85b46a82a35a9c65142da986bd7e67852bcb4fb261a167be342944288559",
+          "worker": 1
+        },
+        {
+          "position": 42,
+          "source_row": 63570,
+          "label": 47,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "4fcc7b0558e46339618b4a4ab03973f41b4ed19d102ee74a4a41bc738b6f85af",
+          "worker": 2
+        },
+        {
+          "position": 43,
+          "source_row": 55064,
+          "label": 30,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "68af7eff33ef91c4b43fb7ebd1eae4a7c5acddd9d48527cc33d302d4c5d43045",
+          "worker": 3
+        },
+        {
+          "position": 44,
+          "source_row": 38636,
+          "label": 69,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "ba656540bc6892977aea11b20c4c34b94706aa089e5710630045cb8e77cf4238",
+          "worker": 0
+        },
+        {
+          "position": 45,
+          "source_row": 47459,
+          "label": 92,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "45407d1bcbfa34e6280d8beeca5f283c117418f182333db73011241571650da5",
+          "worker": 1
+        },
+        {
+          "position": 46,
+          "source_row": 45442,
+          "label": 68,
+          "shape": [
+            1,
+            3,
+            502,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "f500d475d5ffe56171703d61b0635ede1194ba8868172852fa7755d7dbe22869",
+          "worker": 2
+        },
+        {
+          "position": 47,
+          "source_row": 31501,
+          "label": 9,
+          "shape": [
+            1,
+            3,
+            512,
+            382
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "931ca22e9054eb781af5d358809a085b2385d40fa1b37be17ae25d4dc64f5b13",
+          "worker": 3
+        },
+        {
+          "position": 48,
+          "source_row": 33442,
+          "label": 94,
+          "shape": [
+            1,
+            3,
+            512,
+            289
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "27300f29a040c37dda96db1150dc6d2cace30922697c20d1b63a836e369ec532",
+          "worker": 0
+        },
+        {
+          "position": 49,
+          "source_row": 23090,
+          "label": 22,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "9e7b9fe8022d093e930b13eababa910794e7ea52cc30ce7713650661f3842cde",
+          "worker": 1
+        },
+        {
+          "position": 50,
+          "source_row": 63582,
+          "label": 47,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "0237d34b6c578df072078e79d76cd439d0749d4231b0684a5ba6e8b7360176b8",
+          "worker": 2
+        },
+        {
+          "position": 51,
+          "source_row": 28911,
+          "label": 39,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "d9f65cd4b2098eca17f6ccce871f86a4b791fc093a31da0fd49be0d9c0089d0a",
+          "worker": 3
+        },
+        {
+          "position": 52,
+          "source_row": 64736,
+          "label": 54,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "635103fb5057263c99f61e287ea1f31dc7ef5f0358913fc433613c6ec5c61681",
+          "worker": 0
+        },
+        {
+          "position": 53,
+          "source_row": 43218,
+          "label": 56,
+          "shape": [
+            1,
+            3,
+            511,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "42ac870554f48a613d5755a4bbc02910c0f9e227ea73b11450749ef55e6e4ab3",
+          "worker": 1
+        },
+        {
+          "position": 54,
+          "source_row": 52442,
+          "label": 97,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "56a7cb218f4945ef43082022a0a56f1e329b7d258cbe37975a1d4a53d7da249b",
+          "worker": 2
+        },
+        {
+          "position": 55,
+          "source_row": 51311,
+          "label": 17,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "5e4b078f17cd2ee76800af415b644fa87338ea20f6d3b03e9045dbcd7b1e5471",
+          "worker": 3
+        },
+        {
+          "position": 56,
+          "source_row": 53851,
+          "label": 33,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "65b24f4228d0584fe0c72865b8de2148b49a402d212d5120dae20bdbbd3c03d0",
+          "worker": 0
+        },
+        {
+          "position": 57,
+          "source_row": 7904,
+          "label": 76,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "8e048d50a0aa4a998b0663d305c7907b86a93337bc49fa3f16061107b3cd4e17",
+          "worker": 1
+        },
+        {
+          "position": 58,
+          "source_row": 52257,
+          "label": 97,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "78387fd8568d3000e5418979fb3c7d0912ada5249c199098dac68aaf340b56f3",
+          "worker": 2
+        },
+        {
+          "position": 59,
+          "source_row": 13932,
+          "label": 73,
+          "shape": [
+            1,
+            3,
+            382,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "153323f0b6b040e11773fef1feecde9adb2c339d000f5cc6d0eaf827a8bb206a",
+          "worker": 3
+        },
+        {
+          "position": 60,
+          "source_row": 19412,
+          "label": 98,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "1eddbd35d660c73d1bbd22aa687a360fc1c1b5ef63be9bb8c48f56c0029071bd",
+          "worker": 0
+        },
+        {
+          "position": 61,
+          "source_row": 42810,
+          "label": 56,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "cfe2fbce3c35be959a6aebd7537de720452d113431e98695decc1cca38b20a00",
+          "worker": 1
+        },
+        {
+          "position": 62,
+          "source_row": 40364,
+          "label": 25,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "5a2e01943950810e758d4c0184b237498fe764b0371214ad3f7f2e81b091ed31",
+          "worker": 2
+        },
+        {
+          "position": 63,
+          "source_row": 55169,
+          "label": 30,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "ddcc0d33d152cf7be96e9eb5b77cff07adf409f71d215058f21b24b807a7b554",
+          "worker": 3
+        }
+      ]
+    },
+    "preserve64": {
+      "max_buffer_input_shards": 1,
+      "iterable_shards": 64,
+      "selected_images": [
+        {
+          "position": 0,
+          "source_row": 9033,
+          "label": 51,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "7f4fa4c10e72f7e782125db0bc0c6f17e973ed4a8840c67c3bedf05beb6155e7",
+          "worker": 0
+        },
+        {
+          "position": 1,
+          "source_row": 17910,
+          "label": 55,
+          "shape": [
+            1,
+            3,
+            306,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "a2d99a009e0bc47c13fcd89e0f2b9eae5a58513d34e074cff61dc48e885fe358",
+          "worker": 1
+        },
+        {
+          "position": 2,
+          "source_row": 38939,
+          "label": 69,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "bac1dd03adb9913b777b8cf8752e97fb578f88454fdd3404e5f024f914e925ae",
+          "worker": 2
+        },
+        {
+          "position": 3,
+          "source_row": 27289,
+          "label": 83,
+          "shape": [
+            1,
+            3,
+            512,
+            511
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "0135e73dee95f11871d58377a72e9c02d3f95fe1871bc365994959152c07d50a",
+          "worker": 3
+        },
+        {
+          "position": 4,
+          "source_row": 71267,
+          "label": 23,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "19736f6165e890c9e400642ed3b0ef3ead0134809288ee41441f3857122efdc7",
+          "worker": 0
+        },
+        {
+          "position": 5,
+          "source_row": 52783,
+          "label": 61,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "a7ce9a908bdd7fe97d1ef36e3e330b90cca036a9e45b387515745cc4b4192574",
+          "worker": 1
+        },
+        {
+          "position": 6,
+          "source_row": 38788,
+          "label": 69,
+          "shape": [
+            1,
+            3,
+            512,
+            384
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "75cdeaf20d750fc21654c523e965ba7bebae113e84b9f952ff6f9729010609d1",
+          "worker": 2
+        },
+        {
+          "position": 7,
+          "source_row": 5620,
+          "label": 48,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "5dce407648f2e179c9d90213545c706fbfa7f66fd0cc62b930e53177beac4d20",
+          "worker": 3
+        },
+        {
+          "position": 8,
+          "source_row": 75164,
+          "label": 90,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "d4e283c46f65822643f61f74682b473df10832613638e2c45821d40d2ea82a52",
+          "worker": 0
+        },
+        {
+          "position": 9,
+          "source_row": 21207,
+          "label": 99,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "cb8ac0e6d2d4e5980e203e532545540290312e4dcb6293982a96c2c5627f6966",
+          "worker": 1
+        },
+        {
+          "position": 10,
+          "source_row": 67125,
+          "label": 91,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "1b94b9c394c170c5ec581db7b36f43266efe817734c99513462308e5bc7391da",
+          "worker": 2
+        },
+        {
+          "position": 11,
+          "source_row": 3754,
+          "label": 20,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "14bf521b33f43c7a6062fa58560538f8fb9a28484b76dd911bf40a74e98e19f6",
+          "worker": 3
+        },
+        {
+          "position": 12,
+          "source_row": 8342,
+          "label": 34,
+          "shape": [
+            1,
+            3,
+            512,
+            382
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "35dd22a6574e447bf6f9fd261d43f5b53ad0c62669298ee4d6d8e7678a3b8997",
+          "worker": 0
+        },
+        {
+          "position": 13,
+          "source_row": 69442,
+          "label": 29,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "6b0fa34a1c7a1a7c368a1d5bf5c7c29d665d61ead67133acebe9ae2aa32ea8cb",
+          "worker": 1
+        },
+        {
+          "position": 14,
+          "source_row": 11547,
+          "label": 0,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "3ad87b8eb248a567525c8e822bea65ee8205b1de5244c6e02621612a2ff0fabd",
+          "worker": 2
+        },
+        {
+          "position": 15,
+          "source_row": 44640,
+          "label": 60,
+          "shape": [
+            1,
+            3,
+            382,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "6015e6aaf94b5207694d7e975793001b1e4e39a4d52f7264481c0b3e301064d7",
+          "worker": 3
+        },
+        {
+          "position": 16,
+          "source_row": 75000,
+          "label": 90,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "a272e32d33e635615909876800401d2bc9420068e892ef28cfae9cf1dc61017d",
+          "worker": 0
+        },
+        {
+          "position": 17,
+          "source_row": 53020,
+          "label": 61,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "2942c00cffd0823ee0e9c4e72de6d4a45d1148131d1e1161f3bbfa450d536a0a",
+          "worker": 1
+        },
+        {
+          "position": 18,
+          "source_row": 70528,
+          "label": 15,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "88f332518604641f1bb932822dc794b86cc4709cc9e030a1a1f74d88879ac0c5",
+          "worker": 2
+        },
+        {
+          "position": 19,
+          "source_row": 27605,
+          "label": 83,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "0e271defe62ac181572b1dd07122d13a3567de78262f0372886db9e867f05750",
+          "worker": 3
+        },
+        {
+          "position": 20,
+          "source_row": 37201,
+          "label": 36,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "7db7a5d1ec8395c48fdf87e9f5807914ec408ac07ef0ceb704a8bb29d9a7e43e",
+          "worker": 0
+        },
+        {
+          "position": 21,
+          "source_row": 52633,
+          "label": 61,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "04d138d4ba2f02b5b5b443c01ebf1447df0e6984211fb53ce8898825047dd912",
+          "worker": 1
+        },
+        {
+          "position": 22,
+          "source_row": 11305,
+          "label": 0,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "b86167b6d4261fec5282998b40dac918e684981e305d4f83d023ec7b849d4074",
+          "worker": 2
+        },
+        {
+          "position": 23,
+          "source_row": 6756,
+          "label": 84,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "53b16a77f82a192fdf4de8c7a56fbf42745da337c0cacf274c37a3f9ed380967",
+          "worker": 3
+        },
+        {
+          "position": 24,
+          "source_row": 71954,
+          "label": 23,
+          "shape": [
+            1,
+            3,
+            512,
+            384
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "3b58e8aba2e20361e23984b5eb654a63ee8375e5d447a500202091efbc07eeaf",
+          "worker": 0
+        },
+        {
+          "position": 25,
+          "source_row": 68985,
+          "label": 7,
+          "shape": [
+            1,
+            3,
+            340,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "abf29f79a7c2abac30c2b1a4a912ef98af16c9d28e97bfd38da0d7fc10dc6903",
+          "worker": 1
+        },
+        {
+          "position": 26,
+          "source_row": 70036,
+          "label": 78,
+          "shape": [
+            1,
+            3,
+            512,
+            289
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "6de5335c931b8098e9846db38fa6dc8226e37d869809613f83aee72ff38e7e47",
+          "worker": 2
+        },
+        {
+          "position": 27,
+          "source_row": 44725,
+          "label": 60,
+          "shape": [
+            1,
+            3,
+            512,
+            382
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "41e3b5ddcd34f799133539626df0c2cbe32b04a12f6d497a83d7dc59a3143b1d",
+          "worker": 3
+        },
+        {
+          "position": 28,
+          "source_row": 72686,
+          "label": 12,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "c7f01f8da730b540151c355969254aed87c7cf812668da2fa043e53ca7698cd5",
+          "worker": 0
+        },
+        {
+          "position": 29,
+          "source_row": 48460,
+          "label": 24,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "be12ee52e432ef353489844f0b003e5b9f34f80c227db8b153f3003739498cd8",
+          "worker": 1
+        },
+        {
+          "position": 30,
+          "source_row": 70846,
+          "label": 15,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "7c0bb5de9d8dda39561485f71c99da5d42b4bea9a674929b9509745210e412aa",
+          "worker": 2
+        },
+        {
+          "position": 31,
+          "source_row": 27462,
+          "label": 83,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "769114567418f34ba93fb47f35eb859e400c6f86f844bdadbe1ab95bd645b1f6",
+          "worker": 3
+        },
+        {
+          "position": 32,
+          "source_row": 34235,
+          "label": 4,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "921d2102c01c4942aaa7c1fa02894e06804708da57c66c0046322f62a3d1576d",
+          "worker": 0
+        },
+        {
+          "position": 33,
+          "source_row": 69766,
+          "label": 78,
+          "shape": [
+            1,
+            3,
+            340,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "3ffe08ba411533468f3f64b5ec134ca90627548f444dbe021afb1491e4f067c5",
+          "worker": 1
+        },
+        {
+          "position": 34,
+          "source_row": 22151,
+          "label": 72,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "bb18cfcc6342747c416dad758f3216fe14dcfa577be050477307b61cb46a8e57",
+          "worker": 2
+        },
+        {
+          "position": 35,
+          "source_row": 44794,
+          "label": 60,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "8b339b0f721e8a6e092030b12fdbe677e62b4bbc078f0d1090302418359e7bbd",
+          "worker": 3
+        },
+        {
+          "position": 36,
+          "source_row": 65217,
+          "label": 54,
+          "shape": [
+            1,
+            3,
+            384,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "e4befbb02b9e33c8581fcfce6d28c97cbfe4ab9d7273f0bd3a077e636d31d8eb",
+          "worker": 0
+        },
+        {
+          "position": 37,
+          "source_row": 46206,
+          "label": 100,
+          "shape": [
+            1,
+            3,
+            342,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "215e70a2eff90f7c63452e71a8db24100de510ce85c943a67cc921ed462a38f4",
+          "worker": 1
+        },
+        {
+          "position": 38,
+          "source_row": 70199,
+          "label": 78,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "39f357e326b71e8e635da4a62e692a117f503a58724de54ba327438e914cfeb0",
+          "worker": 2
+        },
+        {
+          "position": 39,
+          "source_row": 44921,
+          "label": 60,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "67a68b0608a22345d2fc8db24a6fd69a7b180ca492fd601a2c4c3f8ba44f007d",
+          "worker": 3
+        },
+        {
+          "position": 40,
+          "source_row": 34317,
+          "label": 4,
+          "shape": [
+            1,
+            3,
+            512,
+            440
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "f7ed16a722caf6abf4bd23dff1a08e4e13195947dab6a3513e08fed898e3166b",
+          "worker": 0
+        },
+        {
+          "position": 41,
+          "source_row": 48369,
+          "label": 24,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "0c1799b4604cfb85a5fe6b5950e09567c06874b33e34dedbe0b06be487e1d683",
+          "worker": 1
+        },
+        {
+          "position": 42,
+          "source_row": 10710,
+          "label": 64,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "9b3ba7c1170064c4467ee18bb6f7940dccb1275152f20f8fe851cef4430d2eae",
+          "worker": 2
+        },
+        {
+          "position": 43,
+          "source_row": 4899,
+          "label": 77,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "dc9b1776acbfa6dc1a4c411216c91dd6c52746b2a9b6334280d7bb19636a7a57",
+          "worker": 3
+        },
+        {
+          "position": 44,
+          "source_row": 31166,
+          "label": 88,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "94a9b48a0a245374a8a4da7104d9ff0e764416f3b54a8b95ad4f20dd49012b16",
+          "worker": 0
+        },
+        {
+          "position": 45,
+          "source_row": 50738,
+          "label": 75,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "144410868e91a8bde301bff029e02518b8fa86e2e98bdf223b2bc3e6273b25a7",
+          "worker": 1
+        },
+        {
+          "position": 46,
+          "source_row": 38843,
+          "label": 69,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "d3e2b85da8cdf9c292c4dc5c5f175f54e525cba36e8c35ab9c43fa70f4c978f1",
+          "worker": 2
+        },
+        {
+          "position": 47,
+          "source_row": 27303,
+          "label": 83,
+          "shape": [
+            1,
+            3,
+            512,
+            384
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "a8b3b3a280726c6f77761a7402d8ffc73744c4cec6764fe2713f12d8651d9171",
+          "worker": 3
+        },
+        {
+          "position": 48,
+          "source_row": 75103,
+          "label": 90,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "420ce0652e4a24a1840ab74b415af1b4552abf12b855a398c99409f7faa540ec",
+          "worker": 0
+        },
+        {
+          "position": 49,
+          "source_row": 68681,
+          "label": 7,
+          "shape": [
+            1,
+            3,
+            382,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "83ba9170b54f236f299c678e735fc3539798080c8dd031a922506d4a18d03567",
+          "worker": 1
+        },
+        {
+          "position": 50,
+          "source_row": 10830,
+          "label": 64,
+          "shape": [
+            1,
+            3,
+            512,
+            376
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "4e80c0f8fffd4e84e2b478d23a7edb5c84a68e7108bf75279cf2253d63e8bd60",
+          "worker": 2
+        },
+        {
+          "position": 51,
+          "source_row": 59403,
+          "label": 67,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "f7c215d6e9220deaa1f29159ae2e7bb314f4add8ea083c1e1f4936a5aaf8678b",
+          "worker": 3
+        },
+        {
+          "position": 52,
+          "source_row": 31845,
+          "label": 9,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "3d465925e3b0fdc2ca184b58db77f13b1ccab956e40d0a3b9189f475a866d351",
+          "worker": 0
+        },
+        {
+          "position": 53,
+          "source_row": 68683,
+          "label": 7,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "272e78d331dadc41b34532f4c31698dd71f0185f9fddc230071c6ad8c5745a0f",
+          "worker": 1
+        },
+        {
+          "position": 54,
+          "source_row": 55609,
+          "label": 8,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "b3c40c4c3c8cc54c4c55b99ae1f261f9bf525025acae3ba1f0d6ee3f4dbf253f",
+          "worker": 2
+        },
+        {
+          "position": 55,
+          "source_row": 25361,
+          "label": 16,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "9da0a53f46398fbd33a37e86fbf6bafcdbf0e362a7e3df17e0ef06cd89a4a117",
+          "worker": 3
+        },
+        {
+          "position": 56,
+          "source_row": 72072,
+          "label": 12,
+          "shape": [
+            1,
+            3,
+            512,
+            341
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "0e382f672f332117530455d3610606774c57798cd6cc7d687f97b1edeb52a979",
+          "worker": 0
+        },
+        {
+          "position": 57,
+          "source_row": 18665,
+          "label": 93,
+          "shape": [
+            1,
+            3,
+            512,
+            288
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "bebe60ddda1aba6a2a1b2115d49079d4b43ea30e6b1a54785187e4f6608227de",
+          "worker": 1
+        },
+        {
+          "position": 58,
+          "source_row": 32455,
+          "label": 26,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "7c7a0364ed90fa05c1f18e07768c02e34740e1b01ea2c39e9c52b72c545edf96",
+          "worker": 2
+        },
+        {
+          "position": 59,
+          "source_row": 44608,
+          "label": 60,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "d5f51f4accc3e02d0c5584cf00786af92cc7dc72d84a66b5db65540cd374da18",
+          "worker": 3
+        },
+        {
+          "position": 60,
+          "source_row": 73335,
+          "label": 62,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "3bb2c7215fb5e30a45aead2299f50624bbdd6f7694c8b5e67f7e712a902fa10d",
+          "worker": 0
+        },
+        {
+          "position": 61,
+          "source_row": 20814,
+          "label": 11,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "177e39a494d708ca8f1141298fd1f4b827fc42cc510ab1776b3d89d10d615de9",
+          "worker": 1
+        },
+        {
+          "position": 62,
+          "source_row": 22397,
+          "label": 72,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "e8f2e7226c5e5a5afb4f47c09626674a8a3b1beb35ea35c80a86f46c90c16cc4",
+          "worker": 2
+        },
+        {
+          "position": 63,
+          "source_row": 27261,
+          "label": 83,
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "pixels_sha256": "beff0def4448de671c82f60675c33a59191e150868ba4860c728aa8f1f8931ae",
+          "worker": 3
+        }
+      ]
+    }
+  }
+}
