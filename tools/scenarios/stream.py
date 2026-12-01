@@ -274,19 +274,21 @@ def stream_in_a_training_loop(ctx):
         restarted.load_state_dict(stateful_state)
         stateful_suffix = torch.cat([batch["a"] for batch in restarted])
         ctx.equal("stateful dataloader resume suffix", stateful_suffix.cpu().numpy().tolist(), [4, 5, 6, 7])
+        ctx.capture_array("stateful_prefix", stateful_prefix.cpu().numpy().astype(np.int64))
+        ctx.capture_array("stateful_suffix", stateful_suffix.cpu().numpy().astype(np.int64))
         stateful_resume = {"functional": True, "state_keys": sorted(stateful_state.keys())}
     else:
         ctx.note(
-            "StatefulDataLoader.state_dict()/load_state_dict() is a no-op stub in published "
-            "Jittor 9c418cc73 (returns {}); IterableDataset.state_dict() resume is verified above"
+            "StatefulDataLoader.state_dict()/load_state_dict() is a no-op stub "
+            "(returns {}); IterableDataset.state_dict() resume is verified above"
         )
         stateful_resume = {"functional": False, "observed_state_dict": stateful_state}
     ctx.equal("stream training consumer parameter count", 0, 0)
     ctx.note("the guide's distilbert masked-LM training step is not exercised: transformers/model "
              "weights are outside this data-workflow fixture")
-    ctx.note("StatefulDataLoader is exercised with num_workers=0 rather than num_workers=4")
+    ctx.note("StatefulDataLoader continuation is exercised with num_workers=0 rather than num_workers=4")
     return {
-        "workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader device consumer/gradient, StatefulDataLoader probe",
+        "workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader device consumer/gradient, StatefulDataLoader resume",
         "stateful_dataloader": stateful_resume,
         "atol": 1e-6,
         "rtol": 1e-6,

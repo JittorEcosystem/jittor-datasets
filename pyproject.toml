@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 license = {file = "LICENSE.txt"}
 dependencies = ["datasets==5.0.1"]
 [project.optional-dependencies]
-compat = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/9c418cc7333512a197df6c07e0d0a01c6951a1bf", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/9c418cc7333512a197df6c07e0d0a01c6951a1bf#subdirectory=compat"]
+compat = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/6af550ad8b49b3eb3cba6747bb12b1f72b2c1270", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/6af550ad8b49b3eb3cba6747bb12b1f72b2c1270#subdirectory=compat"]
 test = ["pytest==7.4.4", "numpy==2.2.6", "PyYAML==6.0.3", "pyarrow==26.0.0", "pandas==3.1.0", "huggingface-hub==0.35.3", "httpx==0.28.1"]
 [tool.setuptools.packages.find]
 include = ["jittor_datasets*"]

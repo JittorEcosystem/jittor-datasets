@@ -117,6 +117,8 @@ def protocol(task):
             'consumer_output': {'shape': [8], 'dtype': 'float32', 'exact': False},
             'consumer_loss': {'shape': [], 'dtype': 'float32', 'exact': False},
             'consumer_input_gradient': {'shape': [8], 'dtype': 'float32', 'exact': False},
+            'stateful_prefix': {'shape': [4], 'dtype': 'int64', 'exact': True},
+            'stateful_suffix': {'shape': [4], 'dtype': 'int64', 'exact': True},
         }
         return {'scenario_file': 'tools/scenarios/stream.py', 'arrays': entries,
                 'placements': [('training first batch', 'cpu'),
@@ -127,8 +129,8 @@ def protocol(task):
                                ('training consumer input gradient', 'target')],
                 'parameter_check': 'stream training consumer parameter count',
                 'scope': 'IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader host batching, '
-                         'and explicit device consumer output/loss and input gradient; StatefulDataLoader checkpoint/resume '
-                         'is a no-op stub in Jittor 9c418cc73, and distilbert masked-LM training / num_workers=4 are not exercised.'}
+                         'explicit device consumer output/loss and input gradient, and StatefulDataLoader num_workers=0 resume; '
+                         'distilbert masked-LM training and num_workers=4 streaming are not exercised.'}
     if task != FORMAT:
         raise ValueError('No reviewed complete-array protocol for ' + str(task))
     profile = format_profile()
