@@ -44,5 +44,5 @@
     "num_workers": 0
   },
   "worker_contract": "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.",
-  "stateful_loader_contract": "Published Jittor core (9c418cc73) exposes StatefulDataLoader as a no-op stub (state_dict() returns {} and load_state_dict() does not restore iteration state); fresh-process StatefulDataLoader checkpoint/resume requires the Jittor core implementation."
+  "stateful_loader_contract": "Jittor core exposes StatefulDataLoader as a no-op stub (state_dict() returns {} and load_state_dict() does not restore iteration state); fresh-process StatefulDataLoader checkpoint/resume requires the Jittor core implementation."
 }

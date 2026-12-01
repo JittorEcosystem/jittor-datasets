@@ -299,7 +299,7 @@ def test_interop_stub_stateful_loader_requires_declared_limitation(tmp_path):
 @pytest.mark.parametrize('task,expected_count', (
     (NIFTI, 6),
     (STREAM_CONVERT, 6),
-    (STREAM_TRAIN, 7),
+    (STREAM_TRAIN, 9),
 ))
 def test_nifti_and_stream_protocol_fixtures_are_compared(tmp_path, task, expected_count):
     reference, candidate = records(tmp_path, task=task)

@@ -2,7 +2,7 @@
 
 [English](stream-validation.en.md)
 
-本页说明 `docs/source/stream.mdx#convert-from-a-dataset` 的完整选定配置，以及显式启用的 Parquet 资源修复。该历史额外验证 profile 记录于默认配置绑定本地提交 `e9f936937565ecf5608eabaa86b82f91385fcd60` 时期（默认配置现已升级至已发布提交 `9c418cc7333512a197df6c07e0d0a01c6951a1bf`）；本页的额外验证 profile 绑定本地核心 `f287acdd77200d9cc1c721342409bfa1915ef1dd`，由 `upstream/stream-framework.json` 锁定实际非 editable wheel 的全部包文件。该核心尚未发布，安装须使用交付的本地 wheel。不得假定 GitHub 可下载这一提交。
+本页说明 `docs/source/stream.mdx#convert-from-a-dataset` 的完整选定配置，以及显式启用的 Parquet 资源修复。该历史额外验证 profile 记录于默认配置绑定本地提交 `e9f936937565ecf5608eabaa86b82f91385fcd60` 时期（默认配置现已升级至已发布提交 `6af550ad8b49b3eb3cba6747bb12b1f72b2c1270`）；本页的额外验证 profile 绑定本地核心 `f287acdd77200d9cc1c721342409bfa1915ef1dd`，由 `upstream/stream-framework.json` 锁定实际非 editable wheel 的全部包文件。该核心尚未发布，安装须使用交付的本地 wheel。不得假定 GitHub 可下载这一提交。
 
 额外 profile 的结果不会导入默认支持表。`probe_stream_conversion.py` 仅提供源码开发证据；`probe_stream_artifacts.py` 核对实际安装包后运行相同工作流。两者都写入 `acceptance_import_allowed=false`，未实现 `--record`。当前默认核心下的历史结果保持原始身份。将额外 profile 升为默认配置前，需要整合并发布相应核心、更新源码锁，重新验证受影响的声明。
 
