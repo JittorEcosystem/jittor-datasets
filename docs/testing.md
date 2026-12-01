@@ -31,7 +31,7 @@ JT_BACKEND=cpu JITTOR_TORCH_SHIM=1 python tools/run_upstream_tests.py \
 
 test 安装项固定离线配方的 NumPy 2.2.6、PyArrow 26.0.0、pandas 3.1.0 与 huggingface-hub 0.35.3。未安装 Polars 时，三个可选 Polars 提取器用例跳过。
 
-已记录的 CPU 配置：离线套件18项通过、3项可选 Polars 跳过；官方 Torch 格式化节点在原生 PyTorch 与 Jittor 各4项通过。本地2×2 int64格式化示例在两端均匹配固定期望值。
+已记录的 CPU 配置（基于已发布 `Jittor/jittor` `2.0-refactor` 提交 `9c418cc73335`）：安装 Polars 后，配置离线套件与官方 Torch 格式化节点合计 25 项全部通过（0 跳过、零 fallback）；RTX 4090 CUDA 上官方 Torch 格式化及 `TorchFormatter(device="cuda")` 检查同样全部通过（零 fallback）。本地 2×2 int64 格式化示例在两端均匹配固定期望值。
 
 框架重新固定后，安装依赖、源码锁和运行记录必须对应同一提交。历史证据保留在本仓先前 Git 提交中；当前支持页仅由当前验收规则接受的记录生成。纯数据或存储任务继续按实际工作流判断设备适用性。
 
@@ -62,13 +62,15 @@ PyTorch 互操作的代表配置由 `support/pytorch-profile.json` 固定。默�
 
 多 worker 的验收同时记录真实 PID、线程 ID、逻辑 worker ID、313 个 batch 和全部 10,000 行。原生端运行两个子进程；当前兼容层在这条格式化管线创建 Jittor Var 时关闭后台取数，改在主线程串行执行。完整数据与消费者对照通过不能授予子进程 worker 语义或性能验收，这一缺口保留为“部分验证”的限制。rank 0/1 切分检查只验证分区 API，不授予分布式 CUDA 训练。
 
-恢复验证使用固定 64 行、2 个 shard、batch size 8、`num_workers=0`，在消费 24 行后保存真实 `StatefulDataLoader.state_dict()`。一个解释器保留连续参考，另起全新解释器加载保存状态；比较其余 40 行及全部消费者输出、loss 和输入梯度，同一后端要求精确一致。原生端固定真实 torchdata 0.11.0 的包字节，候选端识别框架所有的功能实现，拒绝仅导入占位模块。子进程 JSON/NPZ、日志与检查点持久保存在主证据旁，导入前检查来源、独立 PID、设备、零回退、哈希与完整未来轨迹。本配置没有验收多 worker iterable 恢复，不能外推该能力。
+恢复验证使用固定 64 行、2 个 shard、batch size 8、`num_workers=0`，在消费 24 行后保存真实 `StatefulDataLoader.state_dict()`。一个解释器保留连续参考，另起全新解释器加载保存状态；比较其余 40 行及全部消费者输出、loss 和输入梯度，同一后端要求精确一致。原生端固定真实 torchdata 0.11.0 的包字节，候选端识别框架所有的功能实现，拒绝仅导入占位模块。在当前已发布的 `Jittor/jittor` `9c418cc73335` 中，`StatefulDataLoader.state_dict()` 仍返回空字典 `{}` 且 `load_state_dict()` 为空操作占位；此时比较工具强制要求在限制项中显式声明该核心缺口，仅对齐其余 28 组完整数组（零 fallback），保留“部分验证”状态，直至核心功能合并进 `2.0-refactor`。本配置没有验收多 worker iterable 恢复，不能外推该能力。
 
 ```bash
 python tools/run_guide_tasks.py --backend torch --task docs/source/use_with_pytorch.mdx --device cuda --evidence "$STATE/interop-native.json"
 python tools/run_guide_tasks.py --backend jittor --task docs/source/use_with_pytorch.mdx --device cuda --evidence "$STATE/interop-candidate.json"
 python tools/compare_guide_arrays.py --reference "$STATE/interop-native.json" --candidate "$STATE/interop-candidate.json" --output "$STATE/interop-comparison.json" --record
 ```
+
+NIfTI 与流式教程同样纳入 `tools/guide_protocols.py` 的原生 PyTorch / Jittor L2 完整数组对照（CPU 与 RTX 4090 CUDA，零 fallback，`atol=1e-6, rtol=1e-6`）：`nifti_dataset.mdx` 对齐 6 组完整 32³ 体素、设备消费者输出/loss 与输入梯度，并完成 `matplotlib` 切片绘制，CPU/CUDA 均升级为“验证”；`stream.mdx#convert-from-a-dataset` 对齐 6 组完整数组（真实 64 分片 Food101 进程 worker 另见下方额外 profile），`stream.mdx#stream-in-a-training-loop` 对齐 7 组完整数组（覆盖 `IterableDataset.state_dict()` 恢复、`set_epoch` 与设备消费者/梯度，显式保留 `9c418cc73335` `StatefulDataLoader` 占位、`num_workers=4` 与 `distilbert` 未覆盖限制），两项均保持“部分验证”。此前绑定的本地提交 `e9f936937565` 已无法从上游下载，默认依赖与 6 项 CUDA 任务现统一收口到已发布的 `9c418cc73335`。
 
 [旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。
 

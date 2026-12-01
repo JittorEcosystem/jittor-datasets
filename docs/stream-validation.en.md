@@ -2,7 +2,7 @@
 
 [中文](stream-validation.md)
 
-This page describes the complete selected configuration for `docs/source/stream.mdx#convert-from-a-dataset` and its opt-in Parquet resource repair. The default compatibility configuration remains pinned to `e9f936937565ecf5608eabaa86b82f91385fcd60`. This extra validation profile uses local core `f287acdd77200d9cc1c721342409bfa1915ef1dd`; `upstream/stream-framework.json` locks every package file from its non-editable wheels. That core is unpublished and requires the delivered local wheels. Do not assume GitHub can download this commit.
+This page describes the complete selected configuration for `docs/source/stream.mdx#convert-from-a-dataset` and its opt-in Parquet resource repair. This historical extra validation profile was recorded while the default configuration used local commit `e9f936937565ecf5608eabaa86b82f91385fcd60` (the default pin has since moved to published commit `9c418cc7333512a197df6c07e0d0a01c6951a1bf`). This extra validation profile uses local core `f287acdd77200d9cc1c721342409bfa1915ef1dd`; `upstream/stream-framework.json` locks every package file from its non-editable wheels. That core is unpublished and requires the delivered local wheels. Do not assume GitHub can download this commit.
 
 Extra-profile results do not enter the default support matrix. `probe_stream_conversion.py` produces source-development evidence; `probe_stream_artifacts.py` verifies the actual installed artifacts before running the same workload. Both emit `acceptance_import_allowed=false` and provide no `--record` option. Historical default-core results retain their original identities. Promoting this profile requires integrating and publishing the core, updating source locks, and revalidating affected claims.
 
