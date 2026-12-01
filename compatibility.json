@@ -4,7 +4,7 @@
   "module": "datasets",
   "package": "jittor-datasets",
   "core_version": "2.0.2",
-  "core_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+  "core_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
   "default_suite": "offline",
   "suites": {
     "offline": [

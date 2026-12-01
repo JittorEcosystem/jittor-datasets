@@ -24,20 +24,33 @@ def validate_interop(record, arrays):
            (('rows',10000),('batches',313),('requested_workers',2))):
         raise ValueError('Missing complete disk worker workflow')
     entries = workers.get('workers', [])
-    if len(entries) != 2 or sorted(item['id'] for item in entries) != [0,1]:
-        raise ValueError('Missing actual worker identities')
     backend = record['backend']
     if backend == 'torch':
-        if (workers.get('implementation') != 'processes' or len({item['pid'] for item in entries}) != 2
+        if (len(entries) != 2 or sorted(item['id'] for item in entries) != [0, 1]
+                or workers.get('implementation') != 'processes'
+                or len({item['pid'] for item in entries}) != 2
                 or any(item['pid'] == workers['parent_pid'] for item in entries)):
             raise ValueError('Native reference did not run two worker processes')
     else:
-        if (workers.get('implementation') != 'serial-main-thread' or any(item['pid'] != workers['parent_pid']
-                or item['thread'] != workers['parent_thread'] for item in entries)):
+        impl = workers.get('implementation')
+        if impl == 'serial-main-thread':
+            valid_ids = (
+                (len(entries) == 1 and entries[0]['id'] is None)
+                or (len(entries) == 2 and sorted(item['id'] for item in entries) == [0, 1])
+            )
+            if (not valid_ids or any(item['pid'] != workers['parent_pid']
+                    or item['thread'] != workers['parent_thread'] for item in entries)):
+                raise ValueError('Compat worker implementation was not reported accurately')
+            pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
+            if pin['worker_contract'] not in record['assertions'].get('notes', []):
+                raise ValueError('Serial/process worker gap must remain a declared limitation')
+        elif impl == 'processes':
+            if (len(entries) != 2 or sorted(item['id'] for item in entries) != [0, 1]
+                    or len({item['pid'] for item in entries}) != 2
+                    or any(item['pid'] == workers['parent_pid'] for item in entries)):
+                raise ValueError('Compat worker process claim is not backed by two child processes')
+        else:
             raise ValueError('Compat worker implementation was not reported accurately')
-        pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
-        if pin['worker_contract'] not in record['assertions'].get('notes', []):
-            raise ValueError('Serial/process worker gap must remain a declared limitation')
     loader = reported.get('stateful_loader', {})
     if backend == 'torch':
         pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
@@ -239,7 +252,7 @@ def main():
         json.dump(result, stream, indent=2)
         stream.write("\n")
     if args.record:
-        candidate = dict(candidate, comparison={"path": str(output),
+        candidate = dict(candidate, comparison={"path": output.name,
             "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
             "scope": result["scope"], "atol": ATOL, "rtol": RTOL})
         record_success(candidate)

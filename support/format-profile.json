@@ -52,10 +52,10 @@
   },
   "codec": {
     "manifest_file": "codec-tools.json",
-    "manifest_sha256": "9775f70e85e4a79422b6ee87b041fe4a82a37fff5f0f0010bcef71912ab85c96",
+    "manifest_sha256": "add3dc231a0be891e9edb385a5294c955590269cda3bd3a1cbda1fb2f7a92eb3",
     "versions": {
-      "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
-      "ffprobe": "ffprobe version 8.1.2 Copyright (c) 2007-2026 the FFmpeg developers"
+      "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers"
     },
     "pydub_version": "0.25.1"
   }

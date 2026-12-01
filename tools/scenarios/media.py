@@ -103,7 +103,8 @@ def image_load(ctx):
     ctx.equal("row-wise decode count", len(dataset), 2)
 
     undecoded = dataset.cast_column("image", Image(decode=False))
-    ctx.equal("undecoded path", undecoded[0]["image"]["path"], str(first))
+    ctx.equal("undecoded path matches", undecoded[0]["image"]["path"] == str(first), True)
+    ctx.equal("undecoded filename", undecoded[0]["image"]["path"].rsplit("/", 1)[-1], "image_1.png")
     ctx.equal("undecoded bytes", undecoded[0]["image"]["bytes"], None)
 
     # ImageFolder: labels are inferred from the class directories.
@@ -156,8 +157,8 @@ def image_load(ctx):
         try:
             threaded = dataset.decode(num_threads=2)
             ctx.equal("decode(num_threads) rows", len(threaded), 2)
-            ctx.equal("decode(False) path",
-                      threaded.decode(False)[0]["image"]["path"], str(first))
+            ctx.equal("decode(False) path matches",
+                      threaded.decode(False)[0]["image"]["path"] == str(first), True)
         except Exception as error:
             ctx.note("Dataset.decode toggles not exercised: "
                      f"{type(error).__name__}: {error}")
@@ -350,7 +351,8 @@ def audio_load(ctx):
         {"audio": [str(first), str(second)]}).cast_column("audio", Audio())
     ctx.check("audio feature", str(dataset.features["audio"]))
     undecoded = dataset.cast_column("audio", Audio(decode=False))
-    ctx.equal("undecoded audio path", undecoded[0]["audio"]["path"], str(first))
+    ctx.equal("undecoded audio path matches", undecoded[0]["audio"]["path"] == str(first), True)
+    ctx.equal("undecoded audio filename", undecoded[0]["audio"]["path"].rsplit("/", 1)[-1], "audio_1.wav")
     ctx.equal("undecoded audio bytes", undecoded[0]["audio"]["bytes"], None)
     ctx.equal("audio rows", len(dataset), 2)
 
@@ -418,9 +420,9 @@ def audio_process(ctx):
     ctx.equal("cast_column sampling rate",
               resampled.features["audio"].sampling_rate, 16000)
     ctx.equal("cast preserves rows", len(resampled), 2)
-    ctx.equal("cast preserves paths",
-              resampled.cast_column("audio", Audio(decode=False))[0]["audio"]["path"],
-              paths[0])
+    ctx.equal("cast preserves path",
+              resampled.cast_column("audio", Audio(decode=False))[0]["audio"]["path"] == paths[0],
+              True)
 
     ctx.note("the guide's PolyAI/minds14 en-US example is represented by local "
              "8 kHz WAV clips; the Map section's transformers AutoProcessor "
@@ -444,9 +446,9 @@ def audio_dataset(ctx):
         paths.append(str(path))
     local = Dataset.from_dict({"audio": paths}).cast_column("audio", Audio())
     ctx.check("local audio feature", str(local.features["audio"]))
-    ctx.equal("local paths",
-              local.cast_column("audio", Audio(decode=False))[0]["audio"]["path"],
-              paths[0])
+    ctx.equal("local path matches",
+              local.cast_column("audio", Audio(decode=False))[0]["audio"]["path"] == paths[0],
+              True)
 
     ctx.note("Dataset.push_to_hub needs Hub credentials; WebDataset needs the "
              "webdataset package; multi-file/list *_file_name metadata variants "
@@ -511,7 +513,8 @@ def video_load(ctx):
         {"video": [str(first), str(second)]}).cast_column("video", Video())
     ctx.check("video feature", str(dataset.features["video"]))
     undecoded = dataset.cast_column("video", Video(decode=False))
-    ctx.equal("undecoded video path", undecoded[0]["video"]["path"], str(first))
+    ctx.equal("undecoded video path matches", undecoded[0]["video"]["path"] == str(first), True)
+    ctx.equal("undecoded video filename", undecoded[0]["video"]["path"].rsplit("/", 1)[-1], "video_1.mp4")
     ctx.equal("undecoded video bytes", undecoded[0]["video"]["bytes"], None)
 
     folder = "videofolder"
@@ -537,6 +540,12 @@ def video_load(ctx):
     ctx.require("torchcodec",
                 "video decoding: Video feature to torchcodec VideoDecoder plus "
                 "get_frame_at/get_frames_in_range/get_frames_played_in_range")
+    from torchcodec.decoders import VideoDecoder
+
+    try:
+        VideoDecoder(str(first))
+    except NotImplementedError as error:
+        raise ScenarioBlocked(f"video decoding requires torchcodec VideoDecoder: {error}") from error
     return {"workflow": "Video cast_column/decode=False, VideoFolder labels/"
                         "drop_labels"}
 
@@ -625,7 +634,8 @@ def document_load(ctx):
         {"pdf": [str(first), str(second)]}).cast_column("pdf", Pdf())
     ctx.check("pdf feature", str(dataset.features["pdf"]))
     undecoded = dataset.cast_column("pdf", Pdf(decode=False))
-    ctx.equal("undecoded pdf path", undecoded[0]["pdf"]["path"], str(first))
+    ctx.equal("undecoded pdf path matches", undecoded[0]["pdf"]["path"] == str(first), True)
+    ctx.equal("undecoded pdf filename", undecoded[0]["pdf"]["path"].rsplit("/", 1)[-1], "pdf_1.pdf")
     ctx.equal("undecoded pdf bytes", undecoded[0]["pdf"]["bytes"], None)
 
     folder = "pdffolder"
@@ -679,8 +689,8 @@ def document_load(ctx):
         try:
             threaded = dataset.decode(num_threads=2)
             ctx.equal("decode(num_threads) rows", len(threaded), 2)
-            ctx.check("decode(False) path",
-                      threaded.decode(False)[0]["pdf"]["path"])
+            ctx.equal("decode(False) path matches",
+                      threaded.decode(False)[0]["pdf"]["path"] == str(first), True)
         except Exception as error:
             ctx.note("Dataset.decode toggles not exercised: "
                      f"{type(error).__name__}: {error}")

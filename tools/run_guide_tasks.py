@@ -9,6 +9,7 @@ is linked from ``support/scope.json`` and its execution summary is stored in
 reason instead of being counted as passing.
 """
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import os
@@ -101,10 +102,67 @@ def verify_patched_framework(manifest_path):
     }
 
 
+def _sanitize_path(value):
+    if not isinstance(value, str) or not value.startswith("/"):
+        return value
+    candidate = Path(value)
+    try:
+        return candidate.relative_to(ROOT).as_posix()
+    except ValueError:
+        return candidate.name
+
+
+def _sanitize_command(command):
+    if not isinstance(command, str):
+        return command
+    cleaned = []
+    for token in shlex.split(command):
+        if "=" in token and token.startswith("--"):
+            flag, val = token.split("=", 1)
+            cleaned.append(f"{flag}={_sanitize_path(val)}")
+        else:
+            cleaned.append(_sanitize_path(token))
+    return " ".join(shlex.quote(part) for part in cleaned)
+
+
+def _sanitize_for_ledger(record):
+    clean = deepcopy(record)
+    if "evidence" in clean:
+        clean["evidence"] = _sanitize_path(clean["evidence"])
+    if "command" in clean:
+        clean["command"] = _sanitize_command(clean["command"])
+    if isinstance(clean.get("arrays"), dict) and "path" in clean["arrays"]:
+        clean["arrays"]["path"] = _sanitize_path(clean["arrays"]["path"])
+    if isinstance(clean.get("comparison"), dict) and "path" in clean["comparison"]:
+        clean["comparison"]["path"] = _sanitize_path(clean["comparison"]["path"])
+    if isinstance(clean.get("execution_environment"), dict):
+        nvcc = clean["execution_environment"].get("nvcc_path")
+        if nvcc:
+            clean["execution_environment"]["nvcc_path"] = _sanitize_path(nvcc)
+    reported = clean.get("assertions", {}).get("reported")
+    if isinstance(reported, dict):
+        loader = reported.get("stateful_loader")
+        if isinstance(loader, dict) and "source" in loader:
+            loader["source"] = _sanitize_path(loader["source"])
+        resume = reported.get("resume")
+        if isinstance(resume, dict):
+            for child in resume.get("children", []):
+                if isinstance(child, dict):
+                    if "record_path" in child:
+                        child["record_path"] = _sanitize_path(child["record_path"])
+                    if isinstance(child.get("arrays"), dict) and "path" in child["arrays"]:
+                        child["arrays"]["path"] = _sanitize_path(child["arrays"]["path"])
+                    child_loader = child.get("stateful_loader")
+                    if isinstance(child_loader, dict) and "source" in child_loader:
+                        child_loader["source"] = _sanitize_path(child_loader["source"])
+    return clean
+
+
 def record_success(record):
-    name = record["run_name"]
+    ledger_record = _sanitize_for_ledger(record)
+    name = ledger_record["run_name"]
     results = json.loads(RESULTS.read_text())
-    results.setdefault("official_runs", {})[name] = record
+    results.setdefault("official_runs", {})[name] = ledger_record
     RESULTS.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
 
     scope = json.loads(SCOPE.read_text())

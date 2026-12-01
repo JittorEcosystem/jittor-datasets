@@ -13,7 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from compare_guide_arrays import ARRAYS, TASK, compare
 from provenance import check_source, config
-from guide_protocols import FORMAT, PYTORCH, format_profile, protocol, source_files
+from guide_protocols import (
+    FORMAT,
+    NIFTI,
+    PYTORCH,
+    STREAM_CONVERT,
+    STREAM_TRAIN,
+    format_profile,
+    protocol,
+    source_files,
+)
+from run_guide_tasks import _sanitize_for_ledger
 
 
 def payload_hash(value):
@@ -245,3 +255,80 @@ def test_interop_rejects_false_worker_or_resume_acceptance(tmp_path,damage):
     candidate.write_text(json.dumps(row))
     with pytest.raises((ValueError,AssertionError)):
         compare(reference,candidate)
+
+
+def test_interop_accepts_serial_worker_without_simulated_ids(tmp_path):
+    reference, candidate = records(tmp_path, task=PYTORCH)
+    row = json.loads(candidate.read_text())
+    row['assertions']['reported']['workers']['workers'] = [
+        {'id': None, 'pid': 100, 'thread': 10}
+    ]
+    candidate.write_text(json.dumps(row))
+    _, result = compare(reference, candidate)
+    assert len(result['arrays']) == 38
+
+
+@pytest.mark.parametrize('task,expected_count', (
+    (NIFTI, 6),
+    (STREAM_CONVERT, 6),
+    (STREAM_TRAIN, 9),
+))
+def test_nifti_and_stream_protocol_fixtures_are_compared(tmp_path, task, expected_count):
+    reference, candidate = records(tmp_path, task=task)
+    _, result = compare(reference, candidate)
+    assert len(result['arrays']) == expected_count
+    assert result['task'] == task
+    assert result['outcome'] == 'passed'
+
+
+@pytest.mark.parametrize('task', (NIFTI, STREAM_CONVERT, STREAM_TRAIN))
+@pytest.mark.parametrize('damage', ('fallback', 'placement', 'gradient'))
+def test_nifti_and_stream_protocols_reject_damage(tmp_path, task, damage):
+    reference, candidate = records(tmp_path, task=task)
+    row = json.loads(candidate.read_text())
+    if damage == 'fallback':
+        row['fallback_after'] = 1
+    elif damage == 'placement':
+        row['assertions']['checks'][-2]['observed']['device'] = 'cpu'
+    else:
+        path = Path(row['arrays']['path'])
+        with np.load(path) as data:
+            arrays = {key: data[key] for key in data.files}
+        arrays['consumer_input_gradient'] = arrays['consumer_input_gradient'] + 1.0
+        np.savez(path, **arrays)
+        row['arrays']['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+    candidate.write_text(json.dumps(row))
+    with pytest.raises((ValueError, AssertionError)):
+        compare(reference, candidate)
+
+
+def test_sanitize_for_ledger_strips_host_paths():
+    raw = {
+        'run_name': 'sample',
+        'evidence': '/var/external/state/evidence/sample.json',
+        'command': 'tools/run_guide_tasks.py --evidence /opt/host/out/sample.json --asset-root=/var/external/assets',
+        'arrays': {'path': '/var/external/state/evidence/sample.npz', 'sha256': 'a' * 64},
+        'comparison': {'path': '/var/external/state/evidence/compare.json', 'sha256': 'b' * 64},
+        'execution_environment': {'nvcc_path': '/opt/host/cuda/bin/nvcc'},
+        'assertions': {
+            'reported': {
+                'stateful_loader': {'source': '/opt/host/venv/lib/data.py', 'source_sha256': 'c' * 64},
+                'resume': {
+                    'children': [{
+                        'record_path': '/var/external/state/children/checkpoint.json',
+                        'record_sha256': 'd' * 64,
+                        'arrays': {'path': '/var/external/state/children/checkpoint.npz', 'sha256': 'e' * 64},
+                        'stateful_loader': {'source': '/opt/host/venv/lib/data.py'},
+                    }],
+                },
+            },
+        },
+    }
+    clean = _sanitize_for_ledger(raw)
+    serialized = json.dumps(clean)
+    for forbidden in ('/var/external', '/opt/host'):
+        assert forbidden not in serialized
+    assert clean['evidence'] == 'sample.json'
+    assert clean['arrays'] == {'path': 'sample.npz', 'sha256': 'a' * 64}
+    assert clean['comparison'] == {'path': 'compare.json', 'sha256': 'b' * 64}
+    assert clean['assertions']['reported']['resume']['children'][0]['record_path'] == 'checkpoint.json'

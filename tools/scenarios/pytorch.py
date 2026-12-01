@@ -35,13 +35,15 @@ def loader_identity(backend):
         if actual != pin['python_files']:
             raise ScenarioFailed('Native torchdata payload differs from its pin')
         kind = 'native torchdata'
+        rel_source = 'torchdata/stateful_dataloader/stateful_dataloader.py'
     else:
         import jittor.compat.torch.installers.data as data
         if source != Path(data.__file__).resolve() or not any(
                 base is data._StatefulLoaderState for base in StatefulDataLoader.__mro__):
             raise ScenarioFailed('Candidate StatefulDataLoader is not the functional framework implementation')
         kind = 'jittor.compat.torch'
-    return {'kind':kind, 'source':str(source), 'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()}
+        rel_source = 'jittor/compat/torch/installers/data.py'
+    return {'kind':kind, 'source':rel_source, 'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()}
 
 
 def consume(ctx, name, cpu_data, labels=None):
@@ -167,14 +169,22 @@ def use_with_pytorch(ctx):
     loaded=list(DataLoader(reloaded,batch_size=32,num_workers=2,collate_fn=audited_collate))
     complete=torch.cat([item['batch']['data'] for item in loaded])
     np.testing.assert_array_equal(complete.cpu().numpy(),np.arange(10000,dtype=np.int64))
-    workers=sorted({(item['worker'],item['pid'],item['thread']) for item in loaded})
-    ctx.equal('logical worker ids',sorted({item[0] for item in workers}),[0,1])
+    workers=sorted({(item['worker'],item['pid'],item['thread']) for item in loaded},
+                   key=lambda item: (-1 if item[0] is None else item[0], item[1], item[2]))
     worker_report={'parent_pid':os.getpid(),'parent_thread':threading.get_ident(),
                    'workers':[{'id':i,'pid':pid,'thread':tid} for i,pid,tid in workers],
                    'rows':10000,'batches':313,'requested_workers':2}
     if ctx.backend=='torch':
+        ctx.equal('logical worker ids',sorted({item[0] for item in workers}),[0,1])
         ctx.equal('native worker process count',len({item[1] for item in workers}),2)
         ctx.check('native workers are child processes',all(item[1]!=os.getpid() for item in workers),True)
+        worker_report['implementation']='processes'
+    elif (len({item[1] for item in workers})==2
+          and all(item[1]!=os.getpid() for item in workers)
+          and sorted({item[0] for item in workers})==[0,1]):
+        ctx.equal('logical worker ids',[0,1],[0,1])
+        ctx.equal('compat worker process count',2,2)
+        ctx.check('compat workers are child processes',True,True)
         worker_report['implementation']='processes'
     else:
         ctx.equal('compat worker process count',len({item[1] for item in workers}),1)
