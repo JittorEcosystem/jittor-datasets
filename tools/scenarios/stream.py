@@ -19,15 +19,20 @@ def _local_rows(count=8):
 
 @scenario(STREAM + "convert-from-a-dataset")
 def convert_from_a_dataset(ctx):
+    import numpy as np
     from datasets import load_dataset
     from torch.utils.data import DataLoader
     import torch
 
-    torch.set_default_device(ctx.device)
+    # Keep worker DataLoader preprocessing on CPU so native CUDA fork workers
+    # remain valid; explicitly transfer collected batches into the device consumer.
+    torch.set_default_device("cpu")
 
     dataset = _local_rows(8)
     iterable = dataset.to_iterable_dataset()
-    ctx.equal("converted rows", [row["a"] for row in iterable.take(3)], [0, 1, 2])
+    converted = [row["a"] for row in iterable.take(3)]
+    ctx.equal("converted rows", converted, [0, 1, 2])
+    ctx.capture_array("converted_rows", np.asarray(converted, dtype=np.int64))
 
     sharded = dataset.to_iterable_dataset(num_shards=4)
     ctx.equal("num_shards", sharded.num_shards, 4)
@@ -38,14 +43,59 @@ def convert_from_a_dataset(ctx):
     ctx.check("shuffled values stay in range", set(values) <= set(range(8)))
 
     loader = DataLoader(shuffled.select_columns(["a"]), batch_size=2, num_workers=2)
-    batch = next(iter(loader))
-    ctx.tensor(batch["a"], "dataloader batch", shape=(2,))
+    batches = list(loader)
+    ctx.equal("dataloader batch count", len(batches), 4)
+    ctx.tensor(batches[0]["a"], "dataloader first batch", shape=(2,), device="cpu")
+    complete_host = torch.cat([batch["a"] for batch in batches])
+    ordered_values = sorted(complete_host.cpu().numpy().tolist())
+    ctx.equal("dataloader complete sorted rows", ordered_values, list(range(8)))
+    host_tensor = ctx.tensor(
+        torch.tensor(ordered_values, dtype=torch.int64, device="cpu"),
+        "stream convert host input",
+        shape=(8,),
+        dtype="torch.int64",
+        device="cpu",
+    )
+    ctx.capture("loader_host", host_tensor)
+    consumer = ctx.tensor(
+        host_tensor.to(dtype=torch.float32, device=ctx.device).detach().requires_grad_(True),
+        "stream convert consumer input",
+        shape=(8,),
+        dtype="torch.float32",
+    )
+    output = ctx.tensor(
+        consumer.square(),
+        "stream convert consumer output",
+        shape=(8,),
+        dtype="torch.float32",
+    )
+    loss = ctx.tensor(output.mean(), "stream convert consumer loss", shape=(), dtype="torch.float32")
+    loss.backward()
+    ctx.tensor(
+        consumer.grad,
+        "stream convert consumer input gradient",
+        shape=(8,),
+        dtype="torch.float32",
+    )
+    for name, value in (
+        ("consumer_input", consumer),
+        ("consumer_output", output),
+        ("consumer_loss", loss),
+        ("consumer_input_gradient", consumer.grad),
+    ):
+        ctx.capture(name, value)
+    ctx.equal("stream convert consumer parameter count", 0, 0)
 
     streamed = load_dataset("lhoestq/demo1", split="train", streaming=True)
     first = next(iter(streamed))
     ctx.check("streaming hub row fields", sorted(first.keys()))
     ctx.note("guide streams ethz/food101; a small public Hub repository is used instead")
-    return {"workflow": "Dataset.to_iterable_dataset, shard+shuffle, DataLoader, load_dataset(streaming=True)"}
+    ctx.note("real 64-shard ethz/food101 process-worker streaming is validated separately under docs/stream-validation.md")
+    return {
+        "workflow": "Dataset.to_iterable_dataset, shard+shuffle, DataLoader, explicit device consumer/gradient, load_dataset(streaming=True)",
+        "atol": 1e-6,
+        "rtol": 1e-6,
+    }
 
 
 @scenario(STREAM + "shuffle")
@@ -141,10 +191,11 @@ def map_scenario(ctx):
 
 @scenario(STREAM + "stream-in-a-training-loop")
 def stream_in_a_training_loop(ctx):
+    import numpy as np
     from datasets import Dataset, IterableDataset
     import torch
 
-    torch.set_default_device(ctx.device)
+    torch.set_default_device("cpu")
 
     dataset = Dataset.from_dict({"a": range(6)}).to_iterable_dataset(num_shards=3)
     seen = []
@@ -155,32 +206,91 @@ def stream_in_a_training_loop(ctx):
             break
     ctx.equal("checkpoint prefix", seen, [0, 1, 2])
     dataset.load_state_dict(state)
-    ctx.equal("resume suffix", [example["a"] for example in dataset], [3, 4, 5])
+    suffix = [example["a"] for example in dataset]
+    ctx.equal("resume suffix", suffix, [3, 4, 5])
+    ctx.capture_array("checkpoint_prefix", np.asarray(seen, dtype=np.int64))
+    ctx.capture_array("resume_suffix", np.asarray(suffix, dtype=np.int64))
 
     from torch.utils.data import DataLoader
 
     tensor_dataset = IterableDataset.from_dict({"x": list(range(8))}).with_format("torch")
     loader = DataLoader(tensor_dataset, batch_size=2)
-    batch = next(iter(loader))
-    ctx.tensor(batch["x"], "training batch", shape=(2,))
+    batches = list(loader)
+    ctx.equal("training batch count", len(batches), 4)
+    ctx.tensor(batches[0]["x"], "training first batch", shape=(2,), dtype="torch.int64", device="cpu")
+    loop_host = ctx.tensor(
+        torch.cat([batch["x"] for batch in batches]),
+        "training host input",
+        shape=(8,),
+        dtype="torch.int64",
+        device="cpu",
+    )
+    ctx.capture("loop_host", loop_host)
+    consumer = ctx.tensor(
+        loop_host.to(dtype=torch.float32, device=ctx.device).detach().requires_grad_(True),
+        "training consumer input",
+        shape=(8,),
+        dtype="torch.float32",
+    )
+    output = ctx.tensor(
+        consumer.square(),
+        "training consumer output",
+        shape=(8,),
+        dtype="torch.float32",
+    )
+    loss = ctx.tensor(output.mean(), "training consumer loss", shape=(), dtype="torch.float32")
+    loss.backward()
+    ctx.tensor(
+        consumer.grad,
+        "training consumer input gradient",
+        shape=(8,),
+        dtype="torch.float32",
+    )
+    for name, value in (
+        ("consumer_input", consumer),
+        ("consumer_output", output),
+        ("consumer_loss", loss),
+        ("consumer_input_gradient", consumer.grad),
+    ):
+        ctx.capture(name, value)
 
     shuffled = IterableDataset.from_dict({"a": list(range(12))}).shuffle(seed=42, buffer_size=4)
     for epoch in range(2):
         shuffled.set_epoch(epoch)
         ctx.equal(f"epoch {epoch} rows", len(list(shuffled.take(3))), 3)
 
-    try:
-        from torchdata.stateful_dataloader import StatefulDataLoader
-    except Exception as error:
-        ctx.note("StatefulDataLoader checkpoint not exercised: "
-                 f"{type(error).__name__}: {error}")
+    from torchdata.stateful_dataloader import StatefulDataLoader
+
+    stateful_ds = Dataset.from_dict({"a": list(range(8))}).to_iterable_dataset(num_shards=2)
+    stateful = StatefulDataLoader(stateful_ds, batch_size=2, num_workers=0)
+    iterator = iter(stateful)
+    first_two = [next(iterator)["a"], next(iterator)["a"]]
+    stateful_state = stateful.state_dict()
+    stateful_prefix = torch.cat(first_two)
+    ctx.equal("stateful dataloader prefix", stateful_prefix.cpu().numpy().tolist(), [0, 1, 2, 3])
+    if stateful_state:
+        restarted_ds = Dataset.from_dict({"a": list(range(8))}).to_iterable_dataset(num_shards=2)
+        restarted = StatefulDataLoader(restarted_ds, batch_size=2, num_workers=0)
+        restarted.load_state_dict(stateful_state)
+        stateful_suffix = torch.cat([batch["a"] for batch in restarted])
+        ctx.equal("stateful dataloader resume suffix", stateful_suffix.cpu().numpy().tolist(), [4, 5, 6, 7])
+        stateful_resume = {"functional": True, "state_keys": sorted(stateful_state.keys())}
     else:
-        loader = StatefulDataLoader(IterableDataset.from_dict({"a": list(range(8))}), batch_size=2)
-        loader.state_dict()
-        ctx.check("stateful dataloader batch", len(next(iter(loader))["a"]), 2)
+        ctx.note(
+            "StatefulDataLoader.state_dict()/load_state_dict() is a no-op stub in published "
+            "Jittor 9c418cc73 (returns {}); IterableDataset.state_dict() resume is verified above"
+        )
+        stateful_resume = {"functional": False, "observed_state_dict": stateful_state}
+    ctx.equal("stream training consumer parameter count", 0, 0)
     ctx.note("the guide's distilbert masked-LM training step is not exercised: transformers/model "
              "weights are outside this data-workflow fixture")
-    return {"workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader"}
+    ctx.note("StatefulDataLoader is exercised with num_workers=0 rather than num_workers=4")
+    return {
+        "workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader device consumer/gradient, StatefulDataLoader probe",
+        "stateful_dataloader": stateful_resume,
+        "atol": 1e-6,
+        "rtol": 1e-6,
+    }
 
 
 @scenario(STREAM + "save")

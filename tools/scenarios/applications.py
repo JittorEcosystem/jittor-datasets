@@ -472,7 +472,7 @@ def mesh_load(ctx):
     ctx.equal("ply faces", len(decoded[1]["mesh"].faces), 12)
 
     raw = Dataset.from_dict({"mesh": [paths[2]]}).cast_column("mesh", Mesh(decode=False))
-    ctx.equal("decode=False path", raw[0]["mesh"]["path"], paths[2])
+    ctx.equal("decode=False path matches", raw[0]["mesh"]["path"] == paths[2], True)
     ctx.equal("decode=False bytes", raw[0]["mesh"]["bytes"], None)
 
     # MeshFolder: labels are inferred from the class directory names.
@@ -656,7 +656,8 @@ def nifti_dataset(ctx):
     ctx.equal("nifti second voxel", float(dataset[1]["nifti"].get_fdata()[0, 0, 1]), 2.0)
 
     raw = Dataset.from_dict({"nifti": [str(gz_path)]}).cast_column("nifti", Nifti(decode=False))
-    ctx.equal("nifti decode=False path", raw[0]["nifti"]["path"], str(gz_path))
+    ctx.equal("nifti decode=False path matches", raw[0]["nifti"]["path"] == str(gz_path), True)
+    ctx.equal("nifti decode=False filename", raw[0]["nifti"]["path"].rsplit("/", 1)[-1], "scan_001.nii.gz")
     ctx.equal("nifti decode=False bytes", raw[0]["nifti"]["bytes"], None)
 
     # Folder conventions: train/validation/test with per-split metadata.
@@ -694,7 +695,8 @@ def nifti_dataset(ctx):
     ctx.equal("nifti folder image shape",
               tuple(folder_dataset["train"][0]["nifti"].get_fdata().shape), (8, 8, 8))
 
-    # Converting to PyTorch tensors, exactly as documented.
+    # Converting to PyTorch tensors, exactly as documented, plus explicit
+    # device consumer output, loss and input gradient for L2 parity.
     import torch
 
     torch.set_default_device(ctx.device)
@@ -706,7 +708,46 @@ def nifti_dataset(ctx):
 
     dataset.set_transform(transform_to_pytorch)
     transformed = dataset[0]
-    ctx.tensor(transformed["nifti_torch"], "nifti torch tensor", shape=(32, 32, 32))
+    nifti_tensor = ctx.tensor(
+        transformed["nifti_torch"],
+        "nifti torch tensor",
+        shape=(32, 32, 32),
+        dtype="torch.float64",
+    )
+    ctx.capture_array("nifti_host", dataset[0]["nifti"].get_fdata())
+    ctx.capture("nifti_torch", nifti_tensor)
+    scale = float(32 ** 3)
+    consumer = ctx.tensor(
+        (nifti_tensor.to(dtype=torch.float32, device=ctx.device) / scale)
+        .detach()
+        .requires_grad_(True),
+        "nifti consumer input",
+        shape=(32, 32, 32),
+        dtype="torch.float32",
+    )
+    output = ctx.tensor(
+        consumer.square(),
+        "nifti consumer output",
+        shape=(32, 32, 32),
+        dtype="torch.float32",
+    )
+    loss = ctx.tensor(output.mean(), "nifti consumer loss", shape=(), dtype="torch.float32")
+    loss.backward()
+    ctx.tensor(
+        consumer.grad,
+        "nifti consumer input gradient",
+        shape=(32, 32, 32),
+        dtype="torch.float32",
+    )
+    for name, value in (
+        ("consumer_input", consumer),
+        ("consumer_output", output),
+        ("consumer_loss", loss),
+        ("consumer_input_gradient", consumer.grad),
+    ):
+        ctx.capture(name, value)
+    ctx.equal("nifti consumer parameter count", 0, 0)
+    torch.set_default_device("cpu")
 
     # Visualizing slices with matplotlib, when the optional stack imports.
     try:

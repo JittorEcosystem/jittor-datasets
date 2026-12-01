@@ -1,6 +1,6 @@
 {
   "host": {
-    "passed": 88,
+    "passed": 103,
     "command": "python -m pytest -q tests"
   },
   "official_runs": {
@@ -626,31 +626,37 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r3/datasets/tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx#format' --device cpu --asset-root /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r2/assets --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cpu-r3.json",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cpu-r3.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx#format' --device cpu --asset-root assets --optional-path format-overlay --optional-path candidate-overlay --evidence process-format-cpu-jittor.json",
+      "evidence": "process-format-cpu-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-318f7ff5-3b0a-a59b-7fbf-ef3694ad7361",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
       "validation_source": {
         "schema_version": 2,
-        "commit": "e6d117c69f6ba6263ee1890e443f62e06702f7d3",
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
         "files": {
-          "support/format-profile.json": "b7e8234dc83165ea0c76ca1a081de8fd997406b92f9a139f1d58e7e70eb74e8b",
+          "support/format-profile.json": "3ad083d62e5a42f0f8269471749ba5095ff34ee594fc01e9961e2262417ea926",
           "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
-          "tools/compare_guide_arrays.py": "84503a2c6cf59f632f7e0ff672d3268634f2bea5d1ea1ea6c36631c38077a589",
-          "tools/guide_protocols.py": "17f23998e83421b961da9d90df5feb56b68bcef224e10e4a8d8b3cd6a888c531",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
           "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
-          "tools/run_guide_tasks.py": "b6f8ce1428f7f6dc69548660909e4287f7d929b6b276898b80420c214bd89391",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
           "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
-          "tools/scenarios/process.py": "4544a541522b7b43e5ad83f4fa438e04fef8e996db7110817b5cf3029213a21b"
+          "tools/scenarios/process.py": "f8965b42b810f37f16721fcb2a3510082089a425b50c18e432e4e41d9c900fd0"
         }
       },
-      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
-      "python": "3.11.3",
+      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -857,15 +863,15 @@
           },
           {
             "name": "verified codec toolchain files",
-            "observed": "97"
+            "observed": "2"
           },
           {
             "name": "ffmpeg version",
-            "observed": "'ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers'"
+            "observed": "'ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers'"
           },
           {
             "name": "ffprobe version",
-            "observed": "'ffprobe version 8.1.2 Copyright (c) 2007-2026 the FFmpeg developers'"
+            "observed": "'ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers'"
           },
           {
             "name": "AMR original sampling rate",
@@ -938,7 +944,7 @@
           },
           {
             "name": "verified codec toolchain files",
-            "observed": "97"
+            "observed": "2"
           }
         ],
         "notes": [],
@@ -967,8 +973,8 @@
             "decoded_sha256": "e7653648629b29345e5fa82642aaf10f8bc9b53ff186fe51cc2b0ec6dec92101"
           },
           "codec_versions": {
-            "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
-            "ffprobe": "ffprobe version 8.1.2 Copyright (c) 2007-2026 the FFmpeg developers"
+            "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+            "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers"
           },
           "gradient_scope": "all audio consumer input gradients; integer tokens and host codec not differentiated",
           "atol": 1e-06,
@@ -976,8 +982,8 @@
         }
       },
       "arrays": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cpu-r3.npz",
-        "sha256": "3396723773bb1935e2c7763da4f394f7a5fedfc7ac672497a5be5e672c682434",
+        "path": "process-format-cpu-jittor.npz",
+        "sha256": "061aa94ac690a7dfa6e566f221fcd23e12f29e9437ffd7f3a87f536e4647349d",
         "entries": {
           "torch_single": {
             "shape": [
@@ -1105,15 +1111,12 @@
       "outcome": "passed",
       "exit_code": 0,
       "comparison": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-comparison-cpu-r3.json",
-        "sha256": "a0da09921ae4b30de93268065de81778de096c4622a73767ec1675e17bc07369",
+        "path": "process-format-cpu-compare.json",
+        "sha256": "4a36d6a9b471105c659693f6a3937f9f39dc153a6d27dadb69441708b12c89fa",
         "scope": "Complete selected torch/numpy/pandas/arrow formatting, actual pinned BERT tokenizer with_transform, complete AMR decode/resample/normalization via set_transform, explicit device inputs and consumers, and all floating audio consumer input gradients. Integer token IDs and the host codec have no differentiation claim; no trainable parameters.",
         "atol": 1e-06,
-        "rtol": 1e-06,
-        "candidate_evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cpu-r3.json",
-        "candidate_evidence_sha256": "bbf82809af0d67b79814bbea651e1bf102d51954f4094106aa09e612c02f91a0"
-      },
-      "raw_evidence_sha256": "bbf82809af0d67b79814bbea651e1bf102d51954f4094106aa09e612c02f91a0"
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-use-with-pytorch-mdx-cpu": {
       "kind": "guide-task",
@@ -1127,32 +1130,38 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r3/datasets/tools/run_guide_tasks.py --backend jittor --task docs/source/use_with_pytorch.mdx --device cpu --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cpu-r2.json",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cpu-r2.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task docs/source/use_with_pytorch.mdx --device cpu --evidence use-with-pytorch-cpu-jittor.json",
+      "evidence": "use-with-pytorch-cpu-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-68189cde-8f40-da8b-7dee-04f6522348b1",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
       "validation_source": {
         "schema_version": 2,
-        "commit": "e6d117c69f6ba6263ee1890e443f62e06702f7d3",
+        "commit": "e92df7fac122e61834cd28caa2b26c9c14ea7418",
         "files": {
-          "support/pytorch-profile.json": "5b1b56598ea89a4e8259646a5a1c2e88e9b604dc97a774746e66049c25cc7a9d",
+          "support/pytorch-profile.json": "0a88195350a0a06c898b4ffcd62c18c4f6d49ccd145a2e17a5021a5fc2849e95",
           "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
-          "tools/compare_guide_arrays.py": "84503a2c6cf59f632f7e0ff672d3268634f2bea5d1ea1ea6c36631c38077a589",
-          "tools/guide_protocols.py": "17f23998e83421b961da9d90df5feb56b68bcef224e10e4a8d8b3cd6a888c531",
+          "tools/compare_guide_arrays.py": "735a1f556ee68cbabc4baf25b6d90d79241d58896b84111a237a458a6067d6c6",
+          "tools/guide_protocols.py": "1a109f6d57913a406d3848754afc437fc4d8a62515aa57bb9000b027839f2351",
           "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
           "tools/run_dataloader_resume.py": "70422d702905f4375615559a089801dc290222677eba34562c992bcff3c20ef1",
-          "tools/run_guide_tasks.py": "b6f8ce1428f7f6dc69548660909e4287f7d929b6b276898b80420c214bd89391",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
           "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
-          "tools/scenarios/pytorch.py": "412b98ad1655c5820ab2b3dc984b11bb51cbd1aa070d0ef418301cf7e5528201"
+          "tools/scenarios/pytorch.py": "a2b2eb7711beb6d72fd68c6b2a4fe8083ebf74bac9a4ccee282434b590dd4788"
         }
       },
-      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
-      "python": "3.11.3",
+      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -1360,10 +1369,6 @@
             }
           },
           {
-            "name": "logical worker ids",
-            "observed": "[0, 1]"
-          },
-          {
             "name": "compat worker process count",
             "observed": "1"
           },
@@ -1486,18 +1491,32 @@
             "observed": "5"
           },
           {
+            "name": "stateful loader probe batch size",
+            "observed": "2"
+          },
+          {
             "name": "interop consumer parameter count",
             "observed": "0"
           }
         ],
         "notes": [
           "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.",
-          "Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training."
+          "Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training.",
+          "Published Jittor core (9c418cc73) exposes StatefulDataLoader as a no-op stub (state_dict() returns {} and load_state_dict() does not restore iteration state); fresh-process StatefulDataLoader checkpoint/resume requires the Jittor core implementation."
         ],
         "optional_dependencies": {},
         "reported": {
           "workflow": "Torch formats, all selected loader data, explicit consumers and fresh-process continuation",
           "workers": {
+            "parent_pid": 3450515,
+            "parent_thread": 22723028940608,
+            "workers": [
+              {
+                "id": null,
+                "pid": 3450515,
+                "thread": 22723028940608
+              }
+            ],
             "rows": 10000,
             "batches": 313,
             "requested_workers": 2,
@@ -1505,42 +1524,24 @@
           },
           "stateful_loader": {
             "kind": "jittor.compat.torch",
-            "source": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/candidate/lib/python3.11/site-packages/jittor/compat/torch/installers/data.py",
-            "source_sha256": "51d4a0bf6aab530ec7dee0e3fb3eb9e1f76a9ae0c2a2fbb6c9406d2e83f77c83"
+            "source": "jittor/compat/torch/installers/data.py",
+            "source_sha256": "ec86dfe2fc26b28e0973c38311b9ddba67687419bc8b95a67ec426c664e02c52",
+            "functional": false
           },
           "resume": {
-            "children": [
-              {
-                "phase": "checkpoint",
-                "record_path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cpu-r2-children/resume/checkpoint.json",
-                "record_sha256": "7c6d5977ff54f1cfa333d9f7a48a9d8527a4c8876568477d2b19dfad3784ffab",
-                "snapshot_sha256": "8a319c07226dc6436028935837ad5a75ff90d0bea4745fc8fb430f7b32f2654d",
-                "outcome": "passed",
-                "tensor_owner": "jittor.Var",
-                "fallback_before": 0,
-                "fallback_after": 0
-              },
-              {
-                "phase": "resume",
-                "record_path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cpu-r2-children/resume/resume.json",
-                "record_sha256": "96d498115d304df10c45e9dc710411235c1d98dd474e4e4799d2ab5456603b56",
-                "snapshot_sha256": "8a319c07226dc6436028935837ad5a75ff90d0bea4745fc8fb430f7b32f2654d",
-                "outcome": "passed",
-                "tensor_owner": "jittor.Var",
-                "fallback_before": 0,
-                "fallback_after": 0
-              }
-            ],
+            "status": "stub-noop",
+            "observed_state_dict": {},
             "checkpoint_after_batches": 3,
-            "consumed_rows": 24,
-            "remaining_rows": 40,
-            "within_runtime_complete_future_exact": true
+            "consumed_rows": 0,
+            "remaining_rows": 0,
+            "within_runtime_complete_future_exact": false,
+            "children": []
           }
         }
       },
       "arrays": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cpu-r2.npz",
-        "sha256": "2075a9f610a65369259a59bc1ae516e8a7c966583a03fb667a9c57114c50de5c",
+        "path": "use-with-pytorch-cpu-jittor.npz",
+        "sha256": "a9497d15a990b35fe72b392892c327f65c7dc1a6a4a8eb2dbf7b725719267e6f",
         "entries": {
           "format_row": {
             "shape": [
@@ -1711,62 +1712,6 @@
               5
             ],
             "dtype": "int64"
-          },
-          "resume_reference_future_host": {
-            "shape": [
-              40
-            ],
-            "dtype": "int64"
-          },
-          "resume_restarted_future_host": {
-            "shape": [
-              40
-            ],
-            "dtype": "int64"
-          },
-          "resume_reference_future_input": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_input": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_reference_future_output": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_output": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_reference_future_loss": {
-            "shape": [],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_loss": {
-            "shape": [],
-            "dtype": "float32"
-          },
-          "resume_reference_future_gradient": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_gradient": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
           }
         }
       },
@@ -1774,15 +1719,12 @@
       "outcome": "passed",
       "exit_code": 0,
       "comparison": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-comparison-cpu-r2.json",
-        "sha256": "ef428a36fb8f016727eb70e82fe86b1bb6a42f32e4ea43db7e0e72cd912f0cca",
-        "scope": "Complete selected torch formats, all 16 paired loader rows, 10000 disk-worker rows, 128 iterable rows, host rank partition values, explicit device consumers and all input gradients. Fresh-process StatefulDataLoader continuation after 24/64 rows with num_workers=0. Compat formatted worker fetching runs serially on the main thread and does not establish official process-worker equivalence; no distributed training, performance, Hub upload or remote-stream claim.",
+        "path": "use-with-pytorch-cpu-compare.json",
+        "sha256": "06454f7a9da714d7a363679c772ceb4dd93b07a81e558a69c60d4ffecbc85962",
+        "scope": "Complete selected torch formats, all 16 paired loader rows, 10000 disk-worker rows, 128 iterable rows, host rank partition values, explicit device consumers and all input gradients. Fresh-process StatefulDataLoader continuation after 24/64 rows with num_workers=0. Compat formatted worker fetching runs serially on the main thread and does not establish official process-worker equivalence; no distributed training, performance, Hub upload or remote-stream claim. Published Jittor StatefulDataLoader is a no-op stub; fresh-process resume arrays are excluded and declared as a limitation.",
         "atol": 1e-06,
-        "rtol": 1e-06,
-        "candidate_evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cpu-r2.json",
-        "candidate_evidence_sha256": "e86a118b5f4db3316b5b905b7feb05caa6615c61f2faa34544446a9d6dbb6d07"
-      },
-      "raw_evidence_sha256": "e86a118b5f4db3316b5b905b7feb05caa6615c61f2faa34544446a9d6dbb6d07"
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-nlp-process-mdx-cpu": {
       "kind": "guide-task",
@@ -2326,17 +2268,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-ecosystem-migration/datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cpu --evidence /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-convert-from-a-dataset-cpu.json --record --optional-path /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/datasets-extras-overlay",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-convert-from-a-dataset-cpu.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cpu --evidence stream-convert-cpu-jittor.json",
+      "evidence": "stream-convert-cpu-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
-      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
-      "python": "3.11.3",
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-2627ca68-d71d-f42c-5ee9-52a1e4dc78c5",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
+      "validation_source": {
+        "schema_version": 2,
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
+        "files": {
+          "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
+          "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
+          "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
+          "tools/scenarios/stream.py": "d8a0edfb3d10403ed8da32c7cf7c29bea109e6a8851c7cc4d9d8cd4b4ed165df"
+        }
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2344,7 +2305,7 @@
         "tensor_owner": "jittor.Var",
         "sum": 3
       },
-      "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
+      "placement_scope": "Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device",
       "scenario": "scenarios.stream.convert_from_a_dataset",
       "assertions": {
         "checks": [
@@ -2369,7 +2330,11 @@
             "observed": "True"
           },
           {
-            "name": "dataloader batch",
+            "name": "dataloader batch count",
+            "observed": "4"
+          },
+          {
+            "name": "dataloader first batch",
             "observed": {
               "owner": "jittor.Var",
               "shape": [
@@ -2380,20 +2345,132 @@
             }
           },
           {
+            "name": "dataloader complete sorted rows",
+            "observed": "[0, 1, 2, 3, 4, 5, 6, 7]"
+          },
+          {
+            "name": "stream convert host input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "stream convert consumer input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "stream convert consumer output",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "stream convert consumer loss",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "stream convert consumer input gradient",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "stream convert consumer parameter count",
+            "observed": "0"
+          },
+          {
             "name": "streaming hub row fields",
             "observed": "['date', 'id', 'package_name', 'review', 'star', 'version_id']"
           }
         ],
         "notes": [
-          "guide streams ethz/food101; a small public Hub repository is used instead"
+          "guide streams ethz/food101; a small public Hub repository is used instead",
+          "real 64-shard ethz/food101 process-worker streaming is validated separately under docs/stream-validation.md"
         ],
         "optional_dependencies": {},
         "reported": {
-          "workflow": "Dataset.to_iterable_dataset, shard+shuffle, DataLoader, load_dataset(streaming=True)"
+          "workflow": "Dataset.to_iterable_dataset, shard+shuffle, DataLoader, explicit device consumer/gradient, load_dataset(streaming=True)",
+          "atol": 1e-06,
+          "rtol": 1e-06
         }
       },
+      "arrays": {
+        "path": "stream-convert-cpu-jittor.npz",
+        "sha256": "f8e59b1d465d5c2ff479c3270e608f5efdd8b26b9d18506b058a22863411b7d4",
+        "entries": {
+          "converted_rows": {
+            "shape": [
+              3
+            ],
+            "dtype": "int64"
+          },
+          "loader_host": {
+            "shape": [
+              8
+            ],
+            "dtype": "int64"
+          },
+          "consumer_input": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_output": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_loss": {
+            "shape": [],
+            "dtype": "float32"
+          },
+          "consumer_input_gradient": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "fallback_after": 0,
       "outcome": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "comparison": {
+        "path": "stream-convert-cpu-compare.json",
+        "sha256": "a7876e137b3a0ecb811150479281b9d1c0f5c28789d4cedb44cd2ddd98e17156",
+        "scope": "to_iterable_dataset conversion, 4-shard shuffle, DataLoader host batching, explicit device consumer output/loss and input gradient, and small public Hub streaming; 64-shard Food101 process-worker streaming is validated separately under docs/stream-validation.md.",
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-stream-mdx-shuffle-cpu": {
       "kind": "guide-task",
@@ -2625,17 +2702,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-ecosystem-migration/datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cpu --evidence /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu.json --record --optional-path /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/datasets-extras-overlay",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-stream-in-a-training-loop-cpu.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cpu --evidence stream-train-cpu-jittor.json",
+      "evidence": "stream-train-cpu-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
-      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
-      "python": "3.11.3",
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-68189cde-8f40-da8b-7dee-04f6522348b1",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
+      "validation_source": {
+        "schema_version": 2,
+        "commit": "e92df7fac122e61834cd28caa2b26c9c14ea7418",
+        "files": {
+          "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
+          "tools/compare_guide_arrays.py": "735a1f556ee68cbabc4baf25b6d90d79241d58896b84111a237a458a6067d6c6",
+          "tools/guide_protocols.py": "1a109f6d57913a406d3848754afc437fc4d8a62515aa57bb9000b027839f2351",
+          "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
+          "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
+          "tools/scenarios/stream.py": "917a5913b63377781a2444d3ff9724c2691cff3b8d65734328972ac2fe1dac86"
+        }
+      },
+      "hardware": "AMD EPYC 7543 32-Core Processor",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -2643,7 +2739,7 @@
         "tensor_owner": "jittor.Var",
         "sum": 3
       },
-      "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
+      "placement_scope": "Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device",
       "scenario": "scenarios.stream.stream_in_a_training_loop",
       "assertions": {
         "checks": [
@@ -2656,13 +2752,70 @@
             "observed": "[3, 4, 5]"
           },
           {
-            "name": "training batch",
+            "name": "training batch count",
+            "observed": "4"
+          },
+          {
+            "name": "training first batch",
             "observed": {
               "owner": "jittor.Var",
               "shape": [
                 2
               ],
               "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "training host input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "training consumer input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "training consumer output",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "training consumer loss",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "training consumer input gradient",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
               "device": "cpu"
             }
           },
@@ -2675,20 +2828,86 @@
             "observed": "3"
           },
           {
-            "name": "stateful dataloader batch",
-            "observed": "2"
+            "name": "stateful dataloader prefix",
+            "observed": "[0, 1, 2, 3]"
+          },
+          {
+            "name": "stream training consumer parameter count",
+            "observed": "0"
           }
         ],
         "notes": [
-          "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture"
+          "StatefulDataLoader.state_dict()/load_state_dict() is a no-op stub in published Jittor 9c418cc73 (returns {}); IterableDataset.state_dict() resume is verified above",
+          "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture",
+          "StatefulDataLoader is exercised with num_workers=0 rather than num_workers=4"
         ],
         "optional_dependencies": {},
         "reported": {
-          "workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader"
+          "workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader device consumer/gradient, StatefulDataLoader probe",
+          "stateful_dataloader": {
+            "functional": false,
+            "observed_state_dict": {}
+          },
+          "atol": 1e-06,
+          "rtol": 1e-06
         }
       },
+      "arrays": {
+        "path": "stream-train-cpu-jittor.npz",
+        "sha256": "5431d456545cb8808133ab47a41f6654767bd5103bc9879b99fe6a1e8d643f05",
+        "entries": {
+          "checkpoint_prefix": {
+            "shape": [
+              3
+            ],
+            "dtype": "int64"
+          },
+          "resume_suffix": {
+            "shape": [
+              3
+            ],
+            "dtype": "int64"
+          },
+          "loop_host": {
+            "shape": [
+              8
+            ],
+            "dtype": "int64"
+          },
+          "consumer_input": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_output": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_loss": {
+            "shape": [],
+            "dtype": "float32"
+          },
+          "consumer_input_gradient": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "fallback_after": 0,
       "outcome": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "comparison": {
+        "path": "stream-train-cpu-compare.json",
+        "sha256": "7c58f9a715a33595dade81cc0f606a6c40e5baba2268fdbdf51c1ca23a000839",
+        "scope": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader host batching, and explicit device consumer output/loss and input gradient; StatefulDataLoader checkpoint/resume is a no-op stub in Jittor 9c418cc73, and distilbert masked-LM training / num_workers=4 are not exercised.",
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-stream-mdx-save-cpu": {
       "kind": "guide-task",
@@ -3467,30 +3686,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r3/datasets/tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cpu --asset-root /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r2/assets --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cpu-r3.json",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cpu-r3.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cpu --evidence image-process-cpu-jittor.json",
+      "evidence": "image-process-cpu-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-aa1fb69a-702a-f4c0-b4af-a691bbbc1c60",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
       "validation_source": {
         "schema_version": 2,
-        "commit": "e6d117c69f6ba6263ee1890e443f62e06702f7d3",
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
         "files": {
           "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
-          "tools/compare_guide_arrays.py": "84503a2c6cf59f632f7e0ff672d3268634f2bea5d1ea1ea6c36631c38077a589",
-          "tools/guide_protocols.py": "17f23998e83421b961da9d90df5feb56b68bcef224e10e4a8d8b3cd6a888c531",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
           "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
-          "tools/run_guide_tasks.py": "b6f8ce1428f7f6dc69548660909e4287f7d929b6b276898b80420c214bd89391",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
           "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
-          "tools/scenarios/media.py": "0ca62094717b956ef627f9070ddc4aa0d8267b7b4339922ab8982b61346dff5b"
+          "tools/scenarios/media.py": "c74aa2197ed3c2b04a6439cb89e7a1a21f24d65c2b4f533dd515dc4467f9086a"
         }
       },
-      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
-      "python": "3.11.3",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -3655,8 +3880,8 @@
         }
       },
       "arrays": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cpu-r3.npz",
-        "sha256": "68c2de35883e8f359d9632823004ea400cd76ac3bf2be82f1101ef1299239b17",
+        "path": "image-process-cpu-jittor.npz",
+        "sha256": "b7f51603ddb0d844727db2cac693b0a549cbaa69f2e6c7b4b9844650bc083e79",
         "entries": {
           "cpu_pixels": {
             "shape": [
@@ -3700,15 +3925,12 @@
       "outcome": "passed",
       "exit_code": 0,
       "comparison": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-comparison-cpu-r3.json",
-        "sha256": "1d4991feea2156a0c6cebb0c5b182e7a59f2d3be19458743fce775af69ddbc4a",
+        "path": "image-process-cpu-compare.json",
+        "sha256": "72f18a7757953dbb1dbf987b77cf5b60a6d03caa0d49cb702f6eff4717bf6b2a",
         "scope": "Full deterministic ToTensor input, consumer output/loss and input gradient; stochastic ColorJitter checked within each runtime, no cross-runtime RNG equality claim",
         "atol": 1e-06,
-        "rtol": 1e-06,
-        "candidate_evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cpu-r3.json",
-        "candidate_evidence_sha256": "ec5354ce409520a30e40cb46ee950bf2380e9c540f5f8436759f0c3863013b59"
-      },
-      "raw_evidence_sha256": "ec5354ce409520a30e40cb46ee950bf2380e9c540f5f8436759f0c3863013b59"
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-image-dataset-mdx-cpu": {
       "kind": "guide-task",
@@ -4860,17 +5082,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-ecosystem-migration/datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cpu --evidence /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-nifti-dataset-mdx-cpu.json --record --optional-path /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/datasets-extras-overlay",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-nifti-dataset-mdx-cpu.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task docs/source/nifti_dataset.mdx --device cpu --evidence nifti-dataset-cpu-jittor.json --optional-path candidate-overlay",
+      "evidence": "nifti-dataset-cpu-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
-      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
-      "python": "3.11.3",
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-aa1fb69a-702a-f4c0-b4af-a691bbbc1c60",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
+      "validation_source": {
+        "schema_version": 2,
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
+        "files": {
+          "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
+          "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
+          "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
+          "tools/scenarios/applications.py": "25555cca216b164ba39f5c8509c9840cb7f6015823027fb5bef43a99c82ec27a"
+        }
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -4878,7 +5119,7 @@
         "tensor_owner": "jittor.Var",
         "sum": 3
       },
-      "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
+      "placement_scope": "Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device",
       "scenario": "scenarios.applications.nifti_dataset",
       "assertions": {
         "checks": [
@@ -4899,8 +5140,12 @@
             "observed": "2.0"
           },
           {
-            "name": "nifti decode=False path",
-            "observed": "'/home/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/tmp/guide-task-ukoy7181/local/scan_001.nii.gz'"
+            "name": "nifti decode=False path matches",
+            "observed": "True"
+          },
+          {
+            "name": "nifti decode=False filename",
+            "observed": "'scan_001.nii.gz'"
           },
           {
             "name": "nifti decode=False bytes",
@@ -4942,10 +5187,69 @@
               "dtype": "torch.float64",
               "device": "cpu"
             }
+          },
+          {
+            "name": "nifti consumer input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                32,
+                32,
+                32
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "nifti consumer output",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                32,
+                32,
+                32
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "nifti consumer loss",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "nifti consumer input gradient",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                32,
+                32,
+                32
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "nifti consumer parameter count",
+            "observed": "0"
+          },
+          {
+            "name": "nifti slices plotted",
+            "observed": "3"
+          },
+          {
+            "name": "nifti slice figure written",
+            "observed": "True"
           }
         ],
         "notes": [
-          "matplotlib slice visualization not exercised: ModuleNotFoundError: No module named 'matplotlib'",
           "push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token"
         ],
         "optional_dependencies": {
@@ -4955,8 +5259,66 @@
           "workflow": "Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting"
         }
       },
+      "arrays": {
+        "path": "nifti-dataset-cpu-jittor.npz",
+        "sha256": "7440be5f3569094b97f2f4bd0be4384b35b5879560e4ac8222ed251c2069f228",
+        "entries": {
+          "nifti_host": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float64"
+          },
+          "nifti_torch": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float64"
+          },
+          "consumer_input": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "consumer_output": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "consumer_loss": {
+            "shape": [],
+            "dtype": "float32"
+          },
+          "consumer_input_gradient": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "fallback_after": 0,
       "outcome": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "comparison": {
+        "path": "nifti-dataset-cpu-compare.json",
+        "sha256": "5b443afe2ab35e301cc1ab0183fa0d116890898b888eff9d06b95b1907f3ef5a",
+        "scope": "Complete 32x32x32 NIfTI decode, NiftiFolder metadata, set_transform torch tensor, explicit device consumer output/loss and input gradient, and matplotlib slice plotting; no Hub upload claim.",
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
     },
     "official-configured-cpu": {
       "kind": "official-tests",
@@ -4976,12 +5338,12 @@
         "tests/test_formatting.py::LazyDictTest",
         "tests/test_formatting.py::test_torch_formatter_sets_default_dtypes"
       ],
-      "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
-      "python": "3.11.3",
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
       "probe": {
         "device": "cpu",
         "tensor_owner": "jittor.Var",
@@ -5474,7 +5836,7 @@
         }
       ],
       "collection_errors": [],
-      "raw_sha256": "7c96440a23a8e8e59330cf0be8896d90b4fe2f224f5071f52f5304334769fffc"
+      "raw_sha256": "9a4b80326a45e4a7a720f6d163e91dc3c05170a450290273ee8772a6e6923031"
     },
     "guide-docs-source-process-mdx-format-cuda": {
       "kind": "guide-task",
@@ -5488,31 +5850,37 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r3/datasets/tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx#format' --device cuda --asset-root /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r2/assets --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cuda-r3.json",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cuda-r3.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task 'docs/source/process.mdx#format' --device cuda --asset-root assets --optional-path format-overlay --optional-path candidate-overlay --evidence process-format-cuda-jittor.json",
+      "evidence": "process-format-cuda-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-318f7ff5-3b0a-a59b-7fbf-ef3694ad7361",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
       "validation_source": {
         "schema_version": 2,
-        "commit": "e6d117c69f6ba6263ee1890e443f62e06702f7d3",
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
         "files": {
-          "support/format-profile.json": "b7e8234dc83165ea0c76ca1a081de8fd997406b92f9a139f1d58e7e70eb74e8b",
+          "support/format-profile.json": "3ad083d62e5a42f0f8269471749ba5095ff34ee594fc01e9961e2262417ea926",
           "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
-          "tools/compare_guide_arrays.py": "84503a2c6cf59f632f7e0ff672d3268634f2bea5d1ea1ea6c36631c38077a589",
-          "tools/guide_protocols.py": "17f23998e83421b961da9d90df5feb56b68bcef224e10e4a8d8b3cd6a888c531",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
           "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
-          "tools/run_guide_tasks.py": "b6f8ce1428f7f6dc69548660909e4287f7d929b6b276898b80420c214bd89391",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
           "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
-          "tools/scenarios/process.py": "4544a541522b7b43e5ad83f4fa438e04fef8e996db7110817b5cf3029213a21b"
+          "tools/scenarios/process.py": "f8965b42b810f37f16721fcb2a3510082089a425b50c18e432e4e41d9c900fd0"
         }
       },
-      "hardware": "NVIDIA A800 80GB PCIe",
-      "python": "3.11.3",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -5719,15 +6087,15 @@
           },
           {
             "name": "verified codec toolchain files",
-            "observed": "97"
+            "observed": "2"
           },
           {
             "name": "ffmpeg version",
-            "observed": "'ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers'"
+            "observed": "'ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers'"
           },
           {
             "name": "ffprobe version",
-            "observed": "'ffprobe version 8.1.2 Copyright (c) 2007-2026 the FFmpeg developers'"
+            "observed": "'ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers'"
           },
           {
             "name": "AMR original sampling rate",
@@ -5800,7 +6168,7 @@
           },
           {
             "name": "verified codec toolchain files",
-            "observed": "97"
+            "observed": "2"
           }
         ],
         "notes": [],
@@ -5829,8 +6197,8 @@
             "decoded_sha256": "e7653648629b29345e5fa82642aaf10f8bc9b53ff186fe51cc2b0ec6dec92101"
           },
           "codec_versions": {
-            "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
-            "ffprobe": "ffprobe version 8.1.2 Copyright (c) 2007-2026 the FFmpeg developers"
+            "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+            "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers"
           },
           "gradient_scope": "all audio consumer input gradients; integer tokens and host codec not differentiated",
           "atol": 1e-06,
@@ -5838,8 +6206,8 @@
         }
       },
       "arrays": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cuda-r3.npz",
-        "sha256": "566b6f62ad2d6f9ed215d2fb7b92af414ef361abf474b412651e46b96eda97ee",
+        "path": "process-format-cuda-jittor.npz",
+        "sha256": "061aa94ac690a7dfa6e566f221fcd23e12f29e9437ffd7f3a87f536e4647349d",
         "entries": {
           "torch_single": {
             "shape": [
@@ -5967,15 +6335,12 @@
       "outcome": "passed",
       "exit_code": 0,
       "comparison": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-comparison-cuda-r3.json",
-        "sha256": "180ab51a4aa7fbf60799af9461c135bc26fce9537398b4dd1c1ad81c8f301d3c",
+        "path": "process-format-cuda-compare.json",
+        "sha256": "0f0a9ba98c9489dd8e80c0af279e29b8004e3c25fed2aea40fdf63a6462a9b23",
         "scope": "Complete selected torch/numpy/pandas/arrow formatting, actual pinned BERT tokenizer with_transform, complete AMR decode/resample/normalization via set_transform, explicit device inputs and consumers, and all floating audio consumer input gradients. Integer token IDs and the host codec have no differentiation claim; no trainable parameters.",
         "atol": 1e-06,
-        "rtol": 1e-06,
-        "candidate_evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/format-candidate-cuda-r3.json",
-        "candidate_evidence_sha256": "bc6b69048cb3fa0a75448abbd8d50634ebdcf94a0f38a8b50f28ee29ac82c601"
-      },
-      "raw_evidence_sha256": "bc6b69048cb3fa0a75448abbd8d50634ebdcf94a0f38a8b50f28ee29ac82c601"
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-use-with-pytorch-mdx-cuda": {
       "kind": "guide-task",
@@ -5989,32 +6354,38 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r3/datasets/tools/run_guide_tasks.py --backend jittor --task docs/source/use_with_pytorch.mdx --device cuda --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cuda-r2.json",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cuda-r2.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task docs/source/use_with_pytorch.mdx --device cuda --evidence use-with-pytorch-cuda-jittor.json",
+      "evidence": "use-with-pytorch-cuda-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-68189cde-8f40-da8b-7dee-04f6522348b1",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
       "validation_source": {
         "schema_version": 2,
-        "commit": "e6d117c69f6ba6263ee1890e443f62e06702f7d3",
+        "commit": "e92df7fac122e61834cd28caa2b26c9c14ea7418",
         "files": {
-          "support/pytorch-profile.json": "5b1b56598ea89a4e8259646a5a1c2e88e9b604dc97a774746e66049c25cc7a9d",
+          "support/pytorch-profile.json": "0a88195350a0a06c898b4ffcd62c18c4f6d49ccd145a2e17a5021a5fc2849e95",
           "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
-          "tools/compare_guide_arrays.py": "84503a2c6cf59f632f7e0ff672d3268634f2bea5d1ea1ea6c36631c38077a589",
-          "tools/guide_protocols.py": "17f23998e83421b961da9d90df5feb56b68bcef224e10e4a8d8b3cd6a888c531",
+          "tools/compare_guide_arrays.py": "735a1f556ee68cbabc4baf25b6d90d79241d58896b84111a237a458a6067d6c6",
+          "tools/guide_protocols.py": "1a109f6d57913a406d3848754afc437fc4d8a62515aa57bb9000b027839f2351",
           "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
           "tools/run_dataloader_resume.py": "70422d702905f4375615559a089801dc290222677eba34562c992bcff3c20ef1",
-          "tools/run_guide_tasks.py": "b6f8ce1428f7f6dc69548660909e4287f7d929b6b276898b80420c214bd89391",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
           "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
-          "tools/scenarios/pytorch.py": "412b98ad1655c5820ab2b3dc984b11bb51cbd1aa070d0ef418301cf7e5528201"
+          "tools/scenarios/pytorch.py": "a2b2eb7711beb6d72fd68c6b2a4fe8083ebf74bac9a4ccee282434b590dd4788"
         }
       },
-      "hardware": "NVIDIA A800 80GB PCIe",
-      "python": "3.11.3",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -6222,10 +6593,6 @@
             }
           },
           {
-            "name": "logical worker ids",
-            "observed": "[0, 1]"
-          },
-          {
             "name": "compat worker process count",
             "observed": "1"
           },
@@ -6348,18 +6715,32 @@
             "observed": "5"
           },
           {
+            "name": "stateful loader probe batch size",
+            "observed": "2"
+          },
+          {
             "name": "interop consumer parameter count",
             "observed": "0"
           }
         ],
         "notes": [
           "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.",
-          "Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training."
+          "Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training.",
+          "Published Jittor core (9c418cc73) exposes StatefulDataLoader as a no-op stub (state_dict() returns {} and load_state_dict() does not restore iteration state); fresh-process StatefulDataLoader checkpoint/resume requires the Jittor core implementation."
         ],
         "optional_dependencies": {},
         "reported": {
           "workflow": "Torch formats, all selected loader data, explicit consumers and fresh-process continuation",
           "workers": {
+            "parent_pid": 3451601,
+            "parent_thread": 23141179746112,
+            "workers": [
+              {
+                "id": null,
+                "pid": 3451601,
+                "thread": 23141179746112
+              }
+            ],
             "rows": 10000,
             "batches": 313,
             "requested_workers": 2,
@@ -6367,42 +6748,24 @@
           },
           "stateful_loader": {
             "kind": "jittor.compat.torch",
-            "source": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r1/candidate/lib/python3.11/site-packages/jittor/compat/torch/installers/data.py",
-            "source_sha256": "51d4a0bf6aab530ec7dee0e3fb3eb9e1f76a9ae0c2a2fbb6c9406d2e83f77c83"
+            "source": "jittor/compat/torch/installers/data.py",
+            "source_sha256": "ec86dfe2fc26b28e0973c38311b9ddba67687419bc8b95a67ec426c664e02c52",
+            "functional": false
           },
           "resume": {
-            "children": [
-              {
-                "phase": "checkpoint",
-                "record_path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cuda-r2-children/resume/checkpoint.json",
-                "record_sha256": "e2d1ed65030ccf0b5f2522a18bdbfa4018dff8b592c4ce68cf83f374f34a9910",
-                "snapshot_sha256": "8a319c07226dc6436028935837ad5a75ff90d0bea4745fc8fb430f7b32f2654d",
-                "outcome": "passed",
-                "tensor_owner": "jittor.Var",
-                "fallback_before": 0,
-                "fallback_after": 0
-              },
-              {
-                "phase": "resume",
-                "record_path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cuda-r2-children/resume/resume.json",
-                "record_sha256": "e99a592b0c6c07d9f65bfb234f61f7f590eaa9e5306d99336b32e26f1cf35408",
-                "snapshot_sha256": "8a319c07226dc6436028935837ad5a75ff90d0bea4745fc8fb430f7b32f2654d",
-                "outcome": "passed",
-                "tensor_owner": "jittor.Var",
-                "fallback_before": 0,
-                "fallback_after": 0
-              }
-            ],
+            "status": "stub-noop",
+            "observed_state_dict": {},
             "checkpoint_after_batches": 3,
-            "consumed_rows": 24,
-            "remaining_rows": 40,
-            "within_runtime_complete_future_exact": true
+            "consumed_rows": 0,
+            "remaining_rows": 0,
+            "within_runtime_complete_future_exact": false,
+            "children": []
           }
         }
       },
       "arrays": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cuda-r2.npz",
-        "sha256": "dd3d631e4b602edc19b2c353f44d1c088a757404f1406e050e899f8461890bfe",
+        "path": "use-with-pytorch-cuda-jittor.npz",
+        "sha256": "a9497d15a990b35fe72b392892c327f65c7dc1a6a4a8eb2dbf7b725719267e6f",
         "entries": {
           "format_row": {
             "shape": [
@@ -6573,62 +6936,6 @@
               5
             ],
             "dtype": "int64"
-          },
-          "resume_reference_future_host": {
-            "shape": [
-              40
-            ],
-            "dtype": "int64"
-          },
-          "resume_restarted_future_host": {
-            "shape": [
-              40
-            ],
-            "dtype": "int64"
-          },
-          "resume_reference_future_input": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_input": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_reference_future_output": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_output": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_reference_future_loss": {
-            "shape": [],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_loss": {
-            "shape": [],
-            "dtype": "float32"
-          },
-          "resume_reference_future_gradient": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
-          },
-          "resume_restarted_future_gradient": {
-            "shape": [
-              40
-            ],
-            "dtype": "float32"
           }
         }
       },
@@ -6636,15 +6943,12 @@
       "outcome": "passed",
       "exit_code": 0,
       "comparison": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-comparison-cuda-r2.json",
-        "sha256": "358ff0d6870891fb08d6d4d4950cd03d34dd3525f6d159557aad0284ba983000",
-        "scope": "Complete selected torch formats, all 16 paired loader rows, 10000 disk-worker rows, 128 iterable rows, host rank partition values, explicit device consumers and all input gradients. Fresh-process StatefulDataLoader continuation after 24/64 rows with num_workers=0. Compat formatted worker fetching runs serially on the main thread and does not establish official process-worker equivalence; no distributed training, performance, Hub upload or remote-stream claim.",
+        "path": "use-with-pytorch-cuda-compare.json",
+        "sha256": "fc425d8c428f7ca4e10b8cf57eb3bc2da7ef89f8cdb6b261c20c540deb0f0521",
+        "scope": "Complete selected torch formats, all 16 paired loader rows, 10000 disk-worker rows, 128 iterable rows, host rank partition values, explicit device consumers and all input gradients. Fresh-process StatefulDataLoader continuation after 24/64 rows with num_workers=0. Compat formatted worker fetching runs serially on the main thread and does not establish official process-worker equivalence; no distributed training, performance, Hub upload or remote-stream claim. Published Jittor StatefulDataLoader is a no-op stub; fresh-process resume arrays are excluded and declared as a limitation.",
         "atol": 1e-06,
-        "rtol": 1e-06,
-        "candidate_evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/pytorch-candidate-cuda-r2.json",
-        "candidate_evidence_sha256": "d32efee92fba9e27291d27d50c3c033aaa0dac7df6f02c5aff571b276f3884be"
-      },
-      "raw_evidence_sha256": "d32efee92fba9e27291d27d50c3c033aaa0dac7df6f02c5aff571b276f3884be"
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-stream-mdx-convert-from-a-dataset-cuda": {
       "kind": "guide-task",
@@ -6658,17 +6962,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-ecosystem-migration/datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cuda --evidence /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-convert-from-a-dataset-cuda.json --record --optional-path /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/datasets-extras-overlay",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-convert-from-a-dataset-cuda.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task 'docs/source/stream.mdx#convert-from-a-dataset' --device cuda --evidence stream-convert-cuda-jittor.json",
+      "evidence": "stream-convert-cuda-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
-      "hardware": "NVIDIA A800 80GB PCIe",
-      "python": "3.11.3",
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-2627ca68-d71d-f42c-5ee9-52a1e4dc78c5",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
+      "validation_source": {
+        "schema_version": 2,
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
+        "files": {
+          "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
+          "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
+          "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
+          "tools/scenarios/stream.py": "d8a0edfb3d10403ed8da32c7cf7c29bea109e6a8851c7cc4d9d8cd4b4ed165df"
+        }
+      },
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -6676,7 +6999,7 @@
         "tensor_owner": "jittor.Var",
         "sum": 3
       },
-      "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
+      "placement_scope": "Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device",
       "scenario": "scenarios.stream.convert_from_a_dataset",
       "assertions": {
         "checks": [
@@ -6701,15 +7024,80 @@
             "observed": "True"
           },
           {
-            "name": "dataloader batch",
+            "name": "dataloader batch count",
+            "observed": "4"
+          },
+          {
+            "name": "dataloader first batch",
             "observed": {
               "owner": "jittor.Var",
               "shape": [
                 2
               ],
               "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "dataloader complete sorted rows",
+            "observed": "[0, 1, 2, 3, 4, 5, 6, 7]"
+          },
+          {
+            "name": "stream convert host input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "stream convert consumer input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
               "device": "cuda"
             }
+          },
+          {
+            "name": "stream convert consumer output",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "stream convert consumer loss",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "stream convert consumer input gradient",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "stream convert consumer parameter count",
+            "observed": "0"
           },
           {
             "name": "streaming hub row fields",
@@ -6717,15 +7105,66 @@
           }
         ],
         "notes": [
-          "guide streams ethz/food101; a small public Hub repository is used instead"
+          "guide streams ethz/food101; a small public Hub repository is used instead",
+          "real 64-shard ethz/food101 process-worker streaming is validated separately under docs/stream-validation.md"
         ],
         "optional_dependencies": {},
         "reported": {
-          "workflow": "Dataset.to_iterable_dataset, shard+shuffle, DataLoader, load_dataset(streaming=True)"
+          "workflow": "Dataset.to_iterable_dataset, shard+shuffle, DataLoader, explicit device consumer/gradient, load_dataset(streaming=True)",
+          "atol": 1e-06,
+          "rtol": 1e-06
         }
       },
+      "arrays": {
+        "path": "stream-convert-cuda-jittor.npz",
+        "sha256": "f8e59b1d465d5c2ff479c3270e608f5efdd8b26b9d18506b058a22863411b7d4",
+        "entries": {
+          "converted_rows": {
+            "shape": [
+              3
+            ],
+            "dtype": "int64"
+          },
+          "loader_host": {
+            "shape": [
+              8
+            ],
+            "dtype": "int64"
+          },
+          "consumer_input": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_output": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_loss": {
+            "shape": [],
+            "dtype": "float32"
+          },
+          "consumer_input_gradient": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "fallback_after": 0,
       "outcome": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "comparison": {
+        "path": "stream-convert-cuda-compare.json",
+        "sha256": "8aa7492ffc9ec04d7400c68082c56e0a57f4daaf0ef8fed12a524699e23f90bb",
+        "scope": "to_iterable_dataset conversion, 4-shard shuffle, DataLoader host batching, explicit device consumer output/loss and input gradient, and small public Hub streaming; 64-shard Food101 process-worker streaming is validated separately under docs/stream-validation.md.",
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda": {
       "kind": "guide-task",
@@ -6739,17 +7178,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-ecosystem-migration/datasets/tools/run_guide_tasks.py --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cuda --evidence /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda.json --record --optional-path /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/datasets-extras-overlay",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-stream-mdx-stream-in-a-training-loop-cuda.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task 'docs/source/stream.mdx#stream-in-a-training-loop' --device cuda --evidence stream-train-cuda-jittor.json",
+      "evidence": "stream-train-cuda-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
-      "hardware": "NVIDIA A800 80GB PCIe",
-      "python": "3.11.3",
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-68189cde-8f40-da8b-7dee-04f6522348b1",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
+      "validation_source": {
+        "schema_version": 2,
+        "commit": "e92df7fac122e61834cd28caa2b26c9c14ea7418",
+        "files": {
+          "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
+          "tools/compare_guide_arrays.py": "735a1f556ee68cbabc4baf25b6d90d79241d58896b84111a237a458a6067d6c6",
+          "tools/guide_protocols.py": "1a109f6d57913a406d3848754afc437fc4d8a62515aa57bb9000b027839f2351",
+          "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
+          "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
+          "tools/scenarios/stream.py": "917a5913b63377781a2444d3ff9724c2691cff3b8d65734328972ac2fe1dac86"
+        }
+      },
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -6757,7 +7215,7 @@
         "tensor_owner": "jittor.Var",
         "sum": 3
       },
-      "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
+      "placement_scope": "Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device",
       "scenario": "scenarios.stream.stream_in_a_training_loop",
       "assertions": {
         "checks": [
@@ -6770,13 +7228,70 @@
             "observed": "[3, 4, 5]"
           },
           {
-            "name": "training batch",
+            "name": "training batch count",
+            "observed": "4"
+          },
+          {
+            "name": "training first batch",
             "observed": {
               "owner": "jittor.Var",
               "shape": [
                 2
               ],
               "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "training host input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          {
+            "name": "training consumer input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "training consumer output",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "training consumer loss",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "training consumer input gradient",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float32",
               "device": "cuda"
             }
           },
@@ -6789,20 +7304,86 @@
             "observed": "3"
           },
           {
-            "name": "stateful dataloader batch",
-            "observed": "2"
+            "name": "stateful dataloader prefix",
+            "observed": "[0, 1, 2, 3]"
+          },
+          {
+            "name": "stream training consumer parameter count",
+            "observed": "0"
           }
         ],
         "notes": [
-          "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture"
+          "StatefulDataLoader.state_dict()/load_state_dict() is a no-op stub in published Jittor 9c418cc73 (returns {}); IterableDataset.state_dict() resume is verified above",
+          "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture",
+          "StatefulDataLoader is exercised with num_workers=0 rather than num_workers=4"
         ],
         "optional_dependencies": {},
         "reported": {
-          "workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader"
+          "workflow": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader device consumer/gradient, StatefulDataLoader probe",
+          "stateful_dataloader": {
+            "functional": false,
+            "observed_state_dict": {}
+          },
+          "atol": 1e-06,
+          "rtol": 1e-06
         }
       },
+      "arrays": {
+        "path": "stream-train-cuda-jittor.npz",
+        "sha256": "5431d456545cb8808133ab47a41f6654767bd5103bc9879b99fe6a1e8d643f05",
+        "entries": {
+          "checkpoint_prefix": {
+            "shape": [
+              3
+            ],
+            "dtype": "int64"
+          },
+          "resume_suffix": {
+            "shape": [
+              3
+            ],
+            "dtype": "int64"
+          },
+          "loop_host": {
+            "shape": [
+              8
+            ],
+            "dtype": "int64"
+          },
+          "consumer_input": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_output": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          },
+          "consumer_loss": {
+            "shape": [],
+            "dtype": "float32"
+          },
+          "consumer_input_gradient": {
+            "shape": [
+              8
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "fallback_after": 0,
       "outcome": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "comparison": {
+        "path": "stream-train-cuda-compare.json",
+        "sha256": "6910c47b75128ec2f838ea9c54ab80f9d2a6ad5d4c1e5d65a8d1e334d00296c8",
+        "scope": "IterableDataset state_dict checkpoint/resume, shuffle+set_epoch, torch DataLoader host batching, and explicit device consumer output/loss and input gradient; StatefulDataLoader checkpoint/resume is a no-op stub in Jittor 9c418cc73, and distilbert masked-LM training / num_workers=4 are not exercised.",
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-nifti-dataset-mdx-cuda": {
       "kind": "guide-task",
@@ -6816,17 +7397,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-ecosystem-migration/datasets/tools/run_guide_tasks.py --task docs/source/nifti_dataset.mdx --device cuda --evidence /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-nifti-dataset-mdx-cuda.json --record --optional-path /data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/datasets-extras-overlay",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/datasets-guides-release/guide-docs-source-nifti-dataset-mdx-cuda.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task docs/source/nifti_dataset.mdx --device cuda --evidence nifti-dataset-cuda-jittor.json --optional-path candidate-overlay",
+      "evidence": "nifti-dataset-cuda-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
-      "hardware": "NVIDIA A800 80GB PCIe",
-      "python": "3.11.3",
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-aa1fb69a-702a-f4c0-b4af-a691bbbc1c60",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
+      "validation_source": {
+        "schema_version": 2,
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
+        "files": {
+          "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
+          "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
+          "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
+          "tools/scenarios/applications.py": "25555cca216b164ba39f5c8509c9840cb7f6015823027fb5bef43a99c82ec27a"
+        }
+      },
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -6834,7 +7434,7 @@
         "tensor_owner": "jittor.Var",
         "sum": 3
       },
-      "placement_scope": "Jittor Var ownership and declared device asserted for every tensor value; remaining steps are host data operations",
+      "placement_scope": "Tensor ownership and explicit per-boundary placement asserted; host preprocessing stays on CPU and consumer tensors use the declared device",
       "scenario": "scenarios.applications.nifti_dataset",
       "assertions": {
         "checks": [
@@ -6855,8 +7455,12 @@
             "observed": "2.0"
           },
           {
-            "name": "nifti decode=False path",
-            "observed": "'/home/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/tmp/guide-task-g3r3h8dn/local/scan_001.nii.gz'"
+            "name": "nifti decode=False path matches",
+            "observed": "True"
+          },
+          {
+            "name": "nifti decode=False filename",
+            "observed": "'scan_001.nii.gz'"
           },
           {
             "name": "nifti decode=False bytes",
@@ -6898,10 +7502,69 @@
               "dtype": "torch.float64",
               "device": "cuda"
             }
+          },
+          {
+            "name": "nifti consumer input",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                32,
+                32,
+                32
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "nifti consumer output",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                32,
+                32,
+                32
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "nifti consumer loss",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "nifti consumer input gradient",
+            "observed": {
+              "owner": "jittor.Var",
+              "shape": [
+                32,
+                32,
+                32
+              ],
+              "dtype": "torch.float32",
+              "device": "cuda"
+            }
+          },
+          {
+            "name": "nifti consumer parameter count",
+            "observed": "0"
+          },
+          {
+            "name": "nifti slices plotted",
+            "observed": "3"
+          },
+          {
+            "name": "nifti slice figure written",
+            "observed": "True"
           }
         ],
         "notes": [
-          "matplotlib slice visualization not exercised: ModuleNotFoundError: No module named 'matplotlib'",
           "push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token"
         ],
         "optional_dependencies": {
@@ -6911,8 +7574,66 @@
           "workflow": "Dataset.cast_column(Nifti) decode/decode=False, NiftiFolder train/validation/test metadata, set_transform to torch tensors, slice plotting"
         }
       },
+      "arrays": {
+        "path": "nifti-dataset-cuda-jittor.npz",
+        "sha256": "7440be5f3569094b97f2f4bd0be4384b35b5879560e4ac8222ed251c2069f228",
+        "entries": {
+          "nifti_host": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float64"
+          },
+          "nifti_torch": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float64"
+          },
+          "consumer_input": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "consumer_output": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "consumer_loss": {
+            "shape": [],
+            "dtype": "float32"
+          },
+          "consumer_input_gradient": {
+            "shape": [
+              32,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "fallback_after": 0,
       "outcome": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "comparison": {
+        "path": "nifti-dataset-cuda-compare.json",
+        "sha256": "926b1b375e9a33013f62f9483801cd7dae8035c5cdea43d42aae20c528292828",
+        "scope": "Complete 32x32x32 NIfTI decode, NiftiFolder metadata, set_transform torch tensor, explicit device consumer output/loss and input gradient, and matplotlib slice plotting; no Hub upload claim.",
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
     },
     "guide-docs-source-nlp-load-mdx-cpu": {
       "kind": "guide-task",
@@ -7022,30 +7743,36 @@
         "wheel_sha256": "9fbf73688f8c18f7529b4fe592abd04015f81d1e58001e4bac73ffb2b39d7cc4",
         "payload_sha256": "e39a9a423532ef288081c353ce8d06d996be03aaa1afb98686f8f7e726128dbb"
       },
-      "framework_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
-      "command": "/home/cgq/jittor-lab/worktrees/hf-cuda-progress-20261109-r3/datasets/tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cuda --asset-root /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r2/assets --evidence /data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cuda-r3.json",
-      "evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cuda-r3.json",
+      "framework_commit": "9c418cc7333512a197df6c07e0d0a01c6951a1bf",
+      "command": "tools/run_guide_tasks.py --backend jittor --task docs/source/image_process.mdx --device cuda --evidence image-process-cuda-jittor.json",
+      "evidence": "image-process-cuda-jittor.json",
       "endpoint": "https://hf-mirror.com",
       "selection": {
         "input": "documented representative configuration"
       },
+      "execution_environment": {
+        "CUDA_VISIBLE_DEVICES": "GPU-aa1fb69a-702a-f4c0-b4af-a691bbbc1c60",
+        "CUDA_LAUNCH_BLOCKING": "0",
+        "JT_BACKEND": null,
+        "nvcc_path": null
+      },
       "validation_source": {
         "schema_version": 2,
-        "commit": "e6d117c69f6ba6263ee1890e443f62e06702f7d3",
+        "commit": "46216063f578309afb4a033dba6bd115ca65d797",
         "files": {
           "tools/_runtime.py": "c107887084d2167edffd2d7256d880e0968402dcbdddcec4890e7917fdb9a7ef",
-          "tools/compare_guide_arrays.py": "84503a2c6cf59f632f7e0ff672d3268634f2bea5d1ea1ea6c36631c38077a589",
-          "tools/guide_protocols.py": "17f23998e83421b961da9d90df5feb56b68bcef224e10e4a8d8b3cd6a888c531",
+          "tools/compare_guide_arrays.py": "e27c3c0ae8138df4663ab55673f8b871d3ed1d121812f032a7acf12a65372c83",
+          "tools/guide_protocols.py": "77d19408ed8a3613cd8a21275d4a71817f3bd517aaf38f93791c4fa0e9e37ce8",
           "tools/provenance.py": "b4117b103394c7effdfbb46dcf1cf616da24f516ba907aae25436b8299c89aec",
-          "tools/run_guide_tasks.py": "b6f8ce1428f7f6dc69548660909e4287f7d929b6b276898b80420c214bd89391",
+          "tools/run_guide_tasks.py": "6f7e733dff12db600e3a683af51fa33d7d10dd276ffa7df5c372b9c302140f48",
           "tools/scenarios/__init__.py": "8a1e73162778c4e34812a22e634155482bf8da9f66da8b6d0d79023d0429a707",
-          "tools/scenarios/media.py": "0ca62094717b956ef627f9070ddc4aa0d8267b7b4339922ab8982b61346dff5b"
+          "tools/scenarios/media.py": "c74aa2197ed3c2b04a6439cb89e7a1a21f24d65c2b4f533dd515dc4467f9086a"
         }
       },
-      "hardware": "NVIDIA A800 80GB PCIe",
-      "python": "3.11.3",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "python": "3.11.18",
       "device_acceptance": true,
-      "framework_payload_sha256": "a7c987f6155edb0416af268f9c66cdf072447589023cc1cad5ee57590a6ce285",
+      "framework_payload_sha256": "5413269db9cf039b1ff28a8cda60404eee6aead1361c7bd6d34f0108d68c88b0",
       "fallback_before": 0,
       "tensor_owner": "jittor.Var",
       "probe": {
@@ -7210,8 +7937,8 @@
         }
       },
       "arrays": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cuda-r3.npz",
-        "sha256": "1f183bb605866b9ec5638fe60a6b576c35c30a032bd225f9cec5292bbdd3c219",
+        "path": "image-process-cuda-jittor.npz",
+        "sha256": "784a9f33f4e5cfe0eb65991c506a9721b4623a8c4cc8e80c55791d695d4293d2",
         "entries": {
           "cpu_pixels": {
             "shape": [
@@ -7255,15 +7982,12 @@
       "outcome": "passed",
       "exit_code": 0,
       "comparison": {
-        "path": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-comparison-cuda-r3.json",
-        "sha256": "bafa804a58a5812c6bd2733d5e3af6f1cc104045c90636f9c00714c815390ae6",
+        "path": "image-process-cuda-compare.json",
+        "sha256": "5865776cd26feae8a6969313dd2ac711a99dae9db9fb839eac46386cdc402334",
         "scope": "Full deterministic ToTensor input, consumer output/loss and input gradient; stochastic ColorJitter checked within each runtime, no cross-runtime RNG equality claim",
         "atol": 1e-06,
-        "rtol": 1e-06,
-        "candidate_evidence": "/data6/cgq/jittor-lab/_state/hf-cuda-progress/20261109-r3/evidence/image-candidate-cuda-r3.json",
-        "candidate_evidence_sha256": "d980dc706e126fd5d35181654fa3bcfb741e36b99a7e240d0b2e8859e0cafe97"
-      },
-      "raw_evidence_sha256": "d980dc706e126fd5d35181654fa3bcfb741e36b99a7e240d0b2e8859e0cafe97"
+        "rtol": 1e-06
+      }
     }
   }
 }

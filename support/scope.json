@@ -2315,9 +2315,8 @@
       ],
       "official_title": "Create a medical imaging dataset",
       "entry_kind": "official-guide",
-      "declared_scope": "Nifti 解码、文件夹元数据与 torch 转换 / Nifti decode, folder metadata and torch conversion",
-      "scope_exclusions": "push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token",
-      "limitations": "matplotlib slice visualization not exercised: ModuleNotFoundError: No module named 'matplotlib'; push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token"
+      "declared_scope": "Nifti 解码、文件夹元数据、torch 转换、设备消费者/梯度与 matplotlib 切片绘制 / Nifti decode, folder metadata, torch conversion, explicit device consumer/gradient and matplotlib slice plotting",
+      "scope_exclusions": "push_to_hub/loading a personal Hub NIfTI repository is not exercised: it needs an authenticated Hub write token"
     },
     {
       "backends": {
@@ -2734,9 +2733,9 @@
         "convert-from-a-dataset",
         "column-indexing"
       ],
-      "declared_scope": "to_iterable_dataset、分片、shuffle 与列索引 / to_iterable_dataset, sharding, shuffle and column indexing",
+      "declared_scope": "to_iterable_dataset、分片、shuffle、列索引与设备消费者/梯度 / to_iterable_dataset, sharding, shuffle, column indexing and explicit device consumer/gradient",
       "scope_exclusions": "guide streams ethz/food101; a small public Hub repository is used instead",
-      "limitations": "guide streams ethz/food101; a small public Hub repository is used instead"
+      "limitations": "real 64-shard ethz/food101 process-worker streaming is validated separately under docs/stream-validation.md"
     },
     {
       "backends": {
@@ -2900,9 +2899,9 @@
       "sections": [
         "stream-in-a-training-loop"
       ],
-      "declared_scope": "DataLoader 迭代、set_epoch 与 state_dict 恢复 / DataLoader iteration, set_epoch and state_dict resume",
+      "declared_scope": "DataLoader 迭代、set_epoch、IterableDataset state_dict 恢复与设备消费者/梯度 / DataLoader iteration, set_epoch, IterableDataset state_dict resume and explicit device consumer/gradient",
       "scope_exclusions": "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture",
-      "limitations": "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture"
+      "limitations": "StatefulDataLoader.state_dict()/load_state_dict() is a no-op stub in published Jittor 9c418cc73 (returns {}); IterableDataset.state_dict() resume is verified above; StatefulDataLoader is exercised with num_workers=0 rather than num_workers=4"
     },
     {
       "backends": {
@@ -2992,15 +2991,15 @@
         },
         "cuda": {
           "status": "not_applicable",
-          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "rocm": {
           "status": "not_applicable",
-          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         },
         "ascend": {
           "status": "not_applicable",
-          "scope": "阻塞在 CPU 侧依赖；官方 guide 不涉及张量设备放置 / blocked on a CPU-side dependency; the official guide documents no tensor device placement"
+          "scope": "主机侧数据/IO 工作流，官方 guide 不涉及张量设备放置 / host-side data and I/O workflow; the official guide documents no tensor device placement"
         }
       },
       "id": "task:docs/source/tsfile_load.mdx",
@@ -3187,7 +3186,7 @@
       "official_title": "Use with PyTorch",
       "entry_kind": "official-guide",
       "declared_scope": "torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split；完整选定格式、16/10000/128 行加载及设备消费者、num_workers=0 恢复的全新进程后续轨迹 / complete selected formats, 16/10000/128 loaded rows and device consumers, fresh-process continuation for a num_workers=0 iterable checkpoint",
-      "limitations": "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.; Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training."
+      "limitations": "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.; Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training.; Published Jittor core (9c418cc73) exposes StatefulDataLoader as a no-op stub (state_dict() returns {} and load_state_dict() does not restore iteration state); fresh-process StatefulDataLoader checkpoint/resume requires the Jittor core implementation."
     },
     {
       "backends": {

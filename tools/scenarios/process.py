@@ -303,15 +303,27 @@ def format_scenario(ctx):
     codec = json.loads(codec_path.read_text())
 
     def verify_codec_files():
-        for name, expected in codec["files_sha256"].items():
-            if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
-                raise ScenarioFailed("Codec toolchain changed: " + Path(name).name)
-        ctx.check("verified codec toolchain files", len(codec["files_sha256"]))
+        if "tools_sha256" in codec:
+            for tool_name, expected in codec["tools_sha256"].items():
+                executable = shutil.which(tool_name)
+                if not executable:
+                    raise ScenarioBlocked("Select the hash-locked codec tool on PATH: " + tool_name)
+                if hashlib.sha256(Path(executable).read_bytes()).hexdigest() != expected:
+                    raise ScenarioFailed("Codec toolchain changed: " + tool_name)
+            ctx.check("verified codec toolchain files", len(codec["tools_sha256"]))
+        else:
+            for name, expected in codec["files_sha256"].items():
+                if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
+                    raise ScenarioFailed("Codec toolchain changed: " + Path(name).name)
+            ctx.check("verified codec toolchain files", len(codec["files_sha256"]))
 
     verify_codec_files()
     for name, expected in profile["codec"]["versions"].items():
         executable = shutil.which(name)
-        if executable not in codec["files_sha256"]:
+        if "tools_sha256" in codec:
+            if not executable or name not in codec["tools_sha256"]:
+                raise ScenarioBlocked("Select the hash-locked codec tool on PATH: " + name)
+        elif executable not in codec["files_sha256"]:
             raise ScenarioBlocked("Select the hash-locked codec tool on PATH: " + name)
         version = subprocess.check_output([executable, "-version"], text=True).splitlines()[0]
         ctx.equal(name + " version", version, expected)
