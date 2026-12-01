@@ -2899,9 +2899,9 @@
       "sections": [
         "stream-in-a-training-loop"
       ],
-      "declared_scope": "DataLoader 迭代、set_epoch、IterableDataset state_dict 恢复与设备消费者/梯度 / DataLoader iteration, set_epoch, IterableDataset state_dict resume and explicit device consumer/gradient",
+      "declared_scope": "DataLoader 迭代、set_epoch、IterableDataset state_dict 与 StatefulDataLoader (num_workers=0) 恢复及设备消费者/梯度 / DataLoader iteration, set_epoch, IterableDataset state_dict and StatefulDataLoader (num_workers=0) resume, and explicit device consumer/gradient",
       "scope_exclusions": "the guide's distilbert masked-LM training step is not exercised: transformers/model weights are outside this data-workflow fixture",
-      "limitations": "StatefulDataLoader.state_dict()/load_state_dict() is a no-op stub in published Jittor 9c418cc73 (returns {}); IterableDataset.state_dict() resume is verified above; StatefulDataLoader is exercised with num_workers=0 rather than num_workers=4"
+      "limitations": "StatefulDataLoader continuation is exercised with num_workers=0 rather than num_workers=4"
     },
     {
       "backends": {
@@ -3186,7 +3186,7 @@
       "official_title": "Use with PyTorch",
       "entry_kind": "official-guide",
       "declared_scope": "torch 格式设备放置、DataLoader、流式与分布式切分 / torch device placement, DataLoader, streaming and distributed split；完整选定格式、16/10000/128 行加载及设备消费者、num_workers=0 恢复的全新进程后续轨迹 / complete selected formats, 16/10000/128 loaded rows and device consumers, fresh-process continuation for a num_workers=0 iterable checkpoint",
-      "limitations": "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.; Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training.; Published Jittor core (9c418cc73) exposes StatefulDataLoader as a no-op stub (state_dict() returns {} and load_state_dict() does not restore iteration state); fresh-process StatefulDataLoader checkpoint/resume requires the Jittor core implementation."
+      "limitations": "Official PyTorch workers are processes. The current formatted compat pipeline creates Jittor Vars and disables background workers, fetching serially on the main thread. Full data parity does not establish process-worker equivalence.; Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training."
     },
     {
       "backends": {
