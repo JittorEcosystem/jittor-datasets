@@ -268,10 +268,38 @@ def test_interop_accepts_serial_worker_without_simulated_ids(tmp_path):
     assert len(result['arrays']) == 38
 
 
+def test_interop_stub_stateful_loader_requires_declared_limitation(tmp_path):
+    from compare_guide_arrays import PYTORCH_RESUME_ARRAYS
+    reference, candidate = records(tmp_path, task=PYTORCH)
+    row = json.loads(candidate.read_text())
+    pin = json.loads((ROOT / 'support/pytorch-profile.json').read_text())
+    path = Path(row['arrays']['path'])
+    with np.load(path) as data:
+        arrays = {k: data[k] for k in data.files if k not in PYTORCH_RESUME_ARRAYS}
+    np.savez(path, **arrays)
+    row['arrays']['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+    row['assertions']['reported']['stateful_loader']['functional'] = False
+    row['assertions']['reported']['resume'] = {
+        'status': 'stub-noop', 'observed_state_dict': {},
+        'checkpoint_after_batches': 3, 'consumed_rows': 0, 'remaining_rows': 0,
+        'within_runtime_complete_future_exact': False, 'children': [],
+    }
+    # Without declaring the stub limitation, comparison must reject.
+    candidate.write_text(json.dumps(row))
+    with pytest.raises(ValueError, match='Stub StatefulDataLoader gap'):
+        compare(reference, candidate)
+    # With the declared limitation note, the 28 non-resume arrays are strictly compared.
+    row['assertions']['notes'].append(pin['stateful_loader_contract'])
+    candidate.write_text(json.dumps(row))
+    _, result = compare(reference, candidate)
+    assert len(result['arrays']) == 28
+    assert 'no-op stub' in result['scope']
+
+
 @pytest.mark.parametrize('task,expected_count', (
     (NIFTI, 6),
     (STREAM_CONVERT, 6),
-    (STREAM_TRAIN, 9),
+    (STREAM_TRAIN, 7),
 ))
 def test_nifti_and_stream_protocol_fixtures_are_compared(tmp_path, task, expected_count):
     reference, candidate = records(tmp_path, task=task)

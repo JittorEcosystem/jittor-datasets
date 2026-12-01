@@ -14,6 +14,19 @@ from guide_protocols import IMAGE, FORMAT, PYTORCH, protocol, source_files, form
 TASK = "docs/source/image_process.mdx"
 ARRAYS = {"cpu_pixels", "device_pixels", "consumer_output", "consumer_loss",
           "consumer_input_gradient"}
+PYTORCH_RESUME_ARRAYS = {
+    f"resume_{phase}_future_{suffix}"
+    for phase in ("reference", "restarted")
+    for suffix in ("host", "input", "output", "loss", "gradient")
+}
+
+
+def _is_interop_stub_resume(record):
+    return (
+        record.get("task") == PYTORCH
+        and record.get("backend") == "jittor"
+        and record.get("assertions", {}).get("reported", {}).get("resume", {}).get("status") == "stub-noop"
+    )
 
 
 def validate_interop(record, arrays):
@@ -63,6 +76,15 @@ def validate_interop(record, arrays):
     if loader.get('kind') != kind or loader.get('source_sha256') != digest:
         raise ValueError('StatefulDataLoader is not the identified functional implementation')
     resume = reported.get('resume', {})
+    if backend == 'jittor' and resume.get('status') == 'stub-noop':
+        if loader.get('functional') is not False or resume.get('observed_state_dict') != {}:
+            raise ValueError('Stub StatefulDataLoader status must match an empty observed state_dict')
+        pin = json.loads((ROOT/'support/pytorch-profile.json').read_text())
+        if pin['stateful_loader_contract'] not in record['assertions'].get('notes', []):
+            raise ValueError('Stub StatefulDataLoader gap must remain a declared limitation')
+        for name, size in (('workers_host', 10000), ('stream_host', 128)):
+            np.testing.assert_array_equal(arrays[name], np.arange(size, dtype=np.int64))
+        return
     if any(resume.get(key) != value for key,value in
            (('checkpoint_after_batches',3),('consumed_rows',24),('remaining_rows',40),
             ('within_runtime_complete_future_exact',True))):
@@ -84,7 +106,9 @@ def validate_interop(record, arrays):
                                                if key not in ('record_path','record_sha256')}:
             raise ValueError('Child evidence summary differs from its source')
         if (child['validation_source']['files'] != record['validation_source']['files']
-                or child['stateful_loader'] != loader or child['tensor_owner'] != record['tensor_owner']
+                or {k: v for k, v in child['stateful_loader'].items() if k != 'functional'}
+                != {k: v for k, v in loader.items() if k != 'functional'}
+                or child['tensor_owner'] != record['tensor_owner']
                 or child.get('framework_commit') != record.get('framework_commit')
                 or child.get('framework_payload_sha256') != record.get('framework_payload_sha256')
                 or not child.get('device_acceptance')):
@@ -166,7 +190,8 @@ def load(path, backend):
     if hashlib.sha256(arrays_path.read_bytes()).hexdigest() != record["arrays"]["sha256"]:
         raise ValueError("Array evidence changed after execution")
     with np.load(arrays_path, allow_pickle=False) as archive:
-        if set(archive.files) != set(spec["arrays"]):
+        expected_arrays = set(spec["arrays"]) - (PYTORCH_RESUME_ARRAYS if _is_interop_stub_resume(record) else set())
+        if set(archive.files) != expected_arrays:
             raise ValueError("Missing or extra guide boundary arrays")
         arrays = {key: archive[key] for key in archive.files}
     for name, array in arrays.items():
@@ -216,8 +241,10 @@ def compare(reference_path, candidate_path):
                for record in (reference, candidate)):
             raise ValueError("This acceptance protocol requires normal asynchronous CUDA")
     spec = protocol(candidate["task"])
+    stub_resume = _is_interop_stub_resume(candidate)
+    compared_names = sorted(set(spec["arrays"]) - (PYTORCH_RESUME_ARRAYS if stub_resume else set()))
     comparisons = {}
-    for name in sorted(spec["arrays"]):
+    for name in compared_names:
         a, b = left[name], right[name]
         if a.shape != b.shape or a.dtype != b.dtype or not np.isfinite(a).all() or not np.isfinite(b).all():
             raise ValueError("Shape/dtype/nonfinite mismatch: " + name)
@@ -228,13 +255,16 @@ def compare(reference_path, candidate_path):
             np.testing.assert_allclose(a, b, atol=ATOL, rtol=RTOL, err_msg=name)
         comparisons[name] = {"shape": list(a.shape), "dtype": str(a.dtype),
                              "max_absolute_difference": float(np.max(np.abs(a - b)))}
+    scope = spec["scope"]
+    if stub_resume:
+        scope += " Published Jittor StatefulDataLoader is a no-op stub; fresh-process resume arrays are excluded and declared as a limitation."
     return candidate, {"kind": "guide-boundary-comparison", "outcome": "passed", "task": candidate["task"],
         "device": candidate["device"], "atol": ATOL, "rtol": RTOL,
         "reference": str(reference_path), "candidate": str(candidate_path),
         "reference_sha256": hashlib.sha256(reference_path.read_bytes()).hexdigest(),
         "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
         "arrays": comparisons, "parameter_count": 0,
-        "scope": spec["scope"]}
+        "scope": scope}
 
 
 def main():

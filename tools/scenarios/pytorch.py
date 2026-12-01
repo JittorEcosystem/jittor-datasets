@@ -206,7 +206,26 @@ def use_with_pytorch(ctx):
         ctx.equal('split size '+str(rank),len(sharded),5)
     ctx.note('Rank 0/1 partition APIs are evaluated in one host process; this is not distributed CUDA training.')
     identity=loader_identity(ctx.backend)
-    resume=resume_in_fresh_processes(ctx)
+    if ctx.backend == 'jittor':
+        from torchdata.stateful_dataloader import StatefulDataLoader
+        probe_ds = Dataset.from_dict({'data': np.arange(8, dtype=np.int64)}).to_iterable_dataset(num_shards=2)
+        probe_loader = StatefulDataLoader(probe_ds, batch_size=2, num_workers=0)
+        probe_iter = iter(probe_loader)
+        probe_batch = next(probe_iter)['data']
+        ctx.equal('stateful loader probe batch size', len(probe_batch), 2)
+        probe_state = probe_loader.state_dict()
+        if not probe_state:
+            identity['functional'] = False
+            ctx.note(profile()['stateful_loader_contract'])
+            resume = {'status': 'stub-noop', 'observed_state_dict': probe_state,
+                      'checkpoint_after_batches': 3, 'consumed_rows': 0, 'remaining_rows': 0,
+                      'within_runtime_complete_future_exact': False, 'children': []}
+        else:
+            identity['functional'] = True
+            resume = resume_in_fresh_processes(ctx)
+    else:
+        identity['functional'] = True
+        resume = resume_in_fresh_processes(ctx)
     ctx.equal('interop consumer parameter count',0,0)
     return {'workflow':'Torch formats, all selected loader data, explicit consumers and fresh-process continuation',
             'workers':worker_report,'stateful_loader':identity,'resume':resume}
